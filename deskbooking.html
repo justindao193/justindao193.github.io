@@ -205,7 +205,7 @@ p.t{margin:20px 0 0}
 .side li a:hover{color:var(--ink)}
 .side li a.on{color:var(--ink);font-weight:500}
 .side li a.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
-.main{width:min(1080px,calc(100vw - 500px));margin:0 auto;padding-top:56px}
+.main{container:case-study / inline-size;width:min(1080px,calc(100vw - 500px));margin:0 auto;padding-top:56px}
 .main .col{max-width:720px;margin-left:0;margin-right:0}
 .main .wide{max-width:1040px;margin-left:0;margin-right:0}
 .main .rule{margin-left:0}
@@ -459,7 +459,7 @@ i.more{background:var(--g)} i.same{background:var(--line)} i.less{background:var
 .db-try{display:inline-block;margin-top:16px;color:var(--red-deep);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-skip-ink:none;white-space:nowrap}
 .db-try-mobile{display:none}
 #try{scroll-margin-top:24px}
-#trystage{margin-top:24px;padding:0;background:none}
+#trystage{margin-top:0;padding:0;background:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .desk{width:100%;position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -36px rgba(30,28,27,.5)}
 .desk iframe{position:absolute;left:0;top:0;width:1280px;height:820px;border:0;transform-origin:0 0}
@@ -827,12 +827,11 @@ details.more .mbody p.t:first-child{margin-top:4px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .panel{background:var(--panel);box-shadow:none;--card:#2F2B29}}
 
 /* Oct 24 2026: one equal gap between every section */
-:root{--secgap:clamp(56px,6vw,84px)}
+:root{--secgap:clamp(56px,6vw,84px);--panel-gap:32px}
 .main > hr.rule{display:none}
 .main > section{padding-top:0!important;padding-bottom:0!important;margin-top:var(--secgap)!important}
-.main > section:first-of-type{margin-top:clamp(32px,4vw,56px)!important}
+.main > section#problem{margin-top:clamp(88px,10vw,128px)!important}
 .main > section > :last-child,.main > section > :last-child > :last-child{margin-bottom:0}
-.main > section > .wide > .panel,.main > section > .wide > .lessons,.main > section > .wide > .states{margin-top:32px}
 /* meta columns line up with three-card rows (30 October 2026) */
 .meta{column-gap:16px!important}
 .product-opening .meta{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)!important;align-items:start}
@@ -1096,7 +1095,7 @@ details.more .mbody p.t:first-child{margin-top:4px}
 /* v2 */
 .db-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.db-quotes figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,34px)}.db-quotes blockquote{margin:0;font-family:var(--serif);font-size:clamp(21px,2vw,26px);line-height:1.3;letter-spacing:-.01em}.db-quotes figcaption{margin-top:14px;font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}@media(max-width:700px){.db-quotes{grid-template-columns:1fr}}
 .db-ctxt{margin-top:14px;color:var(--muted)}#problem .db-ctxt{margin-top:24px}
-.db-sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr)!important}.db-sum .res{background:var(--red);border-color:var(--red);color:#fff}.db-sum .res small,.db-sum .res p{color:rgba(255,255,255,.88)!important}.db-sum .res b.num{color:#fff!important;font-size:clamp(44px,4.6vw,64px)!important}.db-sum .res b.num span{color:rgba(255,255,255,.7)!important}@media(max-width:900px){.db-sum{grid-template-columns:1fr!important}}
+.db-sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr)}.db-sum .res{background:var(--red);border-color:var(--red);color:#fff}.db-sum .res small,.db-sum .res p{color:rgba(255,255,255,.88)!important}.db-sum .res b.num{color:#fff!important;font-size:clamp(42px,6.3cqi,64px)}.db-sum .res b.num span{color:rgba(255,255,255,.7)!important}
 .db-up{display:flex!important;align-items:center;gap:10px;font-size:15px}.db-up em{font-style:normal;font-weight:600;font-size:14px;color:#2E8B57;background:rgba(46,139,87,.14);padding:5px 12px;border-radius:999px}
 .db-snag{margin-top:24px!important}
 .db-ps2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:28px}.db-ps2>div{border-radius:16px;padding:20px 22px}.db-ps2 .p{background:color-mix(in srgb,var(--red) 10%,transparent)}.db-ps2 .s{background:var(--card);border:1px solid var(--line)}.db-ps2 .ar{align-self:center;color:var(--red);font-size:20px}.db-ps2 small{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}.db-ps2 .s small{color:var(--muted)}.db-ps2 p{margin:8px 0 0;font-size:15.5px;line-height:1.5}@media(max-width:700px){.db-ps2{grid-template-columns:1fr}.db-ps2 .ar{justify-self:center;transform:rotate(90deg)}}
@@ -1127,28 +1126,36 @@ details.more .mbody p.t:first-child{margin-top:4px}
 @media(max-width:800px){.db-jt{display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}.db-jt .r{display:contents}.db-jt .c,.db-jt .l{border-top:1px solid var(--line);padding:14px 12px}.db-jt .l{border-top:0;font-size:10.5px}.db-jt .j .c{flex-direction:row;align-items:center;gap:8px;font-size:16px}.db-jt .j .c+.c::before{display:none}.db-jt .f{background:none}.db-jt .f .c,.db-jt .f .l{background:color-mix(in srgb,var(--red) 9%,transparent)}.db-jt .c,.db-jt .f .c{font-size:14.5px}.db-jt .j .c i{flex-shrink:0}}
 
 .db-vs{position:relative}.db-vs>div{grid-template-columns:minmax(0,.7fr) minmax(0,1fr) minmax(0,1fr)!important}.db-vs>div>span:last-child{align-self:stretch;display:grid;align-content:center;background:color-mix(in srgb,var(--red) 8%,transparent);margin:-16px calc(-1*clamp(18px,2.4vw,28px)) -16px 0;padding:16px clamp(18px,2.4vw,28px)}.db-vs>div{align-items:center}.db-vs .win{font-weight:500}.db-vs>div:not(.h)>span:nth-child(2){color:var(--muted)}
-.db-find3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.db-find3>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,28px)}
-.db-find3 b{display:block;font-family:var(--serif);font-weight:370;font-size:clamp(44px,4.4vw,64px);line-height:1;letter-spacing:-.03em}
-.db-find3 p{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
-.db-ins{margin-top:36px;background:var(--red);color:#fff;border-radius:18px;padding:clamp(28px,3.6vw,44px) clamp(28px,4vw,52px)}
-.db-ins small{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.85}
-.db-ins .row{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(18px,2.4vw,28px)}
-.db-ins b{display:block;font-family:var(--serif);font-weight:370;font-size:clamp(72px,8vw,112px);line-height:.8;letter-spacing:-.04em}
-.db-ins p{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-family:var(--serif)}
-.db-ins p.s{margin-top:10px;font-family:var(--sans);font-size:15px;opacity:.85}
-.db-ins .db-bar{max-width:420px}
-.db-res{margin:20px 0 0;font-size:16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-.db-res span{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
-.db-hmw2{margin-top:clamp(48px,6vw,72px)}
+.db-research-prompt{margin-top:20px}
+.db-research-prompt summary{width:fit-content;color:var(--red-deep);font-size:15px;cursor:var(--interactive-cursor,pointer)}
+.db-research-prompt .db-prompt{margin-top:12px}
+@supports selector(::details-content) and (interpolate-size:allow-keywords){
+  @media (prefers-reduced-motion:no-preference){
+    .db-research-prompt{interpolate-size:allow-keywords}
+    .db-research-prompt::details-content{display:flow-root;overflow:clip;block-size:0;opacity:0;transition:block-size .28s ease,opacity .2s ease,content-visibility .28s allow-discrete}
+    .db-research-prompt[open]::details-content{block-size:auto;opacity:1}
+  }
+}
+.db-findings{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.db-findings>div{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2cqi,24px)}
+.db-findings>.db-ins{grid-column:span 7;background:var(--red);border-color:var(--red);color:#fff}
+.db-findings>div:nth-child(2){grid-column:span 5}
+.db-findings b{display:block;font-family:var(--serif);font-weight:370;font-size:clamp(36px,5cqi,54px);line-height:1;letter-spacing:-.03em}
+.db-findings p{margin:10px 0 0;font-size:15px;line-height:1.45;color:var(--muted)}
+.db-ins small{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.db-ins .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+.db-ins b{font-size:clamp(42px,6cqi,64px)}
+.db-ins p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.4cqi,24px);line-height:1.25;color:inherit}
+.db-ins p.s{margin-top:6px;font-family:var(--sans);font-size:14px;line-height:1.45}
+@container (max-width:560px){.db-findings{gap:12px}.db-ins .row{grid-template-columns:1fr;gap:6px}}
+@container (max-width:330px){.db-findings{grid-template-columns:1fr}.db-findings>div,.db-findings>.db-ins,.db-findings>div:nth-child(2){grid-column:1}}
+.db-hmw2{margin-top:24px}
 .db-hmw2 small{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .db-hmw2 p{font-size:clamp(22px,2.4vw,28px)!important;line-height:1.3;margin-top:8px}
-@media(max-width:700px){.db-find3{grid-template-columns:1fr}}
 
 #problem .db-ps{margin-top:14px;border-left:3px solid var(--red);padding-left:22px}#problem .db-ps p{margin-top:0;font-size:clamp(24px,2.6vw,32px);line-height:1.25}.db-full{margin:18px 0 0;font-size:16px;color:var(--muted)}.db-full b{color:var(--ink);font-weight:500}
 .db-cards p{margin:6px 6px 0;font-size:14.5px;line-height:1.45;color:var(--muted)}.db-cx{font-size:16px!important;color:var(--muted)!important;margin-top:10px!important}
 .db-under{margin-top:20px!important;color:var(--muted)}
-.main > section#problem{margin-top:clamp(88px,10vw,128px)!important}
 .db-tools{display:flex;flex-wrap:wrap;gap:8px}.db-tools span{padding:5px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;line-height:1.4}
 .db-role>div{align-items:center}.db-role>div:last-child{border-bottom:0}
 .db-role{margin:40px 0 0}
@@ -1156,7 +1163,7 @@ details.more .mbody p.t:first-child{margin-top:4px}
 .db-role dt{font-size:15px;color:var(--red-deep)}
 .db-role dd{margin:0;font-size:15.5px;line-height:1.5}
 .db-role small{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
-.next{max-width:1040px;margin-left:0!important;margin-right:auto!important}
+.main > .next{max-width:none;margin-inline:0;gap:20px}
 @media(max-width:560px){.db-role>div{grid-template-columns:1fr;gap:4px}}
 
 .db-it{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:16px;margin-top:32px}
@@ -1196,7 +1203,8 @@ details.more .mbody p.t:first-child{margin-top:4px}
 @media(max-width:900px){.db-jny{grid-template-columns:1fr}.db-jny .lab{display:none}.db-jny .c{border-left:0;border-top:1px solid var(--line);grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto;align-items:center;column-gap:10px}.db-jny .c:first-of-type{border-top:0}.db-jny b{min-height:0}.db-jny i{display:none}}
 @media(max-width:560px){.db-jny .c{grid-template-columns:1fr 1fr;row-gap:10px}.db-jny b{grid-column:1/-1}}
 
-.db-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.db-sum{display:grid;gap:16px;margin-top:40px}
+.db-sum + .wide .hbtns{margin-top:28px}
 .db-sum>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,26px);display:flex;flex-direction:column}
 .db-sum small{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .db-sum b{display:block;margin-top:12px;font-family:var(--serif);font-weight:400;font-size:clamp(21px,2vw,25px);line-height:1.25;letter-spacing:-.01em}
@@ -1206,7 +1214,7 @@ details.more .mbody p.t:first-child{margin-top:4px}
 .db-sum ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
 .db-sum li{padding-left:18px;position:relative}.db-sum li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--red)}
 .db-ctx{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line)}
-.db-big{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
+.db-big{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(42px,8cqi,92px);line-height:1;letter-spacing:-.035em}
 .db-big span{color:var(--red)}
 .db-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.9vw,10px);width:100%;max-width:400px;justify-self:end}@media(max-width:900px){.db-grid{justify-self:start}}
 .db-grid i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--ink) 12%,transparent)}
@@ -1226,17 +1234,27 @@ details.more .mbody p.t:first-child{margin-top:4px}
 .db-vid video{width:100%;height:auto}
 .db-iter{grid-template-columns:.62fr 1fr 1fr 1fr}
 .db-iter figcaption b{display:inline;margin-right:6px}
-@media(max-width:900px){.db-sum{grid-template-columns:1fr}.db-ctx{grid-template-columns:1fr}.db-cards{grid-template-columns:1fr 1fr}}
+@container case-study (max-width:800px){.db-sum,.db-ctx{grid-template-columns:1fr}}
+@media(max-width:900px){.db-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.db-cards{grid-template-columns:1fr}.db-grid{gap:6px}}
 
-/* cohesive spacing */
-main section > .col + .wide:not(.strip3) > :first-child{margin-top:32px!important}
-main section > .col + .wide.strip3{margin-top:32px!important}
-main section .db-fh + .wide > :first-child{margin-top:28px!important}
+/* Section introductions, related panels and feature walkthroughs. */
+.main > section > .col + .wide{margin-top:var(--panel-gap);display:flow-root}
+.main > section > .col + .wide > :first-child{margin-top:0}
+.main > section > .col + .wide.strip3{display:grid}
+.main > section > .col + .wide:has(> .db-prompt:first-child){margin-top:20px}
+.db-prompt + .db-jy{margin-top:var(--panel-gap)}
+.strip3 + .wide .db-quotes{margin-top:16px}
+@container case-study (560px < width <= 800px){
+  .db-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .db-sum .res{grid-column:1/-1}
+  .db-jy,.db-steps{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .db-jy::before{display:none}
+  .db-jy b{min-height:0}
+}
 .db-quotes figure{display:flex;flex-direction:column}.db-quotes figcaption{margin-top:auto!important;padding-top:18px}
 .side .rn{position:absolute;top:24px;left:clamp(20px,2.4vw,40px);line-height:34px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
 .db-shot{margin-top:28px}.db-shot img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 24px 48px -32px rgba(30,28,27,.35);cursor:var(--interactive-cursor,zoom-in)}
-.db-prompt{max-width:720px}.db-ba + .db-prompt{margin-top:16px}
 .db-ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .db-ba figure,.db-prompts figure{margin:0}
 .db-ba figcaption,.db-prompts figcaption{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -1245,7 +1263,6 @@ main section .db-fh + .wide > :first-child{margin-top:28px!important}
 .db-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;align-items:start}
 .db-prompts img{display:block;width:100%;height:auto;border-radius:12px;cursor:var(--interactive-cursor,zoom-in)}
 @media(max-width:700px){.db-ba,.db-prompts,}
-#ai .db-fh{margin-top:clamp(56px,6vw,80px)}#ai > .col:first-child + .db-fh{margin-top:40px}
 #ai .db-shot{margin-top:0}
 .db-review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
 .db-fx{display:grid;gap:12px}
@@ -1267,7 +1284,6 @@ i.p{background:#e9f5f4;border-color:#bfe0dd}i.l{background:#eaf6fc;border-color:
 .mpill{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #c4c8cb;background:#fff}
 .mpill.old{background:#3cb5e5;border-color:#3cb5e5;color:#fff}
 @media(max-width:900px){.db-review{grid-template-columns:1fr}}@media(max-width:480px){.db-fx .fx{grid-template-columns:1fr}}
-#ai .db-fh{margin-top:clamp(56px,6vw,80px)}
 #ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:cover;object-position:50% 0}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
 .dc{padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:18px}
 #ai .wide + .wide > .dc{margin-top:16px!important}
@@ -1287,12 +1303,12 @@ i.p{background:#e9f5f4;border-color:#bfe0dd}i.l{background:#eaf6fc;border-color:
 .dc-pair figure.af figcaption{color:#2E8B57}
 .dc-pair img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff;cursor:var(--interactive-cursor,zoom-in)}
 .dc-pair figure.af img{box-shadow:0 0 0 2px #2E8B57}
-.dc blockquote{margin:20px 0 0;padding:14px 18px;border-left:3px solid color-mix(in srgb,var(--red) 60%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.55;color:var(--ink)}
-.dc blockquote small{display:block;margin-bottom:6px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
-@media(max-width:700px){.dc-pair.lr,.dc-pair.lr.narrow,.dc-pair.lr.cal{grid-template-columns:1fr}.dc-pair.lr .ar.rt{transform:none}.dc-pair.lr{gap:4px}.dc-pair.lr .ar.rt{transform:translateY(var(--lab)) rotate(90deg)}.dc-pair.lr.cal figure{max-width:260px}.dc-pair.lr.narrow figure:first-child{max-width:55%}}
+.dc blockquote,.db-prompt{margin:20px 0 0;padding:14px 18px;border-left:3px solid color-mix(in srgb,var(--red) 60%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.dc blockquote small,.db-prompt small{display:block;margin-bottom:6px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+@container case-study (max-width:600px){.dc-pair.lr{grid-template-columns:1fr;gap:12px}.dc-pair.lr .ar.rt{transform:rotate(90deg)}}
 .btn{transition:background-color .2s ease}.btn:not(.ghost):hover{background:#9E2F22}.mob-open:hover .btn{background:#9E2F22}
-.dc-pair .ar{display:grid;place-items:center;width:28px;height:28px;color:var(--ink);font-size:24px;line-height:1;justify-self:center;align-self:center;--lab:calc((11px * 1.3 + 8px) / 2)}.dc-pair .ar.rt{transform:translateY(var(--lab))}.dc-pair .ar.dn{transform:translateY(var(--lab)) rotate(90deg)!important}.dc-pair.stack{max-width:760px;gap:4px}.dc-pair.stack.wide2{max-width:none}.dc-pair.stack.wide2 figure{max-width:none}.dc-pair.stack .ar{transform:translateY(var(--lab))}.dc-pair.stack .ar{max-width:none}
-.main section .wide{max-width:none}
+.dc-pair .ar{display:grid;place-items:center;width:28px;height:28px;color:var(--ink);font-size:24px;line-height:1;justify-self:center;align-self:center;--lab:calc((11px * 1.3 + 8px) / 2)}.dc-pair .ar.rt{transform:translateY(var(--lab))}.dc-pair.stack .ar.dn{transform:rotate(90deg)}.dc-pair.stack{max-width:760px;gap:12px}.dc-pair.stack.wide2{max-width:none}.dc-pair.stack.wide2 figure{max-width:none}.dc-pair.stack .ar{transform:translateY(var(--lab))}.dc-pair.stack .ar{max-width:none}
+.main .wide{max-width:none}
 </style>
 <link rel="stylesheet" href="portfolio-cursor.css">
 <script src="portfolio-cursor.js" defer></script>
@@ -1329,8 +1345,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 <div class="wide"><div class="hbtns"><a class="btn" href="#try">Try the prototype ↓</a></div></div>
 
 
-<hr class="rule">
-
 <section id="problem">
   <div class="col"><p class="eb">The problem</p></div>
   <div class="col"><div class="db-ps rv"><p>Team members struggled to plan office visits because desk availability and reservation ownership were unclear, especially when people’s plans changed.</p></div></div>
@@ -1341,7 +1355,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div class="col"><p class="t db-ctxt">Most of the team works hybrid, and 3 of our 12 desks are assigned. Every unused booking kept a seat from someone who wanted to come in.</p></div>
 </section>
 
-<section id="audit" style="padding-top:clamp(56px,7vw,88px)">
+<section id="audit">
   <div class="col"><p class="eb">The existing tool</p><h2>Four friction points in the existing solution</h2><p class="t db-ctxt">The team booked desks in Smart Office, a third-party booking tool the company uses. I mapped where it slowed people down.</p></div>
   <div class="wide">
     <div class="db-cards rv">
@@ -1353,21 +1367,26 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   </div>
 </section>
 
-<hr class="rule">
-
 <section id="research">
-  <div class="col"><p class="eb">Research</p><h2>Over half of all bookings were no-shows</h2><p class="t db-ctxt">I talked to a few people on the team, then audited the desk bookings to see how the desks were really used.</p></div>
-  <div class="wide"><div class="db-ins rv"><small>Key insight</small><div class="row"><b>10</b><div><p>people made <strong>72%</strong> of all no-shows</p><p class="s">A small group, not the whole team</p></div></div></div>
-  <div class="db-find3 rv">
-    <div><b>57%</b><p>of bookings were no-shows</p></div>
-    <div><b>21%</b><p>of bookings came from outside the team</p></div>
-    <div><b>4</b><p>pairs of bookings overlapped on the same desk</p></div>
+  <div class="col">
+    <p class="eb">Research</p>
+    <h2>Over half of all bookings were no-shows</h2>
+    <p class="t db-ctxt">I talked to a few people on the team, then used AI to help audit the booking data and see how the desks were actually used. Leadership saw the report and agreed we needed an alternative.</p>
+    <details class="db-research-prompt">
+      <summary>My prompt</summary>
+      <blockquote class="db-prompt">Can you look through this desk booking data and help me understand why desks keep showing as full? Check how often people booked and didn’t check in, whether any bookings overlapped, and whether people outside our team booked our desks. Show me the main findings in a simple table and explain how you got each number so I can double-check it.</blockquote>
+    </details>
   </div>
-  <p class="db-res rv"><span>Outcome</span>Leadership saw the report and agreed we needed an alternative</p></div>
+  <div class="wide">
+    <div class="db-findings rv">
+      <div class="db-ins"><small>Key insight</small><div class="row"><b>10</b><div><p>people made <strong>72%</strong> of all no-shows</p><p class="s">A small group, not the whole team</p></div></div></div>
+      <div><b>57%</b><p>of bookings were no-shows</p></div>
+      <div><b>21%</b><p>of bookings came from outside the team</p></div>
+      <div><b>4</b><p>pairs of bookings overlapped on the same desk</p></div>
+    </div>
+  </div>
   <div class="col"><div class="db-ps db-hmw2 rv"><small>How might we</small><p>Help the team plan office days with confidence, and make sure booked desks get used?</p></div></div>
 </section>
-
-<hr class="rule">
 
 <section id="direction">
   <div class="col"><p class="eb">Direction</p><h2>My manager suggested a shared sheet. I proposed an app.</h2></div>
@@ -1377,11 +1396,11 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   </div></div>
 </section>
 
-<hr class="rule">
-
 <section id="design">
-  <div class="col"><p class="eb">Design</p><h2>Each need became one feature</h2><p class="t db-ctxt">I followed one office day and gave each step a feature</p></div>
-  <div class="wide"><ol class="db-jy rv" aria-label="Journey step, user need and feature">
+  <div class="col"><p class="eb">Design</p><h2>Each need became one feature</h2></div>
+  <div class="wide">
+    <blockquote class="db-prompt"><small>My prompt</small>Can you walk through how someone on my team would book a desk, from planning their office day to arriving? For each step, tell me what they need and suggest one simple feature that could help. Use the team feedback and booking rules I shared, and put it all in a short table.</blockquote>
+    <ol class="db-jy rv" aria-label="Journey step, user need and feature">
   <li><small>01</small><b>Plan a visit</b><span class="nd"><em>Need</em>Availability</span><span class="ft"><em>Feature</em>Week view</span></li>
   <li><small>02</small><b>See who booked</b><span class="nd"><em>Need</em>Visibility</span><span class="ft"><em>Feature</em>Names shown</span></li>
   <li><small>03</small><b>Book a desk</b><span class="nd"><em>Need</em>Simplicity</span><span class="ft"><em>Feature</em>Easy booking</span></li>
@@ -1390,8 +1409,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 </ol></div>
 
 </section>
-
-<hr class="rule">
 
 <section id="ai">
   <div class="col"><p class="eb">Iterating with AI</p><h2>Copilot built it. I steered every version.</h2><p class="t db-ctxt">From a paper sketch to the live app. These are the decisions that mattered most.</p></div>
@@ -1411,12 +1428,12 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   </article></div>
   <div class="wide"><article class="dc rv">
     <header><small>Decision 01 · One clear next step</small><h3>The main button always shows what to do next</h3><p>A greyed-out button and a warning tag became one button that changes with your booking: Book, then Check in, then Checked in.</p></header>
-    <blockquote><small>My prompt</small>“Make the main button show my next step. Show “Book me a desk” if I have no booking, “Check in” if I booked for today, and “Checked in” once I am done.”</blockquote>
+    <blockquote><small>My prompt</small>Make the main button show my next step. Show Book me a desk if I have no booking, Check in if I booked for today, and Checked in once I am done.</blockquote>
     <div class="dc-pair stack"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-btn-before.jpg" data-zoom="deskbooking/media/dc-btn-before.jpg" alt="Early build, greyed-out button with a warning tag" loading="lazy" width="1614" height="298"></figure><span class="ar dn" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-day-final.jpg" data-zoom="deskbooking/media/dc-day-final.jpg" alt="Final app, a status line and a button that matches your booking" loading="lazy" width="2370" height="234"></figure></div>
   </article></div>
   <div class="wide"><article class="dc rv">
     <header><small>Decision 02 · One colour, one meaning</small><h3>You can tell every desk apart at a glance</h3><p>Each state now has its own label, colour and pattern, so blue only means your desk.</p></header>
-    <blockquote><small>My prompt</small>“Make booked and checked-in desks look the same. Use one grey and let the label say which is which. Keep my desk blue so it is easy to spot.”</blockquote>
+    <blockquote><small>My prompt</small>Make booked and checked-in desks look the same. Use one grey and let the label say which is which. Keep my desk blue so it is easy to spot.</blockquote>
     <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-zone-before.jpg" data-zoom="deskbooking/media/dc-zone-before.jpg" alt="First build, four header colours and buttons on every desk" loading="lazy" width="1594" height="794"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-zone-after.jpg" data-zoom="deskbooking/media/dc-zone-after.jpg" alt="Final app, grey striped booked desks and your desk in blue" loading="lazy" width="1614" height="890"></figure></div>
   </article></div>
   <div class="wide"><article class="dc rv">
@@ -1425,8 +1442,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
     <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy" width="2532" height="1640"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg" data-zoom="deskbooking/media/dc-page-after.jpg" alt="Final app, calm layout with colour only for desk status" loading="lazy" width="2530" height="1640"></figure></div>
   </article></div>
 </section>
-
-<hr class="rule">
 
 <section id="solution">
   <div class="col">
@@ -1450,8 +1465,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/holder.mp4" poster="deskbooking/media/holder.jpg" muted loop playsinline autoplay preload="none" aria-label="Desk cards showing who booked each desk"></video></div></div>
 </section>
 
-<hr class="rule">
-
 <section id="launch">
   <div class="col"><p class="eb">Launch</p><h2>Live in two weeks, after one snag</h2></div>
   <div class="wide"><ol class="db-steps rv">
@@ -1464,7 +1477,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div class="col"><p class="t db-snag">The app lives in SharePoint, the company’s internal site for team pages. SharePoint pages cannot save data on their own, so bookings vanished on refresh. I gave an IT partner the design and a brief, and they embedded the app properly so bookings save.</p></div>
 </section>
 
-<section id="results" style="padding-top:clamp(56px,7vw,88px)">
+<section id="results">
   <div class="col"><p class="eb">Results · first 20 days</p><h2>Booked desks now get used</h2></div>
   <div class="wide strip3" role="list">
     <div role="listitem"><small>Check-in rate</small><b>82%</b>
@@ -1479,8 +1492,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
     <figure><blockquote>“I wish we had five Justins working for us.”</blockquote><figcaption>Team member</figcaption></figure>
   </div></div>
 </section>
-
-<hr class="rule">
 
 <section id="learned">
 <div class="col"><p class="eb">What I learned</p><h2>Speed is not the same as certainty</h2></div><div class="wide"><div class="lessons rv">
