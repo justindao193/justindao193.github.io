@@ -1244,11 +1244,55 @@ main section .db-fh + .wide > :first-child{margin-top:28px!important}
 .db-ba img{display:block;width:100%;height:auto;cursor:var(--interactive-cursor,zoom-in)}
 .db-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;align-items:start}
 .db-prompts img{display:block;width:100%;height:auto;border-radius:12px;cursor:var(--interactive-cursor,zoom-in)}
-.db-fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
-.db-fixes>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.6vw,28px)}
-.db-fixes b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.7vw,22px);line-height:1.3}
-.db-fixes p{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
-@media(max-width:700px){.db-ba,.db-prompts,.db-fixes{grid-template-columns:1fr}}
+@media(max-width:700px){.db-ba,.db-prompts,}
+#ai .db-fh{margin-top:clamp(56px,6vw,80px)}#ai > .col:first-child + .db-fh{margin-top:40px}
+#ai .db-shot{margin-top:0}
+.db-review{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.db-fx{display:grid;gap:12px}
+.db-fx .fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.db-fx .fx>b{grid-column:1/-1;font-weight:500;font-size:15.5px}
+.db-fx .ba small{display:block;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.db-fx .ba small.af{color:#2E8B57}
+.db-fx .ui{height:76px;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:8px;color:#26302f;font-family:Arial,sans-serif;overflow:hidden}
+.mdesk{width:120px;border:1px solid #d5d9db;border-radius:0 0 8px 0;font-size:9.5px;line-height:1.25}
+.mdesk i{display:block;font-style:normal;background:#007e7a;color:#fff;padding:2px 6px;font-weight:700}
+.mdesk span{display:block;padding:3px 6px 0;font-weight:700}
+.mdesk em{display:block;padding:0 6px 4px;font-style:normal;font-size:7.5px;color:#8a9194}
+.mbar{display:flex;align-items:center;gap:8px;font-size:10px;line-height:1.3}.mbar span{min-width:0}.mbar u{flex:none}
+.mbar u{text-decoration:none;background:#007e7a;color:#fff;font-weight:700;padding:5px 10px;border-radius:0 0 8px 0}
+.mcal{display:flex;gap:5px}.mcal i,.mleg i{display:inline-block;width:20px;height:20px;border:1.5px solid}
+.mcal i{width:26px;height:26px}
+i.p{background:#e9f5f4;border-color:#bfe0dd}i.l{background:#eaf6fc;border-color:#3cb5e5}i.f{background:#f5f6f7;border-color:#c4c8cb}
+.mleg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font-size:9.5px;white-space:nowrap}.mcal.sm i{width:18px;height:18px}.mleg span{display:flex;align-items:center;gap:4px}.mleg i{width:12px;height:12px}
+.mpill{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #c4c8cb;background:#fff}
+.mpill.old{background:#3cb5e5;border-color:#3cb5e5;color:#fff}
+@media(max-width:900px){.db-review{grid-template-columns:1fr}}@media(max-width:480px){.db-fx .fx{grid-template-columns:1fr}}
+#ai .db-fh{margin-top:clamp(56px,6vw,80px)}
+#ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:cover;object-position:50% 0}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
+.dc{padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:18px}
+#ai .wide + .wide > .dc{margin-top:16px!important}
+.dc header small{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.dc h3{margin:10px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
+.dc header p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.dc h4{margin:28px 0 0;font-size:14.5px;font-weight:500}
+.dc-pair{display:grid;gap:12px;margin-top:24px;align-items:start}.dc-pair .ar{align-self:center}
+.dc h4 + .dc-pair{margin-top:12px}
+.dc-pair.lr{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.dc-pair.lr.narrow{grid-template-columns:minmax(0,.5fr) auto minmax(0,1fr)}
+.dc-pair.lr.cal{grid-template-columns:minmax(0,260px) auto minmax(0,260px);justify-content:start}
+.dc-pair .ar{color:var(--muted);font-size:18px;text-align:center}
+.dc-pair.stack .ar{line-height:1;max-width:760px}.dc-pair.stack figure{max-width:760px}
+.dc-pair figure{margin:0}
+.dc-pair figcaption{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.dc-pair figure.af figcaption{color:#2E8B57}
+.dc-pair img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff;cursor:var(--interactive-cursor,zoom-in)}
+.dc-pair figure.af img{box-shadow:0 0 0 2px #2E8B57}
+.dc blockquote{margin:20px 0 0;padding:14px 18px;border-left:3px solid color-mix(in srgb,var(--red) 60%,transparent);background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.55;color:var(--ink)}
+.dc blockquote small{display:block;margin-bottom:6px;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+@media(max-width:700px){.dc-pair.lr,.dc-pair.lr.narrow,.dc-pair.lr.cal{grid-template-columns:1fr}.dc-pair.lr .ar.rt{transform:none}.dc-pair.lr{gap:4px}.dc-pair.lr .ar.rt{transform:translateY(var(--lab)) rotate(90deg)}.dc-pair.lr.cal figure{max-width:260px}.dc-pair.lr.narrow figure:first-child{max-width:55%}}
+.btn{transition:background-color .2s ease}.btn:not(.ghost):hover{background:#9E2F22}.mob-open:hover .btn{background:#9E2F22}
+.dc-pair .ar{display:grid;place-items:center;width:28px;height:28px;color:var(--ink);font-size:24px;line-height:1;justify-self:center;align-self:center;--lab:calc((11px * 1.3 + 8px) / 2)}.dc-pair .ar.rt{transform:translateY(var(--lab))}.dc-pair .ar.dn{transform:translateY(var(--lab)) rotate(90deg)!important}.dc-pair.stack{max-width:760px;gap:4px}.dc-pair.stack.wide2{max-width:none}.dc-pair.stack.wide2 figure{max-width:none}.dc-pair.stack .ar{transform:translateY(var(--lab))}.dc-pair.stack .ar{max-width:none}
+.main section .wide{max-width:none}
 </style>
 <link rel="stylesheet" href="portfolio-cursor.css">
 <script src="portfolio-cursor.js" defer></script>
@@ -1261,7 +1305,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 
 <nav class="topnav" aria-label="Main"><a href="index.html#work">← Justin Dao / <b>Vale desk booking</b></a><span class="tright" style="padding-right:46px"></span></nav>
 
-<aside class="side" aria-label="Sections"><a class="rn" href="index.html">justin dao</a><a class="back" href="index.html#work" aria-label="Back to work">←</a><ul><li><a href="#overview" data-s="overview">overview</a></li><li><a href="#problem" data-s="problem audit">problem</a></li><li><a href="#research" data-s="research">research</a></li><li><a href="#design" data-s="direction design">design</a></li><li><a href="#ai" data-s="ai">ai</a></li><li><a href="#solution" data-s="solution">solution</a></li><li><a href="#launch" data-s="launch results">results</a></li><li><a href="#learned" data-s="learned">learning</a></li></ul></aside>
+<aside class="side" aria-label="Sections"><a class="rn" href="index.html">justin dao</a><a class="back" href="index.html#work" aria-label="Back to work">←</a><ul><li><a href="#overview" data-s="overview">overview</a></li><li><a href="#problem" data-s="problem audit">problem</a></li><li><a href="#research" data-s="research">research</a></li><li><a href="#design" data-s="direction design">design</a></li><li><a href="#ai" data-s="ai">iteration</a></li><li><a href="#solution" data-s="solution">solution</a></li><li><a href="#launch" data-s="launch results">results</a></li><li><a href="#learned" data-s="learned">learning</a></li></ul></aside>
 <main class="main">
 <div class="wide">
   <div class="film rv db-film"><video src="deskbooking/media/hero.mp4?v=12" poster="deskbooking/media/hero.jpg?v=12" muted loop playsinline autoplay preload="metadata" aria-label="Product video of the desk-booking app: see who is in, pick a day and book a desk."></video></div>
@@ -1273,7 +1317,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 </div>
 <div class="wide"><dl class="db-role">
   <div><dt>Role</dt><dd>Product designer, end to end<small>Product Design Co-op at Vale Base Metals</small></dd></div>
-  <div><dt>Collaborators</dt><dd>Product manager &amp; IT implementation partner<small>I designed and built the app with Copilot</small></dd></div>
+  <div><dt>Collaborators</dt><dd>Product manager &amp; IT implementation partner</dd></div>
   <div><dt>Timeline</dt><dd>Oct – Nov 2026<small>2 weeks</small></dd></div>
   <div><dt>Tools</dt><dd class="db-tools"><span>Copilot</span><span>SharePoint</span><span>HTML</span><span>CSS</span><span>JavaScript</span></dd></div>
 </dl></div>
@@ -1282,6 +1326,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div><small>My part</small><ul><li>Data analysis</li><li>Design and AI-built prototype</li><li>Launch with IT on SharePoint</li></ul></div>
   <div class="res"><small>Result · 20 days</small><b class="num">57% <span>→</span> 82%</b><p>Check-in rate, with 18% of desks freed up for others</p></div>
 </div>
+<div class="wide"><div class="hbtns"><a class="btn" href="#try">Try the prototype ↓</a></div></div>
 
 
 <hr class="rule">
@@ -1344,46 +1389,41 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <li><small>05</small><b>Arrive and sit down</b><span class="nd"><em>Need</em>Reliability</span><span class="ft"><em>Feature</em>Auto-release</span></li>
 </ol></div>
 
-  <div class="col" style="margin-top:clamp(64px,8vw,104px)"><p class="eb">Iteration</p><h2>Iterating on an AI-built prototype</h2><p class="t db-ctxt">From a paper sketch to the final app, one change at a time</p></div>
-  <div class="wide"><div class="db-it rv">
-  <figure class="sk"><div class="im"><img src="deskbooking/media/it-sketch.jpg?v=2" data-zoom="deskbooking/media/it-sketch.jpg?v=2" alt="Paper sketch of the layout" loading="lazy"></div><figcaption><b>Sketch</b>Started on paper</figcaption></figure>
-  <figure class=""><div class="im"><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="Version 1 prototype" loading="lazy"></div><figcaption><b>V1</b>First build, too crowded</figcaption></figure>
-  <figure class=""><div class="im"><img src="deskbooking/media/it-v2.jpg" data-zoom="deskbooking/media/it-v2.jpg" alt="Version 2 prototype" loading="lazy"></div><figcaption><b>V2</b>Switched to company colours</figcaption></figure>
-  <figure class=""><div class="im"><img src="deskbooking/media/it-v3.jpg" data-zoom="deskbooking/media/it-v3.jpg" alt="Version 3 prototype" loading="lazy"></div><figcaption><b>V3</b>Booked desks greyed out</figcaption></figure>
-  <figure class="fin"><div class="im"><img src="deskbooking/media/pg-book.jpg" data-zoom="deskbooking/media/pg-book.jpg" alt="Final design" loading="lazy"></div><figcaption><b>Final</b>Polished after a heuristic review</figcaption></figure>
-</div></div>
 </section>
 
 <hr class="rule">
 
 <section id="ai">
-  <div class="col"><p class="eb">How I steered AI</p><h2>AI built fast. I decided what to build.</h2><p class="t db-ctxt">Copilot wrote the code. These are the moments I had to steer it</p></div>
+  <div class="col"><p class="eb">Iterating with AI</p><h2>Copilot built it. I steered every version.</h2><p class="t db-ctxt">From a paper sketch to the live app. These are the decisions that mattered most.</p></div>
+  <div class="wide"><div class="db-it rv">
+  <figure class="sk"><div class="im"><img src="deskbooking/media/it-sketch.jpg?v=2" data-zoom="deskbooking/media/it-sketch.jpg?v=2" alt="Paper sketch of the layout" loading="lazy"></div><figcaption><b>Sketch</b>Started on paper</figcaption></figure>
+  <figure class=""><div class="im"><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="Version 1 prototype" loading="lazy"></div><figcaption><b>First build</b>Too crowded</figcaption></figure>
+  <figure class=""><div class="im"><img src="deskbooking/media/it-v2.jpg" data-zoom="deskbooking/media/it-v2.jpg" alt="Version 2 prototype" loading="lazy"></div><figcaption><b>Brand pass</b>Switched to company colours</figcaption></figure>
+  <figure class=""><div class="im"><img src="deskbooking/media/it-v3.jpg" data-zoom="deskbooking/media/it-v3.jpg" alt="Version 3 prototype" loading="lazy"></div><figcaption><b>Simplified</b>Booked desks greyed out</figcaption></figure>
+  <figure class="fin"><div class="im"><img src="deskbooking/media/it-final.jpg" data-zoom="deskbooking/media/it-final.jpg" alt="Final design" loading="lazy"></div><figcaption><b>Final</b>The demo you can try below</figcaption></figure>
+</div></div>
 
-  <div class="col db-fh"><small>01 · Start from my thinking</small><h3>I gave it my sketch, not a blank prompt</h3><p>The first prompt included my paper sketch, the booking sample and the brand guide</p></div>
-  <div class="wide"><div class="db-shot rv"><img src="deskbooking/media/ai-first.jpg" data-zoom="deskbooking/media/ai-first.jpg" alt="My first prompt to Copilot, with the paper sketch and files attached" loading="lazy"></div></div>
-
-  <div class="col db-fh"><small>02 · Cut what it added</small><h3>Its first version was too busy</h3><p>Four tags fought for attention, and blue headers sat on blue cards. I asked it to strip them out.</p></div>
-  <div class="wide"><div class="db-ba rv">
-    <figure><figcaption>Before · V1</figcaption><div class="im"><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="Version 1, crowded with tags and blue headers" loading="lazy"></div></figure>
-    <figure><figcaption>After · V3</figcaption><div class="im"><img src="deskbooking/media/it-v3.jpg" data-zoom="deskbooking/media/it-v3.jpg" alt="Version 3, simpler with booked desks greyed out" loading="lazy"></div></figure>
-  </div>
-  <div class="db-shot db-prompt rv"><img src="deskbooking/media/ai-p-clutter.jpg" data-zoom="deskbooking/media/ai-p-clutter.jpg" alt="My prompt asking Copilot to remove the extra tags and badge" loading="lazy"></div></div>
-
-  <div class="col db-fh"><small>03 · Correct and recheck</small><h3>It changed things I did not ask for</h3><p>So I spelled out each state, tested edge cases and rechecked every detail after each round.</p></div>
-  <div class="wide"><div class="db-prompts rv">
-    <figure><figcaption>Correct a misread</figcaption><img src="deskbooking/media/ai-p-misread.jpg" data-zoom="deskbooking/media/ai-p-misread.jpg" alt="Prompt correcting where the blue bar and main button should go" loading="lazy"></figure>
-    <figure><figcaption>Keep it consistent</figcaption><img src="deskbooking/media/ai-p-consistent.jpg" data-zoom="deskbooking/media/ai-p-consistent.jpg" alt="Prompt asking for booked and checked-in desks to look the same" loading="lazy"></figure>
-    <figure><figcaption>Test edge cases</figcaption><img src="deskbooking/media/ai-p-edge.jpg" data-zoom="deskbooking/media/ai-p-edge.jpg" alt="Prompt asking what happens when all nine desks are booked" loading="lazy"></figure>
-    <figure><figcaption>Polish the details</figcaption><img src="deskbooking/media/ai-p-polish.jpg" data-zoom="deskbooking/media/ai-p-polish.jpg" alt="Prompt asking to move Who's in and round the cancel button" loading="lazy"></figure>
-  </div></div>
-
-  <div class="col db-fh"><small>04 · Choose the fixes</small><h3>I asked for a heuristic review, then picked what to change</h3><p>It reviewed the app as a first-time user. I chose the fixes that protected someone’s desk.</p></div>
-  <div class="wide"><div class="db-shot rv"><img src="deskbooking/media/ai-review.jpg" data-zoom="deskbooking/media/ai-review.jpg" alt="Copilot's heuristic review of the prototype" loading="lazy"></div>
-  <div class="db-fixes rv">
-    <div><b>Show the check-in deadline up front</b><p>It was buried in the desk card, but it is the rule that can cost you your desk</p></div>
-    <div><b>Add a legend to the calendar</b><p>Colours showed how busy each day was, but nothing explained them</p></div>
-    <div><b>“4 booked” became “4 of 9 booked”</b><p>Now you can see how many desks are left at a glance</p></div>
-  </div></div>
+  <div class="col db-fh"><small>How I steered it</small><h3>Three decisions that shaped the app</h3></div>
+  <div class="wide"><article class="dc rv">
+    <header><small>Starting point</small><h3>I gave Copilot my sketch, not a blank prompt</h3><p>I started with my paper sketch and brand guide. The first build was crowded, so most of my work was cutting back.</p></header>
+    
+    <div class="dc-pair lr"><figure><figcaption>My first prompt</figcaption><img src="deskbooking/media/ai-first.jpg" data-zoom="deskbooking/media/ai-first.jpg" alt="My first prompt to Copilot, with the paper sketch and files attached" loading="lazy"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>What it built</figcaption><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="The first build of the prototype" loading="lazy"></figure></div>
+  </article></div>
+  <div class="wide"><article class="dc rv">
+    <header><small>Decision 01 · One clear next step</small><h3>The main button always shows what to do next</h3><p>A greyed-out button and a warning tag became one button that changes with your booking: Book, then Check in, then Checked in.</p></header>
+    <blockquote><small>My prompt</small>“Make the main button show my next step. Show “Book me a desk” if I have no booking, “Check in” if I booked for today, and “Checked in” once I am done.”</blockquote>
+    <div class="dc-pair stack"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-btn-before.jpg" data-zoom="deskbooking/media/dc-btn-before.jpg" alt="Early build, greyed-out button with a warning tag" loading="lazy"></figure><span class="ar dn" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-day-final.jpg" data-zoom="deskbooking/media/dc-day-final.jpg" alt="Final app, a status line and a button that matches your booking" loading="lazy"></figure></div>
+  </article></div>
+  <div class="wide"><article class="dc rv">
+    <header><small>Decision 02 · One colour, one meaning</small><h3>You can tell every desk apart at a glance</h3><p>Each state now has its own label, colour and pattern, so blue only means your desk.</p></header>
+    <blockquote><small>My prompt</small>“Make booked and checked-in desks look the same. Use one grey and let the label say which is which. Keep my desk blue so it is easy to spot.”</blockquote>
+    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-zone-before.jpg" data-zoom="deskbooking/media/dc-zone-before.jpg" alt="First build, four header colours and buttons on every desk" loading="lazy"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-zone-after.jpg" data-zoom="deskbooking/media/dc-zone-after.jpg" alt="Final app, grey striped booked desks and your desk in blue" loading="lazy"></figure></div>
+  </article></div>
+  <div class="wide"><article class="dc rv">
+    <header><small>Decision 03 · Calm the screen</small><h3>A clearer path from day to desk</h3><p>I toned down the colour so your eye goes to the selected day first, then to which desks are free and which one is yours.</p></header>
+    <blockquote class="rv-note"><small>Heuristic review</small>“The bold blue and teal headers make it harder to spot which desks are free and which one is yours. Tone down the headers so those details stand out.”</blockquote>
+    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg" data-zoom="deskbooking/media/dc-page-after.jpg" alt="Final app, calm layout with colour only for desk status" loading="lazy"></figure></div>
+  </article></div>
 </section>
 
 <hr class="rule">
@@ -1477,5 +1517,6 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 <script>(function(){document.querySelectorAll('.tbtn').forEach(function(b){b.addEventListener('click',function(){(function(){var to=jdTheme.get()==='dark'?'light':'dark',d=document,r=d.documentElement;if(!d.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){jdTheme.set(to);return}var b=d.querySelector('.tbtn'),x=innerWidth-40,y=40;if(b){var q=b.getBoundingClientRect();x=q.left+q.width/2;y=q.top+q.height/2}var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));if(!d.getElementById('jdcirc')){var st=d.createElement('style');st.id='jdcirc';st.textContent='html.jdcirc::view-transition-old(root),html.jdcirc::view-transition-new(root){animation:none;mix-blend-mode:normal}html.jdcirc::view-transition-old(root){z-index:1}html.jdcirc::view-transition-new(root){z-index:2}';d.head.appendChild(st)}r.classList.add('jdcirc');var t=d.startViewTransition(function(){jdTheme.set(to)});t.ready.then(function(){r.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+R+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})});t.finished.finally(function(){r.classList.remove('jdcirc')})})()})});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/^[\w\/-]+\.html(\?|#|$)/.test(h))return;
 var p=h.split('#'),q=p[0].replace(/([?&])theme=(light|dark)&?/,'$1').replace(/[?&]$/,'');a.setAttribute('href',q+(q.indexOf('?')>-1?'&':'?')+'theme='+jdTheme.get()+(p[1]!=null?'#'+p[1]:''))},true)})();</script>
+<script>(function(){function place(){document.querySelectorAll('.dc-pair.lr').forEach(function(d){var a=d.querySelector('.ar');var im=d.querySelectorAll('img');if(!a||im.length<2)return;a.style.marginTop='';a.style.transform='';if(getComputedStyle(d).gridTemplateColumns.split(' ').length<3){a.style.alignSelf='';return}var t=d.getBoundingClientRect().top,b=im[0].getBoundingClientRect(),f=im[1].getBoundingClientRect();var mid=((b.top+b.bottom)/2+(f.top+f.bottom)/2)/2-t;a.style.alignSelf='start';a.style.transform='none';a.style.marginTop=(mid-a.offsetHeight/2)+'px'})}window.addEventListener('load',place);window.addEventListener('resize',place);document.querySelectorAll('.dc-pair img').forEach(function(i){i.addEventListener('load',place)})})();</script>
 </body>
 </html>
