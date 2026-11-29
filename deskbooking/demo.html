@@ -148,9 +148,8 @@ table.mbt td{height:56px;padding-top:8px;padding-bottom:8px}
 .chip.ok{background:var(--mint);border-color:#BFE0DD;color:var(--green-d)}
 .chip.bad{background:var(--bg);color:var(--mid)}
 
-/* desks: coloured header with white wording.
-   Booked = grey stripes · Your booking = blue stripes · Checked in = solid (no stripes) · Reserved = dark grey stripes */
-.desk{--e:var(--green);display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:0 0 var(--r-card) 0;box-shadow:0 2px 8px rgba(31,57,61,.08);transition:box-shadow .16s ease,transform .16s ease}
+/* Teal marks free desks, blue marks your desk, and light grey marks taken desks. */
+.desk{--e:var(--green);display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:0 0 32px 0;box-shadow:0 2px 8px rgba(31,57,61,.08);transition:box-shadow .16s ease,transform .16s ease}
 .dh{background:var(--e);color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
 .dh small{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .dh svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -164,6 +163,7 @@ table.mbt td{height:56px;padding-top:8px;padding-bottom:8px}
 .desk.in{--e:var(--gray)}
 .desk.in .db{background:#F2F3F4}
 .desk.res{--e:#6E7375}
+.desk.pend .dh,.desk.in .dh,.desk.res .dh{background:#D5D8DA;color:#3E4245}
 .desk.res .db{background:repeating-linear-gradient(135deg,#F2F3F4,#F2F3F4 8px,#E7E9EA 8px,#E7E9EA 16px)}
 .desk.mine{--e:var(--blue)}
 .desk.mine .db{background:var(--sky)}
@@ -453,7 +453,7 @@ const Local={
   save(a){ls.set(this.key,JSON.stringify(a))},
   async init(){return null},
   async list(){return this.all()},
-  async add(b){const a=this.all();b.id=a.reduce((m,x)=>Math.max(m,x.id),0)+1;b.created=new Date().toISOString();a.push(b);this.save(a);return b},
+  async add(b){const a=this.all();b.id=a.reduce((m,x)=>Math.max(m,x.id),0)+1;b.created=demoNow().toISOString();a.push(b);this.save(a);return b},
   async update(id,patch){const a=this.all();const x=a.find(r=>r.id===id);if(x)Object.assign(x,patch);this.save(a)}
 };
 
@@ -508,7 +508,7 @@ function demoSeed(){
   const at=(d,h,m)=>{const x=parse(d);x.setHours(h,m,0,0);return x.toISOString()};
   const openingDay=dates[0];
   const openingDesks=[["04","Justin Dao"],["05","Marcus Bell"],["07","Noah Fischer"],["10","Chloe Martin"]];
-  const created=openingDay===t&&nowMin()>=relMin?new Date().toISOString():at(ymd(addDays(tp,-1)),9,0);
+  const created=at(ymd(addDays(tp,-1)),9,0);
   openingDesks.forEach(([desk,name])=>{
     const checkIn=desk==="07"&&openingDay===t?at(t,8,45):null;
     out.push({id:id++,desk,date:openingDay,name,email:byName[norm(name)].e,status:"Booked",checkIn,cco:true,created});
@@ -542,8 +542,10 @@ function demoSeed(){
 function demoReset(){try{localStorage.removeItem(Local.key)}catch(e){}mem[Local.key]=null;Local.save(demoSeed());}
 /* ---------- state ---------- */
 let store=Local,me={name:"You",email:""},data=[],view="book",sel=null,loadError="",spError="";
-const today=()=>ymd(new Date());
-const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+// Keep the sample calendar and bookings on the same demo day.
+const today=()=>"2026-11-16";
+const nowMin=()=>9*60;
+function demoNow(){const n=parse(today());n.setHours(9,0,0,0);return n}
 function windowDates(){const out=[];const t=parse(today());for(let i=0;i<=CONFIG.windowDays;i++){const d=addDays(t,i);if(!isWeekend(d))out.push(ymd(d))}return out}
 
 /* A booking is: Booked, In (checked in), Released (today, past cut-off, no check-in), No-show (past day, no check-in), Cancelled */
@@ -607,7 +609,7 @@ async function cancel(id){
 async function checkin(id){
   const b=data.find(x=>x.id===id);if(!b||!isMine(b))return;
   if(b.date!==today()){toast("You can check in on the day");return}
-  try{await store.update(id,{checkIn:new Date().toISOString()});await reload();toast("Checked in. Enjoy your day!")}catch(e){toast("Could not save: "+e.message)}
+  try{await store.update(id,{checkIn:demoNow().toISOString()});await reload();toast("Checked in. Enjoy your day!")}catch(e){toast("Could not save: "+e.message)}
   render();
 }
 async function refresh(){await reload();render()}
@@ -642,9 +644,10 @@ function deskTile(d,date){
       if(s==="Booked"&&date===today())acts+=`<button class="btn sm" type="button" data-a="in" data-id="${h.id}">Check in</button>`;
       acts+=`<button class="btn r sm" type="button" data-a="cancel" data-id="${h.id}">Cancel</button>`;
     }
-    const lab=isIn?`${TICK}Checked in`:(mine?"Your desk":"Booked");
+    const lab=isIn?"Checked in":(mine?"Your desk":"Booked");
+    const check=isIn?`<span class="tk" aria-hidden="true">${TICK}</span>`:"";
     const portrait=avatar(h.name,h.email,"sm"+(mine?" m":""));
-    return `<div class="desk ${cls}"><div class="dh"><span>${num}</span><small>${lab}</small></div><div class="db"><div class="who">${portrait}${pn0(h)}${chip}</div>${sub}<div class="acts">${acts}</div></div></div>`;
+    return `<div class="desk ${cls}"><div class="dh"><span>${num}</span><small>${lab}</small></div><div class="db"><div class="who">${portrait}${pn0(h)}${check}${chip}</div>${sub}<div class="acts">${acts}</div></div></div>`;
   }
   const rel=data.find(b=>b.desk===d.id&&b.date===date&&state(b)==="Released");
   const w=whyNot(d.id,date);
@@ -865,7 +868,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("click",e=>{if(e.target.id==="dreset"){demoReset();reload().then(render);toast("Demo data reset")}});
 (async function start(){
-  store=Local;Local.key="cco_desk_demo_"+today();me={name:"Justin Dao",email:"justin.dao@example.com"};
+  store=Local;Local.key="cco_desk_demo_sample_"+today();me={name:"Justin Dao",email:"justin.dao@example.com"};
   if(!Local.all().length)Local.save(demoSeed());
   await reload();if(CONFIG.logoUrl)$("#logo").innerHTML=`<img src="${esc(CONFIG.logoUrl)}" alt="Vale">`;render();
   setInterval(()=>{if(!document.hidden&&!popEl)refresh()},60000);
