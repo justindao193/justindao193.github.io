@@ -148,9 +148,8 @@ table.mbt td{height:56px;padding-top:8px;padding-bottom:8px}
 .chip.ok{background:var(--mint);border-color:#BFE0DD;color:var(--green-d)}
 .chip.bad{background:var(--bg);color:var(--mid)}
 
-/* desks: coloured header with white wording.
-   Booked = grey stripes · Your booking = blue stripes · Checked in = solid (no stripes) · Reserved = dark grey stripes */
-.desk{--e:var(--green);display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:0 0 var(--r-card) 0;box-shadow:0 2px 8px rgba(31,57,61,.08);transition:box-shadow .16s ease,transform .16s ease}
+/* Teal marks free desks, blue marks your desk, and light grey marks taken desks. */
+.desk{--e:var(--green);display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:0 0 32px 0;box-shadow:0 2px 8px rgba(31,57,61,.08);transition:box-shadow .16s ease,transform .16s ease}
 .dh{background:var(--e);color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:14.5px}
 .dh small{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
 .dh svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -164,6 +163,7 @@ table.mbt td{height:56px;padding-top:8px;padding-bottom:8px}
 .desk.in{--e:var(--gray)}
 .desk.in .db{background:#F2F3F4}
 .desk.res{--e:#6E7375}
+.desk.pend .dh,.desk.in .dh,.desk.res .dh{background:#D5D8DA;color:#3E4245}
 .desk.res .db{background:repeating-linear-gradient(135deg,#F2F3F4,#F2F3F4 8px,#E7E9EA 8px,#E7E9EA 16px)}
 .desk.mine{--e:var(--blue)}
 .desk.mine .db{background:var(--sky)}
@@ -644,9 +644,10 @@ function deskTile(d,date){
       if(s==="Booked"&&date===today())acts+=`<button class="btn sm" type="button" data-a="in" data-id="${h.id}">Check in</button>`;
       acts+=`<button class="btn r sm" type="button" data-a="cancel" data-id="${h.id}">Cancel</button>`;
     }
-    const lab=isIn?`${TICK}Checked in`:(mine?"Your desk":"Booked");
+    const lab=isIn?"Checked in":(mine?"Your desk":"Booked");
+    const check=isIn?`<span class="tk" aria-hidden="true">${TICK}</span>`:"";
     const portrait=avatar(h.name,h.email,"sm"+(mine?" m":""));
-    return `<div class="desk ${cls}"><div class="dh"><span>${num}</span><small>${lab}</small></div><div class="db"><div class="who">${portrait}${pn0(h)}${chip}</div>${sub}<div class="acts">${acts}</div></div></div>`;
+    return `<div class="desk ${cls}"><div class="dh"><span>${num}</span><small>${lab}</small></div><div class="db"><div class="who">${portrait}${pn0(h)}${check}${chip}</div>${sub}<div class="acts">${acts}</div></div></div>`;
   }
   const rel=data.find(b=>b.desk===d.id&&b.date===date&&state(b)==="Released");
   const w=whyNot(d.id,date);

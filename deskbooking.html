@@ -1134,17 +1134,15 @@ details.more .mbody p.t:first-child{margin-top:4px}
     .db-research-prompt[open]::details-content{block-size:auto;opacity:1}
   }
 }
-.db-findings{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.db-findings>div{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2cqi,24px)}
-.db-findings>.db-ins{grid-column:span 7;background:var(--red);border-color:var(--red);color:#fff}
-.db-findings>div:nth-child(2){grid-column:span 5}
+.db-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
+.db-findings>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.2cqi,24px)}
+.db-findings>.db-ins{background:var(--red);border-color:var(--red);color:#fff}
 .db-findings>div{display:flex;flex-direction:column;justify-content:center;gap:8px;text-align:left}
 .db-findings b{display:block;font-family:var(--serif);font-weight:370;font-size:clamp(36px,5cqi,54px);line-height:1;letter-spacing:-.03em}
 .db-findings p{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
-.db-ins b{font-size:clamp(42px,6cqi,64px)}
-.db-ins p{margin:0;font-family:var(--serif);font-size:clamp(18px,2.4cqi,24px);line-height:1.25;color:inherit}
+.db-ins p{color:inherit}
 @container (max-width:560px){.db-findings{gap:12px}}
-@container (max-width:330px){.db-findings{grid-template-columns:1fr}.db-findings>div,.db-findings>.db-ins,.db-findings>div:nth-child(2){grid-column:1}}
+@container (max-width:330px){.db-findings{grid-template-columns:1fr}}
 .db-hmw2{margin-top:24px}
 .db-hmw2 small{font:12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .db-hmw2 p{font-size:clamp(22px,2.4vw,28px)!important;line-height:1.3;margin-top:8px}
@@ -1297,9 +1295,10 @@ i.p{background:#e9f5f4;border-color:#bfe0dd}i.l{background:#eaf6fc;border-color:
 .mpill{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #c4c8cb;background:#fff}
 .mpill.old{background:#3cb5e5;border-color:#3cb5e5;color:#fff}
 @media(max-width:900px){.db-review{grid-template-columns:1fr}}@media(max-width:480px){.db-fx .fx{grid-template-columns:1fr}}
-#ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:cover;object-position:50% 0}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
+#ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:contain;object-position:center}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
 .dc{padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:18px}
-#ai .wide + .wide > .dc{margin-top:16px!important}
+.dc-calm{padding-inline:clamp(18px,2.2vw,28px);padding-bottom:clamp(18px,2.2vw,28px)}
+#ai .wide + .wide > .dc{margin-top:clamp(20px,2vw,24px)!important}
 .dc header small{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .dc h3{margin:10px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,28px);line-height:1.2}
 .dc header p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted)}
@@ -1430,7 +1429,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <figure class=""><div class="im"><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="Version 1 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>First build</b>Too crowded</figcaption></figure>
   <figure class=""><div class="im"><img src="deskbooking/media/it-v2.jpg" data-zoom="deskbooking/media/it-v2.jpg" alt="Version 2 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>Brand pass</b>Switched to company colours</figcaption></figure>
   <figure class=""><div class="im"><img src="deskbooking/media/it-v3.jpg" data-zoom="deskbooking/media/it-v3.jpg" alt="Version 3 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>Simplified</b>Booked desks greyed out</figcaption></figure>
-  <figure class="fin"><div class="im"><img src="deskbooking/media/it-final.jpg" data-zoom="deskbooking/media/it-final.jpg" alt="Final design" loading="lazy" width="2410" height="1638"></div><figcaption><b>Final</b>The demo you can try below</figcaption></figure>
+  <figure class="fin"><div class="im"><img src="deskbooking/media/it-final.jpg?v=2" data-zoom="deskbooking/media/it-final.jpg?v=2" alt="Final design" loading="lazy" width="2400" height="1290"></div><figcaption><b>Final</b>The demo you can try below</figcaption></figure>
 </div></div>
 
   <div class="col db-fh"><small>How I steered it</small><h3>Three decisions that shaped the app</h3></div>
@@ -1447,12 +1446,12 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div class="wide"><article class="dc rv">
     <header><small>Decision 02 · One colour, one meaning</small><h3>You can tell every desk apart at a glance</h3><p>Each state now has its own label, colour and pattern, so blue only means your desk.</p></header>
     <blockquote><small>My prompt</small>Make booked and checked-in desks look the same. Use one grey and let the label say which is which. Keep my desk blue so it is easy to spot.</blockquote>
-    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-zone-before.jpg" data-zoom="deskbooking/media/dc-zone-before.jpg" alt="First build, four header colours and buttons on every desk" loading="lazy" width="1594" height="794"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-zone-after.jpg" data-zoom="deskbooking/media/dc-zone-after.jpg" alt="Final app, grey striped booked desks and your desk in blue" loading="lazy" width="1614" height="890"></figure></div>
+    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-zone-before.jpg" data-zoom="deskbooking/media/dc-zone-before.jpg" alt="First build, four header colours and buttons on every desk" loading="lazy" width="1594" height="794"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-zone-after.jpg?v=2" data-zoom="deskbooking/media/dc-zone-after.jpg?v=2" alt="Final app, grey striped booked desks and your desk in blue" loading="lazy" width="1614" height="890"></figure></div>
   </article></div>
-  <div class="wide"><article class="dc rv">
+  <div class="wide"><article class="dc dc-calm rv">
     <header><small>Decision 03 · Calm the screen</small><h3>A clearer path from day to desk</h3><p>I toned down the colour so your eye goes to the selected day first, then to which desks are free and which one is yours.</p></header>
     <blockquote class="rv-note"><small>AI heuristic review</small>“The bold blue and teal headers make it harder to spot which desks are free and which one is yours. Tone down the headers so those details stand out.”</blockquote>
-    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy" width="2532" height="1640"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg" data-zoom="deskbooking/media/dc-page-after.jpg" alt="Final app, calm layout with colour only for desk status" loading="lazy" width="2530" height="1640"></figure></div>
+    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy" width="2532" height="1640"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg?v=2" data-zoom="deskbooking/media/dc-page-after.jpg?v=2" alt="Final app, calm layout with colour only for desk status" loading="lazy" width="2560" height="1640"></figure></div>
   </article></div>
 </section>
 
@@ -1461,21 +1460,21 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
     <p class="eb">The solution</p>
     <h2>Book, check in or cancel from one page</h2>
     <a class="db-try db-try-desktop" href="#try">Try the demo <span aria-hidden="true">&#8595;</span></a>
-    <a class="db-try db-try-mobile" href="deskbooking/demo.html" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&#8599;</span></a>
+    <a class="db-try db-try-mobile" href="deskbooking/demo.html?v=2" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">&#8599;</span></a>
   </div>
   <div class="wide" id="try" tabindex="-1"><div class="stage" id="trystage">
-    <div class="desk"><iframe src="deskbooking/demo.html" title="Desk booking demo" loading="lazy"></iframe></div>
-    <a class="mob-open" href="deskbooking/demo.html" target="_blank" rel="noopener" aria-label="Try the desk booking demo"><img src="deskbooking/media/demo-preview.jpg" alt="Desk booking calendar and desk cards" width="1280" height="820" loading="lazy"></a>
+    <div class="desk"><iframe src="deskbooking/demo.html?v=2" title="Desk booking demo" loading="lazy"></iframe></div>
+    <a class="mob-open" href="deskbooking/demo.html?v=2" target="_blank" rel="noopener" aria-label="Try the desk booking demo"><img src="deskbooking/media/demo-preview.jpg?v=2" alt="Desk booking calendar and desk cards" width="1280" height="820" loading="lazy"></a>
   </div></div>
 
   <div class="col db-fh"><small>01 · Plan an office day</small><h3>Pick a day by how many desks are free</h3><p>Full-day bookings only, so partial hours can no longer overlap</p></div>
-  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/plan.mp4" poster="deskbooking/media/plan.jpg" muted loop playsinline autoplay preload="none" aria-label="Choosing a day and booking a desk"></video></div></div>
+  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/plan.mp4?v=2" poster="deskbooking/media/plan.jpg?v=2" muted loop playsinline autoplay preload="none" aria-label="Choosing a day and booking a desk"></video></div></div>
 
   <div class="col db-fh"><small>02 · Manage a booking</small><h3>Every booking, past and upcoming, in one list</h3><p>See where you are sitting next, and where you sat before</p></div>
-  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/manage.mp4" poster="deskbooking/media/manage.jpg" muted loop playsinline autoplay preload="none" aria-label="Checking in from My bookings"></video></div></div>
+  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/manage.mp4?v=2" poster="deskbooking/media/manage.jpg?v=2" muted loop playsinline autoplay preload="none" aria-label="Checking in from My bookings"></video></div></div>
 
   <div class="col db-fh"><small>03 · Identify the holder</small><h3>Every booked desk shows who has it</h3><p>The old tool hid names. Now you know who to ask if plans change.</p></div>
-  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/holder.mp4" poster="deskbooking/media/holder.jpg" muted loop playsinline autoplay preload="none" aria-label="Desk cards showing who booked each desk"></video></div></div>
+  <div class="wide"><div class="db-vid rv"><video src="deskbooking/media/holder.mp4?v=2" poster="deskbooking/media/holder.jpg?v=2" muted loop playsinline autoplay preload="none" aria-label="Desk cards showing who booked each desk"></video></div></div>
 </section>
 
 <section id="launch">
@@ -1511,7 +1510,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
 <div class="col"><p class="eb">What I learned</p><h2>Speed is not the same as certainty</h2></div><div class="wide"><div class="lessons rv">
 <div><span class="lv">Users</span><b>Test with people sooner</b><p>AI did most early testing. Two people saw it near the end.</p></div>
 <div><span class="lv">Feasibility</span><b>Bring IT in on day one</b><p>Platform limits should shape the design, not surprise it</p></div>
-<div><span class="lv">Next</span><b>Make it last</b><p>Document it for a hand-off, and let usage data guide fixes</p></div>
+<div><span class="lv">Next</span><b>Make it last</b><p>I maintain the app now. Before my co-op ends, I will document it so someone else can take over and use booking data to guide future fixes.</p></div>
 </div></div>
 </section>
 
