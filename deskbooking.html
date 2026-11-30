@@ -1251,10 +1251,10 @@ details.more .mbody p.t:first-child{margin-top:4px}
 #results .strip3>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.8cqi,30px);display:grid;grid-template-rows:auto var(--result-number-height) 1fr;align-items:start;row-gap:7px;text-align:left}
 #results .strip3 b{margin:0;align-self:center;font-size:var(--result-number-height);line-height:1;transform:translateY(.08em)}
 #results .strip3>div>span{margin:0;padding:0;font-size:15.5px;line-height:1.5}
-#results .strip3 .result-gain{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+#results .strip3 .result-gain{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}#results .strip3 .result-gain{margin-top:1.5em}
 .result-gain strong{display:inline-block;padding-inline:10px;border-radius:999px;background:#fff;color:#85291f;font-weight:600}
 #results .strip3>div+div b{color:var(--ink)}
-#results .strip3>.result-primary{background:color-mix(in srgb,var(--red) 72%,#521911);border-color:transparent;color:#fff}
+#results .strip3>.result-primary{background:var(--red);border-color:transparent;color:#fff}
 #results .result-primary small,#results .result-primary b{color:inherit}
 @container case-study (560px < width <= 800px){
   .db-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1295,7 +1295,7 @@ i.p{background:#e9f5f4;border-color:#bfe0dd}i.l{background:#eaf6fc;border-color:
 .mpill{font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;border:1.5px solid #c4c8cb;background:#fff}
 .mpill.old{background:#3cb5e5;border-color:#3cb5e5;color:#fff}
 @media(max-width:900px){.db-review{grid-template-columns:1fr}}@media(max-width:480px){.db-fx .fx{grid-template-columns:1fr}}
-#ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:contain;object-position:center}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
+#ai .db-it{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:16px!important}#ai .db-it figure{grid-column:span 2}#ai .db-it figure:nth-child(n+4){grid-column:span 3}#ai .db-it .sk{grid-row:auto!important}#ai .db-it .fin img{object-fit:cover;object-position:center}#ai .db-it .sk .im{aspect-ratio:1220/819!important}#ai .db-it .im{aspect-ratio:1220/819!important}#ai .db-it figure{padding:10px 10px 14px}#ai .db-it figcaption{font-size:14px;line-height:1.4}@media(max-width:900px){#ai .db-it{grid-template-columns:repeat(2,minmax(0,1fr))!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}@media(max-width:520px){#ai .db-it{grid-template-columns:minmax(0,1fr)!important}#ai .db-it figure,#ai .db-it figure:nth-child(n+4){grid-column:auto}}
 .dc{padding:clamp(22px,3vw,36px);background:var(--card);border:1px solid var(--line);border-radius:18px}
 .dc-calm{padding-inline:clamp(18px,2.2vw,28px);padding-bottom:clamp(18px,2.2vw,28px)}
 #ai .wide + .wide > .dc{margin-top:clamp(20px,2vw,24px)!important}
@@ -1429,7 +1429,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <figure class=""><div class="im"><img src="deskbooking/media/it-v1.jpg" data-zoom="deskbooking/media/it-v1.jpg" alt="Version 1 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>First build</b>Too crowded</figcaption></figure>
   <figure class=""><div class="im"><img src="deskbooking/media/it-v2.jpg" data-zoom="deskbooking/media/it-v2.jpg" alt="Version 2 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>Brand pass</b>Switched to company colours</figcaption></figure>
   <figure class=""><div class="im"><img src="deskbooking/media/it-v3.jpg" data-zoom="deskbooking/media/it-v3.jpg" alt="Version 3 prototype" loading="lazy" width="1220" height="819"></div><figcaption><b>Simplified</b>Booked desks greyed out</figcaption></figure>
-  <figure class="fin"><div class="im"><img src="deskbooking/media/it-final.jpg?v=2" data-zoom="deskbooking/media/it-final.jpg?v=2" alt="Final design" loading="lazy" width="2400" height="1290"></div><figcaption><b>Final</b>The demo you can try below</figcaption></figure>
+  <figure class="fin"><div class="im"><img src="deskbooking/media/it-final.jpg?v=4" data-zoom="deskbooking/media/it-final.jpg?v=4" alt="Final desk-booking app with the calendar, desk status and check-in controls" loading="lazy" width="2410" height="1638"></div><figcaption><b>Final</b>The demo you can try below</figcaption></figure>
 </div></div>
 
   <div class="col db-fh"><small>How I steered it</small><h3>Three decisions that shaped the app</h3></div>
@@ -1451,7 +1451,7 @@ top();document.addEventListener('DOMContentLoaded',top);addEventListener('load',
   <div class="wide"><article class="dc dc-calm rv">
     <header><small>Decision 03 · Calm the screen</small><h3>A clearer path from day to desk</h3><p>I toned down the colour so your eye goes to the selected day first, then to which desks are free and which one is yours.</p></header>
     <blockquote class="rv-note"><small>AI heuristic review</small>“The bold blue and teal headers make it harder to spot which desks are free and which one is yours. Tone down the headers so those details stand out.”</blockquote>
-    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy" width="2532" height="1640"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg?v=2" data-zoom="deskbooking/media/dc-page-after.jpg?v=2" alt="Final app, calm layout with colour only for desk status" loading="lazy" width="2560" height="1640"></figure></div>
+    <div class="dc-pair lr"><figure><figcaption>Before</figcaption><img src="deskbooking/media/dc-page-before.jpg" data-zoom="deskbooking/media/dc-page-before.jpg" alt="First build, coloured section bars and a crowded day summary" loading="lazy" width="2532" height="1640"></figure><span class="ar rt" aria-hidden="true">→</span><figure class=af><figcaption>Final</figcaption><img src="deskbooking/media/dc-page-after.jpg?v=3" data-zoom="deskbooking/media/dc-page-after.jpg?v=3" alt="Final app, calm layout with colour only for desk status" loading="lazy" width="2530" height="1640"></figure></div>
   </article></div>
 </section>
 
