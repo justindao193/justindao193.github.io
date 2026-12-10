@@ -1004,18 +1004,6 @@ document.addEventListener('click',function(e){
   .tl-h span{font-size:11px!important;line-height:1.25}
   .tl-r b{grid-column:1/-1!important;grid-row:1;font-size:14px!important;margin-bottom:2px}
   .tl-r i{grid-row:2;height:38px!important;font-size:12px!important;border-radius:9px}
-  .tl-r i[style*="grid-column:2/3"]{grid-column:1/2!important}
-  .tl-r i[style*="grid-column:3/4"]{grid-column:2/3!important}
-  .tl-r i[style*="grid-column:4/5"]{grid-column:3/4!important}
-  .tl-r i[style*="grid-column:5/6"]{grid-column:4/5!important}
-  .tl-r i[style*="grid-column:2/4"]{grid-column:1/3!important}
-  .tl-r i[style*="grid-column:2/5"]{grid-column:1/4!important}
-  .tl-r i[style*="grid-column: 2 / 3"]{grid-column:1/2!important}
-  .tl-r i[style*="grid-column: 3 / 4"]{grid-column:2/3!important}
-  .tl-r i[style*="grid-column: 4 / 5"]{grid-column:3/4!important}
-  .tl-r i[style*="grid-column: 5 / 6"]{grid-column:4/5!important}
-  .tl-r i[style*="grid-column: 2 / 4"]{grid-column:1/3!important}
-  .tl-r i[style*="grid-column: 2 / 5"]{grid-column:1/4!important}
   .tl-k{display:grid!important;grid-template-columns:1fr 1fr;gap:10px 12px!important;justify-content:start!important;margin-top:20px!important;font-size:12.5px!important}
   .tl-k span{display:flex;align-items:flex-start;line-height:1.3}
   .tl-k i{flex:none;margin:2px 7px 0 0!important}
@@ -1144,6 +1132,24 @@ document.addEventListener('click',function(e){
   .rf2>h3{grid-row:1;grid-column:2;margin:0!important}
   .rf2>p{grid-column:2;margin:0!important;font-size:14.5px!important;line-height:1.55!important}
   .rf2>.rf2-c{grid-column:1/-1;margin-top:10px!important}
+}
+</style>
+<style id="jd-mobile-tl">
+/* Phone fair-test chart (10 Dec 2026): each step is one full-width bar of four columns that line up with the labels above */
+.tlm{display:none}
+@media (max-width:560px){
+  .tl-r>i{display:none!important}
+  .tl-h,.tl-r{grid-template-columns:1fr!important}
+  .tl-h{display:grid!important;grid-template-columns:1.5fr 1fr 1fr 1fr!important;gap:4px!important}
+  .tl-h>span{text-align:center}
+  .tlm{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:4px;grid-column:1/-1;margin-top:6px}
+  .tlm>span{height:36px;border-radius:8px;display:grid;place-items:center;font-size:11.5px;line-height:1;white-space:nowrap;box-sizing:border-box}
+  .tlm .in{background:var(--tint,#EAEAE7);color:var(--muted,#6F6862)}
+  .tlm .ans{background:#fff;border:1.5px dashed var(--accent-line,#9FDDC4);color:var(--accent-ink,#2B7A57)}
+  .tlm .fin{background:var(--accent,#56B97F);color:#fff}
+  .tlm .lk{border:1.5px solid #E2E2DE;color:#A9A9A4}
+  .tlm .lk svg{width:13px;height:13px}
+  .tlm .no{border:1.5px dashed #E4E4E0;background:transparent}
 }
 </style>
 </head>
@@ -1800,6 +1806,22 @@ if(!('IntersectionObserver' in window))return;
 var els=document.querySelectorAll('main>section,#places .pg-tile');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('jd-off',!e.isIntersecting)})},{rootMargin:'400px 0px'});
 els.forEach(function(el){io.observe(el)});
+})();</script>
+<script id="jd-mobile-tl-js">(function(){
+/* Builds the phone version of the fair-test chart from the desktop cells, by column, so it never depends on how the browser writes inline styles */
+document.querySelectorAll('.tl-r').forEach(function(r){
+  var cols=['no','no','no','no'],html=['','','',''];
+  r.querySelectorAll(':scope>i').forEach(function(c){
+    var cs=getComputedStyle(c),a=parseInt(cs.gridColumnStart,10)-2,b=parseInt(cs.gridColumnEnd,10)-2;
+    if(isNaN(a))return;if(isNaN(b)||b<=a)b=a+1;
+    var k=c.classList.contains('fin')?'fin':c.classList.contains('ans')?'ans':c.classList.contains('lk')?'lk':'in';
+    for(var j=a;j<b&&j<4;j++){cols[j]=k;html[j]=(j===a)?c.innerHTML:null}
+  });
+  var bar=document.createElement('div');bar.className='tlm';bar.setAttribute('aria-hidden','true');
+  var j=0;while(j<4){var k=cols[j],e=j+1;while(e<4&&cols[e]===k&&html[e]===null)e++;
+    var sp=document.createElement('span');sp.className=k;sp.style.gridColumn=(j+1)+' / '+(e+1);if(html[j])sp.innerHTML=html[j];bar.appendChild(sp);j=e}
+  r.appendChild(bar);
+});
 })();</script>
 </body>
 </html>
