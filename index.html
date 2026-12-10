@@ -3332,7 +3332,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero.mp4?v=18','deskbooking/media/hero.jpg?v=18'],'instacart.html':['instacart/media/instacart-promo.mp4?v=9','instacart/media/instacart-promo.jpg?v=9']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero.jpg?v=18'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo.jpg?v=9']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
