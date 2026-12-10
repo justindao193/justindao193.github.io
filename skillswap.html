@@ -2370,13 +2370,15 @@ document.addEventListener('click',function(e){
   html .jd-menu-host>.site-nav-menu,html .jd-menu-host>.tnav,.wrap>nav[aria-label="Main"] .site-nav-menu,header.top>.tnav{display:none!important}
   .jd-sheet{display:flex;flex-direction:column;justify-content:space-between;position:fixed;inset:0;z-index:65;padding:calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));background:var(--jd-sheet-bg,#fff);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
   html.jd-sheet-open .jd-sheet{opacity:1;visibility:visible;transition:opacity .3s ease}
-  html.jd-sheet-open,html.jd-sheet-open body{overflow:hidden!important}
+  .jd-sheet{overscroll-behavior:contain;touch-action:none}
+  .jd-sheet-foot a{gap:7px;padding:0 13px!important;font-size:14.5px!important}  .jd-sheet-foot div{gap:8px!important;flex-wrap:nowrap!important}
   html.jd-sheet-open :is(.wrap>nav[aria-label="Main"],header.top){z-index:80!important;transform:none!important}
   html.jd-sheet-open :is(.wrap>nav[aria-label="Main"],header.top)::before{opacity:0!important}
   .jd-sheet nav{display:flex;flex-direction:column;align-items:stretch!important;text-align:left!important;width:100%}
   .jd-sheet-link{justify-content:flex-start!important;width:100%;box-sizing:border-box;margin:0!important}
   .jd-sheet-link{display:flex;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid rgba(26,25,24,.08);font-size:32px;font-weight:500;line-height:1.1;letter-spacing:-.025em;color:#A8A29D;text-decoration:none;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),color .2s ease}
-  .jd-sheet-link:first-child{border-top:1px solid rgba(26,25,24,.08)}
+  .jd-sheet-link:first-child{border-top:0}
+  html.jd-sheet-open header.top{box-shadow:none!important}
   html.jd-sheet-open .jd-sheet-link{opacity:1;transform:none;transition-delay:calc(var(--i) * 60ms + 80ms),calc(var(--i) * 60ms + 80ms),0s}
   .jd-sheet-link[aria-current="page"]{color:#1A1918}
   .jd-sheet-link:active{color:#1A1918}
@@ -2435,9 +2437,17 @@ document.addEventListener('click',function(e){
   html.jd-hdr-hide header.top{transform:translateY(-100%)!important}
   header.top{transition:transform .6s cubic-bezier(.32,.72,0,1),box-shadow .25s ease!important}
   html.jd-hdr-scrolled header.top{box-shadow:0 1px 0 rgba(26,25,24,.08)}
-  .jd-topcap{position:fixed;left:0;right:0;top:0;height:3px;background:#fff;z-index:79;pointer-events:none}
+  header.top{z-index:81!important}
+  .jd-topcap{position:fixed;left:0;right:0;top:-60px;height:76px;background:#fff;z-index:80;pointer-events:none}
 }
 @media (min-width:601px){.jd-topcap{display:none}}
+</style>
+<style id="jd-mobile-perf">
+/* Phone performance (10 Dec 2026): sections that are off screen skip rendering and their animations until they scroll near; nothing changes visually */
+@media (max-width:560px){
+  main>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 1400px}
+  html.jd-cv-off main>section{content-visibility:visible!important}
+}
 </style>
 </head>
 <body>
@@ -2913,7 +2923,7 @@ function init(){
     list.appendChild(a);return a;
   });
   var foot=document.createElement('div');foot.className='jd-sheet-foot';
-  foot.innerHTML='<p>Say hi</p><div><a href="https://www.linkedin.com/in/justin-dao1903/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:justindao193@gmail.com">Email</a><a href="Justin-Dao-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>';
+  foot.innerHTML='<p>Say hi</p><div><a href="https://www.linkedin.com/in/justin-dao1903/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="mailto:justindao193@gmail.com"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Email</a><a href="Justin-Dao-Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume</a></div>';
   sheet.appendChild(list);sheet.appendChild(foot);document.body.appendChild(sheet);
   var root=document.documentElement;
   function mark(){var cur=links.findIndex(function(o){return o.getAttribute('aria-current')==='page'});if(cur<0)cur=0;
@@ -2921,7 +2931,7 @@ function init(){
   function open(){mark();root.classList.add('jd-sheet-open');sheet.setAttribute('aria-hidden','false')}
   function close(){root.classList.remove('jd-sheet-open');sheet.setAttribute('aria-hidden','true');host.classList.remove('jd-menu-open');var b=host.querySelector('.jd-burger');if(b)b.setAttribute('aria-expanded','false')}
   new MutationObserver(function(){var on=host.classList.contains('jd-menu-open');if(on&&!root.classList.contains('jd-sheet-open'))open();else if(!on&&root.classList.contains('jd-sheet-open'))close()}).observe(host,{attributes:true,attributeFilter:['class']});
-  sheet.addEventListener('click',function(e){e.stopPropagation()});
+  sheet.addEventListener('click',function(e){e.stopPropagation()});sheet.addEventListener('wheel',function(e){e.preventDefault()},{passive:false});sheet.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
   addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   matchMedia('(max-width:560px)').addEventListener('change',function(m){if(!m.matches)close()});
   addEventListener('pageshow',close);
@@ -2929,5 +2939,17 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 <script id="jd-topcap-js">(function(){var c=document.createElement('div');c.className='jd-topcap';c.setAttribute('aria-hidden','true');document.body.appendChild(c)})();</script>
+<script id="jd-anchor-js">(function(){
+/* Phone: in-page links render every section first, so the jump lands exactly on its target */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+  var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;
+  e.preventDefault();var root=document.documentElement;root.classList.add('jd-cv-off');
+  var go=function(sm){var y=t.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(t).scrollMarginTop)||0);scrollTo({top:y,behavior:sm?'smooth':'auto'})};
+  requestAnimationFrame(function(){go(true);[700,1300,2000].forEach(function(ms){setTimeout(function(){if(Math.abs(t.getBoundingClientRect().top-(parseFloat(getComputedStyle(t).scrollMarginTop)||0))>6)go(ms<2000)},ms)});
+    setTimeout(function(){root.classList.remove('jd-cv-off')},2600)});
+  history.replaceState(null,'',id);
+});
+})();</script>
 </body>
 </html>
