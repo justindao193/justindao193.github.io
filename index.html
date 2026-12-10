@@ -2084,6 +2084,12 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 @keyframes jdWordM{from{opacity:0;transform:translateY(.5em)}45%{opacity:1}to{opacity:1;transform:none}}
 @media (max-width:600px) and (prefers-reduced-motion:reduce){#work.jd-intro .hc-line .hwi,#work.jd-intro .hc-h .ic3d,#work.jd-intro .hc-career{animation:none!important}}
 </style>
+<style id="jd-mobile-frog">/* Phone: show the whole frog, feet included (10 Dec 2026). */
+@media (max-width:600px){
+  #places .pg-frog .pg-media{aspect-ratio:4/3!important;height:auto!important}
+  #places .pg-frog .pg-media img{position:absolute!important;left:50%!important;top:50%!important;width:auto!important;height:104%!important;max-width:none!important;transform:translate(-50%,-50%)!important}
+}
+</style>
 </head>
 <body>
 
