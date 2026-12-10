@@ -2074,11 +2074,11 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:none}}
 </style>
-<style id="jd-mobile-intro-words">/* Phone: words rise across the jelly wiggle, first word as it starts, last word as it ends (10 Dec 2026). */
+<style id="jd-mobile-intro-words">/* Phone: same pop-in as desktop, timed from the moment the jelly really starts wiggling (10 Dec 2026). */
 @media (max-width:600px){
-  #work.jd-intro .hc-line .hwi{animation:jdWordM .6s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 96ms) both;animation-play-state:paused}
-  #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdWordM .6s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 96ms) both;animation-play-state:paused}
-  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .5s cubic-bezier(.22,1,.36,1) 1.2s both;animation-play-state:paused}
+  #work.jd-intro .hc-line .hwi{animation:jdPopIn .55s cubic-bezier(.2,1.25,.4,1) calc(var(--i) * 12ms) both;animation-play-state:paused}
+  #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdIconIn .55s cubic-bezier(.2,1.25,.4,1) calc(var(--i) * 12ms) both;animation-play-state:paused}
+  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .45s cubic-bezier(.22,1,.36,1) .7s both;animation-play-state:paused}
   html.jd-wig #work.jd-intro .hc-line .hwi,html.jd-wig #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]),html.jd-wig body #work.jd-intro.vis .grid>.hc .hc-career{animation-play-state:running}
 }
 @keyframes jdWordM{from{opacity:0;transform:translateY(.5em)}45%{opacity:1}to{opacity:1;transform:none}}
