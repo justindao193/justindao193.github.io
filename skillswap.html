@@ -2426,6 +2426,19 @@ document.addEventListener('click',function(e){
   .jd-sheet-link:hover .jd-sheet-arrow{opacity:0;transform:none!important}
 }
 </style>
+<style id="jd-mobile-header-solid">
+/* Phone (10 Dec 2026): solid header with no fade band; a fixed cap at the very top so iPhone Safari tints the status bar with the page colour instead of showing blurred content */
+@media (max-width:600px){
+  html{background:#fff!important}
+  header.top{background:#fff!important}
+  header.top::before{display:none!important}
+  html.jd-hdr-hide header.top{transform:translateY(-100%)!important}
+  header.top{transition:transform .6s cubic-bezier(.32,.72,0,1),box-shadow .25s ease!important}
+  html.jd-hdr-scrolled header.top{box-shadow:0 1px 0 rgba(26,25,24,.08)}
+  .jd-topcap{position:fixed;left:0;right:0;top:0;height:3px;background:#fff;z-index:79;pointer-events:none}
+}
+@media (min-width:601px){.jd-topcap{display:none}}
+</style>
 </head>
 <body>
 
@@ -2868,7 +2881,7 @@ addEventListener('pageshow',function(){set(false)});
 })();</script>
 <script id="jd-mobile-header-hide-js">(function(){
 var mq=matchMedia('(max-width:600px)'),root=document.documentElement,last=scrollY,acc=0,tick=false;
-function upd(){tick=false;var y=Math.max(0,scrollY),d=y-last;last=y;
+function upd(){tick=false;var y=Math.max(0,scrollY),d=y-last;last=y;root.classList.toggle('jd-hdr-scrolled',y>4);
   if(!mq.matches||y<80||document.querySelector('.jd-menu-open')){root.classList.remove('jd-hdr-hide');acc=0;return}
   if((d>0)!==(acc>0))acc=0;acc+=d;
   if(acc>24)root.classList.add('jd-hdr-hide');else if(acc<-12)root.classList.remove('jd-hdr-hide');}
@@ -2915,5 +2928,6 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
+<script id="jd-topcap-js">(function(){var c=document.createElement('div');c.className='jd-topcap';c.setAttribute('aria-hidden','true');document.body.appendChild(c)})();</script>
 </body>
 </html>
