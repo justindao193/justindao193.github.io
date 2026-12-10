@@ -1800,18 +1800,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var seen=new WeakSet(),io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.1}):null;function scan(){document.querySelectorAll('.pg-vid').forEach(function(v){if(seen.has(v))return;seen.add(v);v.muted=true;if(io){io.observe(v)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})}scan();document.addEventListener('DOMContentLoaded',scan);window.addEventListener('load',scan);window.addEventListener('hashchange',function(){setTimeout(scan,60)});document.addEventListener('click',function(){setTimeout(scan,120)},true);if('MutationObserver' in window){new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true})}window.jdPgScan=scan})();
 </script>
 <style id="jd-playground-header-fade">
-/* Playground header (10 Dec 2026): solid bar with a hairline instead of a live blur, which was costly while scrolling. */
+/* Playground header (10 Dec 2026): plain solid bar, no line, instead of a live blur, which was costly while scrolling. */
 html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"]){--header-height:76px}
 html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   content:"";position:absolute;inset:0 auto auto;left:calc(50% - 50vw);width:100vw;z-index:-1;
-  height:var(--header-height);pointer-events:none;background:var(--bg);
-  box-shadow:0 1px 0 rgba(26,25,24,.08)
+  height:var(--header-height);pointer-events:none;background:var(--bg)
 }
 @media (max-width:1000px){
   html:has(#places.vis) .wrap>nav[aria-label="Main"]{position:sticky;top:0;--header-height:64px}
-}
-@media (max-width:600px){
-  html:has(#places.vis) .wrap>nav[aria-label="Main"]::before{box-shadow:none}
 }
 </style>
 <!-- Vercel Web Analytics (10 Dec 2026) -->
