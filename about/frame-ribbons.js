@@ -117,7 +117,7 @@
   function tick(now) {
     frame = 0;
     if (!visible.size || document.hidden || motion.matches) return;
-    if (!lastPaint || now - lastPaint >= 32) {
+    if (!lastPaint || now - lastPaint >= 50) { // 20 fps is plenty for these slow clouds (10 Dec 2026)
       if (lastPaint) elapsed += Math.min(now - lastPaint, 65) / 1000;
       lastPaint = now;
       paint(elapsed);
