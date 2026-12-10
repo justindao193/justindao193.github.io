@@ -2084,10 +2084,10 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 @keyframes jdWordM{from{opacity:0;transform:translateY(.5em)}45%{opacity:1}to{opacity:1;transform:none}}
 @media (max-width:600px) and (prefers-reduced-motion:reduce){#work.jd-intro .hc-line .hwi,#work.jd-intro .hc-h .ic3d,#work.jd-intro .hc-career{animation:none!important}}
 </style>
-<style id="jd-mobile-frog">/* Phone: show the whole frog, feet included (10 Dec 2026). */
+<style id="jd-mobile-frog">/* Show the whole frog, feet included, on every screen (10 Dec 2026). Phone gets a taller 4:3 tile. */
+#places .pg-frog .pg-media img{position:absolute!important;left:50%!important;top:50%!important;width:auto!important;height:104%!important;max-width:none!important;transform:translate(-50%,-50%)!important}
 @media (max-width:600px){
   #places .pg-frog .pg-media{aspect-ratio:4/3!important;height:auto!important}
-  #places .pg-frog .pg-media img{position:absolute!important;left:50%!important;top:50%!important;width:auto!important;height:104%!important;max-width:none!important;transform:translate(-50%,-50%)!important}
 }
 </style>
 </head>
@@ -2364,8 +2364,8 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
           </div>
           <div class="pg-col">
           <div class="pg-tile pg-cover pg-clock"><span class="pg-media" style="aspect-ratio:4/3"><span class="fc" role="img" aria-label="A red flip clock showing the current time" data-fc><span class="fc-face"><span class="fc-h top"><span class="fc-t">00:00</span></span><span class="fc-h bot"><span class="fc-t">00:00</span></span><span class="fc-h top fold"><span class="fc-t">00:00</span></span><span class="fc-h bot fall"><span class="fc-t">00:00</span></span><span class="fc-hinge"></span></span><span class="fc-dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span></span></span><span class="pg-txt"><span class="pg-name">Check the Time!</span></span></div>
-          <div class="pg-tile pg-cover pg-orbs"><span class="pg-media" style="aspect-ratio:16/9"><canvas data-orbs data-fg="#2347D9" data-bg="#FFE4EA" role="img" aria-label="Two circles that grow, flip and pass through each other in a loop"></canvas></span><span class="pg-txt"><span class="pg-name">In and Out</span></span></div>
           <div class="pg-tile pg-obj pg-frog"><span class="pg-media" style="aspect-ratio:16/9"><img src="playground/frog-big-hd.webp" alt="" loading="lazy" decoding="async"></span><span class="pg-txt"><span class="pg-name">Everything Is Going to Be OK!</span></span></div>
+          <div class="pg-tile pg-cover pg-orbs"><span class="pg-media" style="aspect-ratio:16/9"><canvas data-orbs data-fg="#2347D9" data-bg="#FFE4EA" role="img" aria-label="Two circles that grow, flip and pass through each other in a loop"></canvas></span><span class="pg-txt"><span class="pg-name">In and Out</span></span></div>
           </div>
         </div>
       </div>
