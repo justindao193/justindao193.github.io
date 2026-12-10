@@ -2081,10 +2081,13 @@ html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.
 <style id="jd-deck-smooth">
 /* Card deck (10 Dec 2026), every screen size: smoother flips.
    1. Only position and fade animate; the shadow and tint switch at once instead of being repainted every frame.
-   2. Cards behind the front one stop drawing their content (video, frosted layers) once it has faded out. */
+   2. Cards behind the front one stop drawing only their blurred frosted layers; their video and screens stay ready, so no empty card flashes.
+   3. The progressive frosted caption redraws 20 times a second and holds still during a flip. */
 #work.fl .grid>.proj,#work.fl .grid>.hc{transition:transform var(--deck-duration) var(--deck-ease),opacity var(--deck-duration) var(--deck-ease)}
 #work.fl .grid>.proj.is-leaving,#work.fl .grid>.hc.is-leaving{transition:transform var(--deck-duration) var(--deck-ease),opacity .24s ease .18s}
-#work.fl .grid>.proj.is-back>*{visibility:hidden;transition:opacity .18s ease .5s,visibility 0s linear .68s}
+#work.fl .grid>.proj.is-back .thumb :is(.video-ambient,.video-bottom-softener,.skill-frost,.frost-frame,.ic-blur,.pb-wash){visibility:hidden;transition:visibility 0s linear .68s}
+/* 4. Content shows the instant a card becomes the front card; the old 0.12s wait plus fade left an empty coloured card on screen */
+html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -3317,7 +3320,7 @@ sizeAll();kick();
     function schedule(){
       if(pending!==null||video.paused||document.hidden)return;
       /* the blurred strip only needs about 20 updates a second, not every video frame (10 Dec 2026) */
-      pending=video.requestVideoFrameCallback(function(now){pending=null;if(now-(schedule.last||0)>=48){schedule.last=now;paint()}schedule()});
+      pending=video.requestVideoFrameCallback(function(now){pending=null;if(now-(schedule.last||0)>=48&&!((window.jdDeckMoving||0)>performance.now())){schedule.last=now;paint()}schedule()});
     }
     if(video.requestVideoFrameCallback){
       video.addEventListener('playing',schedule);
@@ -3349,7 +3352,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero.jpg?v=18'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo.jpg?v=9']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
@@ -3362,6 +3365,12 @@ sizeAll();kick();
       }
       video.addEventListener('pause',function(){if((card.getAttribute('aria-hidden')==='true'&&!card.classList.contains('is-leaving'))||matchMedia('(prefers-reduced-motion: reduce)').matches){if(video.readyState>=1)video.currentTime=0}});
       window.addEventListener('jd-deck',function(){if(video.paused&&video.currentTime>0&&card.getAttribute('aria-hidden')==='true'&&!card.classList.contains('is-leaving'))video.currentTime=0});
+      function nativePoster(){
+        if(!card.offsetParent||card.clientWidth<40||matchMedia('(max-width:600px)').matches)return;
+        var r=card.clientWidth/Math.max(1,card.clientHeight),v=card.getAttribute('href')==='instacart.html'?(r<1?'phone':r<1.4?'tablet':r<1.75?'compact':'wide'):(r<1.05?'phone':r<1.75?'compact':'wide'),src=nat[0]+v+'.jpg'+nat[1];
+        if(video.getAttribute('poster')!==src)video.setAttribute('poster',src);
+      }
+      nativePoster();window.addEventListener('jd-deck',nativePoster);window.addEventListener('resize',nativePoster);
       video.addEventListener('jd-prepare-preview',measureNative);
       var sizeObserver=new ResizeObserver(measureNative);
       sizeObserver.observe(card);sizeObserver.observe(caption);measureNative();
@@ -3471,11 +3480,13 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
       });
     }
     var rvfc='requestVideoFrameCallback' in HTMLVideoElement.prototype;
-    function frame(){if(live())draw();if(!v.paused)rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)}
+    /* 20 updates a second is plenty for this heavy blur, and it holds still while the deck flips so it never competes with the animation (10 Dec 2026) */
+    var lastDraw=0,settle=0;function moving(){return (window.jdDeckMoving||0)>performance.now()}
+    function frame(now){now=now||performance.now();if(live()){if(moving()){clearTimeout(settle);settle=setTimeout(function(){if(live())draw()},Math.max(0,(window.jdDeckMoving||0)-performance.now())+20)}else if(now-lastDraw>=48){lastDraw=now;draw()}}if(!v.paused)rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)}
     v.addEventListener('play',function(){rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)});
     ['loadeddata','seeked','pause'].forEach(function(e){v.addEventListener(e,draw)});
     addEventListener('resize',draw);
-    new MutationObserver(function(){if(live())draw()}).observe(card,{attributes:true,attributeFilter:['class']});
+    new MutationObserver(function(){if(live()&&!moving())draw()}).observe(card,{attributes:true,attributeFilter:['class']});
     if(!v.paused)frame();else draw();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
