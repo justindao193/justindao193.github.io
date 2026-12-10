@@ -2044,6 +2044,20 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   #places .pg-tile{content-visibility:auto;contain-intrinsic-size:auto 420px}
 }
 </style>
+<style id="jd-mobile-pill">
+/* Phone and tablet deck counter (10 Dec 2026): "2 of 4" on one line, badges stacked the same way as on desktop, face centred in its badge */
+@media (max-width:1000px){
+  .fl-pill{width:max-content!important;white-space:nowrap}
+  .fl-pill .fl-count{white-space:nowrap}
+  .fl-pill button{width:30px!important;height:30px!important;margin:0 0 0 -10px!important;display:grid!important;place-items:center}
+  .fl-pill button:first-child{margin-left:0!important}
+  .fl-pill button:has(>.pic-deskbooking){overflow:hidden}
+  .fl-pill button img.pic-deskbooking{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;border-radius:50%;translate:none!important}
+}
+@media (max-width:1000px) and (hover:none){
+  .fl-pill .dots:hover button:not(:first-child),.fl-pill .dots:focus-within button:not(:first-child){margin-left:-10px!important}
+}
+</style>
 </head>
 <body>
 
