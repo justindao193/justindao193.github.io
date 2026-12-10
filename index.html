@@ -2089,6 +2089,28 @@ html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.
 /* 4. Content shows the instant a card becomes the front card; the old 0.12s wait plus fade left an empty coloured card on screen */
 html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:none!important}
 </style>
+<style id="jd-card-fade">
+/* Caption fade on the video cards (10 Dec 2026): one soft CSS gradient instead of blurred copies of the video.
+   Nothing is redrawn per frame, and it can never show a frame that is out of step with the video. */
+@media (min-width:601px){
+  #work .grid>.proj.native-card .thumb :is(.ic-blur,.pb-wash,.video-bottom-softener,.frost-frame){display:none!important}
+  /* the card's hairline takes the card's own colour, so it no longer reads as a grey-green outline against the fade */
+  html body #work .grid>.proj.native-card:not(.is-back){border-color:color-mix(in srgb,var(--project-canvas,#fff) 90%,#1A1918)!important}
+  #work .grid>.proj.native-card .thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none;
+    height:calc(var(--caption-height,72px) + 104px);
+    --fade:color-mix(in srgb,var(--project-canvas,#fff) 42%,#fff);
+    background:linear-gradient(to bottom,color-mix(in srgb,var(--fade) 0%,transparent) 0,color-mix(in srgb,var(--fade) 20%,transparent) 22px,color-mix(in srgb,var(--fade) 55%,transparent) 46px,color-mix(in srgb,var(--fade) 84%,transparent) 68px,color-mix(in srgb,var(--fade) 96%,transparent) 86px,var(--fade) 98px,var(--fade) 100%)}
+}
+</style>
+<style id="jd-ss-frost-lite">
+/* SkillSwap card (10 Dec 2026): the frosted bottom is now one pre-blurred copy with one soft mask, instead of six stacked copies (two blurred live). */
+@media (min-width:601px){
+  #work .grid>.proj[href="skillswap.html"] .skill-frost:not(.f4){display:none!important}
+  #work .grid>.proj[href="skillswap.html"] .skill-frost.f4{filter:none!important;
+    -webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px - 10px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 110px))!important;
+    mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px - 10px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 110px))!important}
+}
+</style>
 </head>
 <body>
 
@@ -2728,6 +2750,9 @@ whenHomeViewVisible('about', () => {
   }
   function sync(video){
     if(canPlay(video)){
+      /* While a card is flipping, do nothing heavy: the still first frame is showing, and the video loads and starts once the flip has landed (10 Dec 2026) */
+      var wait=(window.jdDeckMoving||0)-performance.now();
+      if(wait>0){clearTimeout(video.jdWait);video.jdWait=setTimeout(function(){sync(video)},wait+30);return}
       video.dispatchEvent(new Event("jd-prepare-preview"));
       if(!video.paused||pending.has(video))return;
       pending.set(video,setTimeout(function(){
@@ -3283,6 +3308,7 @@ sizeAll();kick();
 /* One full-card video surface: sharp upper content, clean extended sides, blurred foot. */
 (function(){
   function mountFrost(video,foot){
+    return function(){}; /* replaced by the CSS fade in jd-card-fade (10 Dec 2026) */
     var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
     if(!ctx)return function(){};
     var padding=84,poster=new Image(),width=0,height=0,fullHeight=0,pending=null;
@@ -3308,6 +3334,7 @@ sizeAll();kick();
       ctx.drawImage(canvas,left,0,1,canvas.height,0,0,left,canvas.height);
       ctx.drawImage(canvas,right-1,0,1,canvas.height,right,0,canvas.width-right,canvas.height);
     }
+    var paintT=0;function paintSoon(){var w=(window.jdDeckMoving||0)-performance.now();if(w>0){clearTimeout(paintT);paintT=setTimeout(paint,w+40)}else paint()}
     function measure(){
       var nextWidth=video.parentElement.clientWidth,nextHeight=foot.clientHeight,nextFullHeight=video.parentElement.clientHeight;
       if(!nextWidth||!nextHeight||!nextFullHeight)return;
@@ -3326,10 +3353,10 @@ sizeAll();kick();
       video.addEventListener('playing',schedule);
       video.addEventListener('pause',function(){
         if(pending!==null){video.cancelVideoFrameCallback(pending);pending=null}
-        paint();
+        paintSoon();
       });
     }else video.addEventListener('timeupdate',paint);
-    ['loadeddata','seeked','emptied'].forEach(function(event){video.addEventListener(event,paint)});
+    ['loadeddata','seeked','emptied'].forEach(function(event){video.addEventListener(event,paintSoon)});
     document.addEventListener('visibilitychange',function(){if(!document.hidden){paint();if(video.requestVideoFrameCallback)schedule()}});
     poster.onload=paint;
     poster.src=video.poster;
@@ -3352,7 +3379,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* laptop-sized cards play the 30fps copy of the Desk Booking film: half the decoding, same sharpness (10 Dec 2026) */if(card.getAttribute('href')==='deskbooking.html'&&card.clientWidth<=1150&&(variant==='wide'||variant==='compact'))asset=nat[0]+variant+'-30.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
@@ -3367,7 +3394,7 @@ sizeAll();kick();
       window.addEventListener('jd-deck',function(){if(video.paused&&video.currentTime>0&&card.getAttribute('aria-hidden')==='true'&&!card.classList.contains('is-leaving'))video.currentTime=0});
       function nativePoster(){
         if(!card.offsetParent||card.clientWidth<40||matchMedia('(max-width:600px)').matches)return;
-        var r=card.clientWidth/Math.max(1,card.clientHeight),v=card.getAttribute('href')==='instacart.html'?(r<1?'phone':r<1.4?'tablet':r<1.75?'compact':'wide'):(r<1.05?'phone':r<1.75?'compact':'wide'),src=nat[0]+v+'.jpg'+nat[1];
+        var r=card.clientWidth/Math.max(1,card.clientHeight),v=card.getAttribute('href')==='instacart.html'?(r<1?'phone':r<1.4?'tablet':r<1.75?'compact':'wide'):(r<1.05?'phone':r<1.75?'compact':'wide'),src=nat[0]+v+'.jpg'+nat[1]+'&p=2';
         if(video.getAttribute('poster')!==src)video.setAttribute('poster',src);
       }
       nativePoster();window.addEventListener('jd-deck',nativePoster);window.addEventListener('resize',nativePoster);
@@ -3456,7 +3483,7 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
    Drawing pauses while the card is behind the stack, off screen or the tab is hidden. */
 (function(){
   var LEVELS=[1,2,4,8,16,28];
-  function init(){document.querySelectorAll('#work .proj[href="instacart.html"],#work .proj[href="deskbooking.html"]').forEach(one)}
+  function init(){return;/* replaced by the CSS fade in jd-card-fade (10 Dec 2026) */document.querySelectorAll('#work .proj[href="instacart.html"],#work .proj[href="deskbooking.html"]').forEach(one)}
   function one(card){
     var v=card.querySelector('.thumb video');if(!v)return;
     var th=v.parentElement,layers=[],seen=true;
@@ -3484,7 +3511,8 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
     var lastDraw=0,settle=0;function moving(){return (window.jdDeckMoving||0)>performance.now()}
     function frame(now){now=now||performance.now();if(live()){if(moving()){clearTimeout(settle);settle=setTimeout(function(){if(live())draw()},Math.max(0,(window.jdDeckMoving||0)-performance.now())+20)}else if(now-lastDraw>=48){lastDraw=now;draw()}}if(!v.paused)rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)}
     v.addEventListener('play',function(){rvfc?v.requestVideoFrameCallback(frame):requestAnimationFrame(frame)});
-    ['loadeddata','seeked','pause'].forEach(function(e){v.addEventListener(e,draw)});
+    var drawT=0;function drawSoon(){var w=(window.jdDeckMoving||0)-performance.now();if(w>0){clearTimeout(drawT);drawT=setTimeout(draw,w+40)}else draw()}
+    ['loadeddata','seeked','pause'].forEach(function(e){v.addEventListener(e,drawSoon)});
     addEventListener('resize',draw);
     new MutationObserver(function(){if(live()&&!moving())draw()}).observe(card,{attributes:true,attributeFilter:['class']});
     if(!v.paused)frame();else draw();
