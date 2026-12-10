@@ -1566,7 +1566,7 @@ html:has(#work.fl.vis),html:has(#work.fl.vis) body{overflow:hidden;overscroll-be
 @media (max-width:600px){
  .wrap>nav[aria-label="Main"] .home{font-size:15px}
  .site-nav-menu{--nav-link-gap:14px;font-size:15px}
- #work.fl .grid{--cw:calc(100vw - 32px)!important;--ch:clamp(380px,60svh,540px)!important}
+ #work.fl .grid{--cw:calc(100vw - 32px)!important;--ch:clamp(340px,48svh,460px)!important}
  :root{--home-card-inset:20px}
  #work.fl .hc h1{font-size:clamp(28px,8vw,40px)!important}
  #work.fl .hc-now,#work.fl .hc-prev{font-size:14px!important}
@@ -1834,6 +1834,47 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 </style>
 <!-- Vercel Web Analytics (10 Dec 2026) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style id="jd-burger-css">
+/* Phone menu (10 Dec 2026): the three nav links fold into a three-line button */
+.jd-burger{display:none}
+@media (max-width:560px){
+  .jd-menu-host{position:relative}
+  .jd-burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;margin:0 -10px 0 auto;padding:0;border:0;background:none;cursor:pointer;justify-self:end;-webkit-tap-highlight-color:transparent;position:relative;z-index:91}
+  .jd-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#1A1918;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+  .jd-menu-open .jd-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .jd-menu-open .jd-burger span:nth-child(2){opacity:0}
+  .jd-menu-open .jd-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .jd-menu-host>.tnav,.jd-menu-host>.site-nav-menu{position:absolute!important;top:calc(100% + 4px);right:max(12px,calc(var(--edge,16px) - 8px));left:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:2px;min-width:200px;padding:8px;margin:0;background:rgba(255,255,255,.97);border-radius:16px;box-shadow:0 12px 32px rgba(26,25,24,.14),0 0 0 1px rgba(26,25,24,.05);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s;z-index:90}
+  .jd-menu-open>.tnav,.jd-menu-open>.site-nav-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s}
+  .jd-menu-host>.tnav a,.jd-menu-host>.site-nav-menu a{padding:10px 12px!important;min-height:44px;border-radius:10px;font-size:16px!important}
+  .jd-menu-host>.tnav a:active,.jd-menu-host>.site-nav-menu a:active{background:rgba(26,25,24,.05)}
+}
+</style>
+<style id="jd-about-photo-first">
+/* Phone and narrow screens (10 Dec 2026): the photo comes before "Hi, I'm Justin" */
+@media (max-width:760px){
+  .a4{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"photos" "copy"!important}
+  .a4-photos{padding:0!important;min-height:0!important;height:auto!important;background:none!important;box-shadow:none!important}
+  .a4-photos .main{width:100%!important;height:auto!important;aspect-ratio:4/3!important;object-position:50% 28%!important;box-shadow:none!important;border-radius:14px!important}
+}
+</style>
+<style id="jd-pg-phone-order">
+/* Phone (10 Dec 2026): playground in Justin's order, one column */
+@media (max-width:600px){
+  #places .pg-grid{display:flex!important;flex-direction:column;column-count:auto!important;gap:16px}
+  #places .pg-left,#places .pg-right,#places .pg-rest,#places .pg-col{display:contents!important}
+  #places .pg-tile{display:block!important;width:auto!important;margin:0!important}
+  #places .pg-tile:has(.pg-vid[src*="vietnam-type"]){order:1}
+  #places .pg-trio{order:2}
+  #places .pg-liquid{order:3}
+  #places .pg-story{order:4}
+  #places .pg-tile:has(.pg-vid[src*="shape-grid"]){order:5}
+  #places .pg-clock{order:6}
+  #places .pg-orbs{order:7}
+  #places .pg-frog{order:8}
+  #places .pg-half{order:9}
+}
+</style>
 </head>
 <body>
 
@@ -1851,7 +1892,7 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 <div class="wrap">
   <nav aria-label="Main">
     <div class="left">
-      <a class="home" href="#top">Justin Dao</a>
+      <a class="home" href="#top">justin dao</a>
       <div class="site-nav-menu">
         <a href="#work"><picture class="nav-flower"><source media="(prefers-reduced-motion: no-preference)" srcset="nav-work-motion.webp"><img class="nav-icon" src="nav-work.webp" width="96" height="96" alt="" decoding="async"></picture><picture class="nav-icon nav-avatar nav-home-avatar"><source media="(prefers-reduced-motion: no-preference)" srcset="nav-about-lotus-motion.webp"><img src="nav-about-lotus.webp" width="96" height="96" alt="" decoding="async"></picture><picture class="nav-home-playground"><source media="(prefers-reduced-motion: no-preference)" srcset="nav-playground-flower-motion.webp"><img src="nav-playground-flower.webp" width="96" height="96" alt="" decoding="async"></picture><span class="nav-label"><span>Work</span><span class="nav-label-measure" aria-hidden="true">Work</span></span></a>
         <a href="#about"><picture class="nav-icon nav-avatar"><source media="(prefers-reduced-motion: no-preference)" srcset="nav-about-lotus-motion.webp"><img src="nav-about-lotus.webp" width="96" height="96" alt="" decoding="async"></picture><span class="nav-label"><span>About</span><span class="nav-label-measure" aria-hidden="true">About</span></span></a>
@@ -3239,5 +3280,16 @@ setTimeout(()=>root.classList.remove('jd-boot'),2500);
 #work .grid>.proj.native-card:is([href="instacart.html"],[href="deskbooking.html"]) .video-bottom-softener{display:none!important}
 </style>
 <style id="jd-caption-lower">#work .grid>.proj{padding-bottom:max(18px,calc(var(--home-card-inset,40px) - 3px))!important}</style>
+<script id="jd-burger-js">(function(){
+var m=document.querySelector('header.top>.tnav')||document.querySelector('.wrap>nav[aria-label="Main"] .site-nav-menu');if(!m)return;
+var host=m.parentElement;host.classList.add('jd-menu-host');
+var b=document.createElement('button');b.type='button';b.className='jd-burger';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><span></span><span></span>';host.appendChild(b);
+function set(o){host.classList.toggle('jd-menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!host.classList.contains('jd-menu-open'))});
+m.addEventListener('click',function(){set(false)});
+document.addEventListener('click',function(e){if(!host.contains(e.target))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('pageshow',function(){set(false)});
+})();</script>
 </body>
 </html>

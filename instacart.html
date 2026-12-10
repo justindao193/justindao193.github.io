@@ -923,6 +923,60 @@ document.addEventListener('click',function(e){
 </style>
 <!-- Vercel Web Analytics (10 Dec 2026) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<style id="jd-mobile-polish">
+/* Phone (10 Dec 2026): one-row header like the laptop, lowercase name, lighter fade, single-column cards */
+@media (max-width:560px){
+  :root{--header-height:60px;--header-fade:22px}
+  .top{grid-template-columns:auto 1fr;align-content:center;justify-items:stretch;gap:0;padding-top:0}
+  .top .rn{font-size:15px;text-transform:none;white-space:nowrap}
+  .tnav{justify-self:end;--nav-link-gap:clamp(10px,3.6vw,16px);--nav-icon-size:18px;--nav-work-gap:8px}
+  .tnav a{font-size:14.5px}
+  .why3{grid-template-columns:1fr;gap:10px}
+}
+</style>
+<style id="jd-burger-css">
+/* Phone menu (10 Dec 2026): the three nav links fold into a three-line button */
+.jd-burger{display:none}
+@media (max-width:560px){
+  .jd-menu-host{position:relative}
+  .jd-burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;margin:0 -10px 0 auto;padding:0;border:0;background:none;cursor:pointer;justify-self:end;-webkit-tap-highlight-color:transparent;position:relative;z-index:91}
+  .jd-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#1A1918;transition:transform .28s cubic-bezier(.22,1,.36,1),opacity .2s ease}
+  .jd-menu-open .jd-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .jd-menu-open .jd-burger span:nth-child(2){opacity:0}
+  .jd-menu-open .jd-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .jd-menu-host>.tnav,.jd-menu-host>.site-nav-menu{position:absolute!important;top:calc(100% + 4px);right:max(12px,calc(var(--edge,16px) - 8px));left:auto;display:flex!important;flex-direction:column;align-items:stretch;gap:2px;min-width:200px;padding:8px;margin:0;background:rgba(255,255,255,.97);border-radius:16px;box-shadow:0 12px 32px rgba(26,25,24,.14),0 0 0 1px rgba(26,25,24,.05);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s linear .26s;z-index:90}
+  .jd-menu-open>.tnav,.jd-menu-open>.site-nav-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .26s cubic-bezier(.22,1,.36,1),visibility 0s}
+  .jd-menu-host>.tnav a,.jd-menu-host>.site-nav-menu a{padding:10px 12px!important;min-height:44px;border-radius:10px;font-size:16px!important}
+  .jd-menu-host>.tnav a:active,.jd-menu-host>.site-nav-menu a:active{background:rgba(26,25,24,.05)}
+}
+</style>
+<style id="jd-mobile-dd">
+/* Phone (10 Dec 2026): each note sits right under the row it explains, instead of a numbered list below the card */
+.dd-note{display:none}
+@media (max-width:560px){
+  .dd .dd-call{display:none!important}
+  .dd-note{display:block;margin:2px 0 10px;font-size:13px;line-height:1.4;color:var(--soft,#6F6862)}
+  .dd-row>small+.dd-note{margin-top:0}
+}
+</style>
+<style id="jd-mobile-left">
+/* Phone (10 Dec 2026): stats and insight cards read left to right, with smaller numbers */
+@media (max-width:560px){
+  .panel.pad{padding:22px 18px!important}
+  .ds{grid-template-columns:repeat(3,minmax(0,1fr))!important;text-align:left}
+  .ds div{padding:2px 0 2px 14px!important;margin:0!important}
+  .ds div:first-child{padding-left:0!important}
+  .ds div+div{border-top:0!important;border-left:1px solid var(--line)!important}
+  .ds b{font-size:28px!important}
+  .ds>div>span:not(.ic){font-size:13px!important;margin-top:6px!important}
+  .goal{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;text-align:left!important;gap:6px 8px!important;margin-top:22px!important;padding-top:18px!important;font-size:14.5px!important}
+  .goal b{height:26px!important;font-size:13px!important;padding:0 10px!important}
+  .ins{justify-items:stretch!important;text-align:left!important;gap:20px!important}
+  .ins .big{font-size:44px!important}
+  .ins .big+p{font-size:14.5px!important;margin-top:8px!important}
+  .cap{text-align:left!important;font-size:13px!important}
+}
+</style>
 </head>
 <body>
 
@@ -1487,5 +1541,27 @@ f.forEach(function(el){el.addEventListener('animationiteration',function(e){if(e
 <script id="jd-video-warm">(function(){var v=[].slice.call(document.querySelectorAll('video[data-warm]'));if(!v.length)return;
 function warm(){v.forEach(function(x,i){x.preload=i?'metadata':'auto';if(x.readyState===0)x.load()})}
 if(!('IntersectionObserver' in window))return warm();var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();warm()}},{rootMargin:'900px 0px'});io.observe(v[0].parentElement)})();</script>
+<script id="jd-burger-js">(function(){
+var m=document.querySelector('header.top>.tnav')||document.querySelector('.wrap>nav[aria-label="Main"] .site-nav-menu');if(!m)return;
+var host=m.parentElement;host.classList.add('jd-menu-host');
+var b=document.createElement('button');b.type='button';b.className='jd-burger';b.setAttribute('aria-label','Open menu');b.setAttribute('aria-expanded','false');b.innerHTML='<span></span><span></span><span></span>';host.appendChild(b);
+function set(o){host.classList.toggle('jd-menu-open',o);b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!host.classList.contains('jd-menu-open'))});
+m.addEventListener('click',function(){set(false)});
+document.addEventListener('click',function(e){if(!host.contains(e.target))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('pageshow',function(){set(false)});
+})();</script>
+<script id="jd-mobile-dd-js">(function(){
+document.querySelectorAll('.dd').forEach(function(dd){
+  var rows=dd.querySelectorAll('.dd-row');
+  dd.querySelectorAll('.dd-co').forEach(function(co){
+    var i=parseInt(getComputedStyle(co).getPropertyValue('--i'))||0,row=rows[i],t=co.querySelector(':scope>div>span');
+    if(!row||!t)return;
+    var head=row.querySelector('.dd-h,small'),n=document.createElement('p');n.className='dd-note';n.textContent=t.textContent;
+    if(head)head.insertAdjacentElement('afterend',n);else row.prepend(n);
+  });
+});
+})();</script>
 </body>
 </html>
