@@ -1800,37 +1800,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){var seen=new WeakSet(),io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}})},{threshold:.1}):null;function scan(){document.querySelectorAll('.pg-vid').forEach(function(v){if(seen.has(v))return;seen.add(v);v.muted=true;if(io){io.observe(v)}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}})}scan();document.addEventListener('DOMContentLoaded',scan);window.addEventListener('load',scan);window.addEventListener('hashchange',function(){setTimeout(scan,60)});document.addEventListener('click',function(){setTimeout(scan,120)},true);if('MutationObserver' in window){new MutationObserver(function(){scan()}).observe(document.documentElement,{childList:true,subtree:true})}window.jdPgScan=scan})();
 </script>
 <style id="jd-playground-header-fade">
-html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"]){--header-height:76px;--header-fade:64px}
+/* Playground header (10 Dec 2026): solid bar with a hairline instead of a live blur, which was costly while scrolling. */
+html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"]){--header-height:76px}
 html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   content:"";position:absolute;inset:0 auto auto;left:calc(50% - 50vw);width:100vw;z-index:-1;
-  height:calc(var(--header-height) + var(--header-fade));pointer-events:none;
-  --header-glass:color-mix(in srgb,var(--bg) 76%,transparent);
-  background:linear-gradient(to bottom,
-    var(--bg) calc(var(--header-height)*.56),
-    color-mix(in srgb,var(--bg) 90%,var(--header-glass)) calc(var(--header-height)*.67),
-    color-mix(in srgb,var(--bg) 54%,var(--header-glass)) calc(var(--header-height)*.83),
-    color-mix(in srgb,var(--bg) 11%,var(--header-glass)) calc(var(--header-height) + var(--header-fade)*.03),
-    var(--header-glass) calc(var(--header-height) + var(--header-fade)*.14)
-  );
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  --header-mask:linear-gradient(to bottom,
-    #000 calc(var(--header-height) - var(--header-fade)*.22),
-    rgba(0,0,0,.94) var(--header-height),
-    rgba(0,0,0,.84) calc(var(--header-height) + var(--header-fade)*.12),
-    rgba(0,0,0,.65) calc(var(--header-height) + var(--header-fade)*.26),
-    rgba(0,0,0,.46) calc(var(--header-height) + var(--header-fade)*.4),
-    rgba(0,0,0,.27) calc(var(--header-height) + var(--header-fade)*.55),
-    rgba(0,0,0,.12) calc(var(--header-height) + var(--header-fade)*.7),
-    rgba(0,0,0,.035) calc(var(--header-height) + var(--header-fade)*.84),
-    transparent
-  );
-  -webkit-mask-image:var(--header-mask);mask-image:var(--header-mask)
+  height:var(--header-height);pointer-events:none;background:var(--bg);
+  box-shadow:0 1px 0 rgba(26,25,24,.08)
 }
 @media (max-width:1000px){
   html:has(#places.vis) .wrap>nav[aria-label="Main"]{position:sticky;top:0;--header-height:64px}
 }
-@media (max-width:760px){
-  html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"]){--header-fade:12px}
+@media (max-width:600px){
+  html:has(#places.vis) .wrap>nav[aria-label="Main"]::before{box-shadow:none}
 }
 </style>
 <!-- Vercel Web Analytics (10 Dec 2026) -->
@@ -2127,7 +2108,7 @@ html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.
       <div class="hc"><div class="hc-in">
         <h1 class="hc-h">
           <span class="hc-line">a curious mind <button type="button" class="ic3d" data-k="jelly" aria-label="Replay the jelly wiggle"><img class="ic3d-img" src="hero-jelly.webp" alt="" width="224" height="224" decoding="async"></button> and</span>
-          <span class="hc-line">an <button type="button" class="ic3d" data-k="eyes" aria-label="Make the eyes blink" disabled><img class="ic3d-img" src="hero-eyes.webp" alt="" width="256" height="256" decoding="async"></button> eye for detail <span class="ic3d" data-k="gem" aria-hidden="true"><picture class="ic3d-still"><source media="(prefers-reduced-motion: no-preference)" srcset="hero-diamond-spin.webp"><img src="hero-diamond.webp" alt="" width="256" height="256" decoding="async"></picture></span></span>
+          <span class="hc-line">an <button type="button" class="ic3d" data-k="eyes" aria-label="Make the eyes blink" disabled><img class="ic3d-img" src="hero-eyes.webp" alt="" width="256" height="256" decoding="async"></button> eye for detail <span class="ic3d" data-k="gem" aria-hidden="true"><picture class="ic3d-still"><source media="(prefers-reduced-motion: no-preference)" srcset="hero-crystal-spin.webp"><img src="hero-crystal.webp" alt="" width="256" height="256" decoding="async"></picture></span></span>
         </h1>
         <div class="hc-career">
           <p class="hc-now"><span>Currently designing @ Vale Base Metals</span><span class="hc-tag">Co-op</span></p>
@@ -2356,7 +2337,7 @@ html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.
     <div class="pg-grid pg-split">
       <div class="pg-left">
         <div class="pg-tile pg-cover pg-bleed"><span class="pg-media" style="aspect-ratio:1080/1348"><video class="pg-vid" src="playground/vietnam-type.mp4" poster="playground/vietnam-type.jpg" muted loop playsinline preload="none" aria-label="Looping kinetic type animation of Vietnamese phrases"></video></span><span class="pg-txt"><span class="pg-name">Kinetic Type in Vietnamese</span></span></div>
-        <div class="pg-tile pg-cover pg-liquid"><span class="pg-media" style="aspect-ratio:16/9"><video class="pg-vid" src="playground/liquid-glass.mp4" poster="playground/liquid-glass.jpg" muted loop playsinline preload="none" aria-label="A clear glass button that bulges toward a cursor and dents when pressed"></video></span><span class="pg-txt"><span class="pg-name">Liquid Glass Button</span></span></div>
+        <div class="pg-tile pg-cover pg-liquid"><span class="pg-media" style="aspect-ratio:16/9"><video class="pg-vid" src="playground/liquid-glass-1600.mp4" poster="playground/liquid-glass.jpg" muted loop playsinline preload="none" aria-label="A clear glass button that bulges toward a cursor and dents when pressed"></video></span><span class="pg-txt"><span class="pg-name">Liquid Glass Button</span></span></div>
         <div class="pg-tile pg-cover pg-bleed pg-half"><span class="pg-media" style="aspect-ratio:5/6"><img src="playground/halftone-portrait.jpg" alt="A portrait printed twice, slightly out of line, in halftone dots" loading="lazy" decoding="async"></span><span class="pg-txt"><span class="pg-name">Seeing Double?</span></span></div>
       </div>
       <div class="pg-right">
@@ -3159,7 +3140,7 @@ const B={
    face(o,{z:.4,y:.14,gap:.2,r:.045,mouth:'smile'});return o}
 };
 let GEM=null;
-if(location.protocol!=='file:'){
+if(false){
   try{
     const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js');
     GEM=(await new GLTFLoader().loadAsync('hero-crystal-meshy.glb')).scene;
@@ -3172,12 +3153,12 @@ const scene=new THREE.Scene();if(RoomEnvironment){const pm=new THREE.PMREMGenera
 scene.add(new THREE.HemisphereLight(0xfffaf2,0xd9c9b8,.9));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(-3,4,6);scene.add(dl);
 const cam=new THREE.PerspectiveCamera(26,1,.1,50);cam.position.set(0,0,6.4);
 const views=[];
-function addView(host,k,{inline=false,u=0,v=0,size=110,tilt=0}={}){const c=document.createElement('canvas');c.className=inline?'ic3d-c':'chr';c.setAttribute('aria-hidden','true');host.appendChild(c);const ctx=c.getContext('2d');const o=B[k]();o.visible=false;scene.add(o);
+function addView(host,k,{inline=false,u=0,v=0,size=110,tilt=0}={}){const direct=inline&&k==='eye'&&!views.some(x=>!x.ctx);const c=direct?R.domElement:document.createElement('canvas');c.className=inline?'ic3d-c':'chr';c.setAttribute('aria-hidden','true');host.appendChild(c);const ctx=direct?null:c.getContext('2d');const o=B[k]();o.visible=false;scene.add(o);
   const vw={c,ctx,o,k,inline,u,v,size,tilt,poke:0,vis:false,ph:Math.random()*6,dx:0,dy:0,ar:1,blinkAge:null,doubleBlink:false,next:performance.now()+2000+Math.random()*3000,rx:0,ry:0,dirty:true};
   new IntersectionObserver(es=>{vw.vis=es[0].isIntersecting;if(vw.vis)sizeAll();kick()}).observe(c);views.push(vw);return vw}
 slots.forEach(el=>{
   const k=el.dataset.k;
-  if(k==='jelly'||(k==='gem'&&!GEM))return;
+  if(k==='jelly'||k==='gem')return; /* the crystal plays a pre-rendered spin (10 Dec 2026) */
   const vw=addView(el,k==='eyes'?'eye':k,{inline:true});
   if(k==='eyes'){
     el.disabled=false;
@@ -3199,7 +3180,7 @@ function buildOut(){outs.forEach(w=>{w.c.remove();w.o.visible=false;views.splice
     const up=()=>{if(!down)return;down=false;c.style.cursor='';if(m<5){w.poke=1;kick()}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);return w});layoutOut()}
 function place(w){const G=grid.getBoundingClientRect(),cw=Math.min(940,.64*innerWidth)/2,gap=G.width/2-cw,x=G.width/2+Math.sign(w.u)*(cw+gap*Math.abs(w.u))-w.px/2+w.dx,y=G.height*(.5-w.v)-30-w.px/2+w.dy;w.c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+w.tilt+'rad)'}
 function layoutOut(){outs.forEach(w=>{w.px=Math.round(w.size*Math.max(.8,Math.min(1.2,innerHeight/850)));w.c.style.width=w.c.style.height=w.px+'px';place(w)});sizeAll()}
-function sizeAll(){const d=Math.min(2,devicePixelRatio||1);let big=0;views.forEach(w=>{/* layout size, not the on-screen box: the deck scales and flies cards, which must not resize (and clear) the canvas */const W=Math.max(1,Math.round((w.c.offsetWidth||w.px||1)*d)),H=Math.max(1,Math.round((w.c.offsetHeight||w.px||1)*d));if(w.c.width!==W){w.c.width=W;w.dirty=true}if(w.c.height!==H){w.c.height=H;w.dirty=true}w.ar=W/H;big=Math.max(big,Math.min(W,H))});/* render tile matches the largest icon, so small icons do not draw 512px every frame */if(R){const T=Math.min(512,Math.max(160,Math.ceil(big*1.1/32)*32));if(R.domElement.width!==T)R.setSize(T,T,false)}}
+function sizeAll(){const d=Math.min(2,devicePixelRatio||1);let big=0;views.forEach(w=>{/* layout size, not the on-screen box: the deck scales and flies cards, which must not resize (and clear) the canvas */const W=Math.max(1,Math.round((w.c.offsetWidth||w.px||1)*d)),H=Math.max(1,Math.round((w.c.offsetHeight||w.px||1)*d));if(w.ctx){if(w.c.width!==W){w.c.width=W;w.dirty=true}if(w.c.height!==H){w.c.height=H;w.dirty=true}}else w.dirty=true;w.ar=W/H;big=Math.max(big,Math.min(W,H))});/* render tile matches the largest icon, so small icons do not draw 512px every frame */if(R){const T=Math.min(512,Math.max(160,Math.ceil(big*1.1/32)*32));if(R.domElement.width!==T)R.setSize(T,T,false)}}
 buildOut();addEventListener('resize',()=>{clearTimeout(sizeAll.t);sizeAll.t=setTimeout(()=>{layoutOut();kick()},120)});wideQ.addEventListener&&wideQ.addEventListener('change',()=>{buildOut();kick()});
 if(document.fonts)document.fonts.ready.then(()=>{sizeAll();kick()});
 let px=null,py=null;
@@ -3209,7 +3190,10 @@ const canRender=w=>w.vis&&w.c.width&&activeSlot(w.c);
 let raf=0,blinkTimer=0,last=performance.now(),freezeUntil=0,freezeT=0;
 /* While the card deck moves, hold the last rendered frame of each 3D icon (a still that matches the render exactly), then resume. */
 window.addEventListener('jd-deck',()=>{const n=performance.now();if(n>freezeUntil+120)freezeUntil=n+760});
+let lastDraw=0;
 function frame(now){raf=0;if(document.hidden||motion.matches)return;const frozen=now<freezeUntil;
+  /* 30 fps is plenty for the eyes following the pointer, and halves the drawing work (10 Dec 2026) */
+  if(!frozen&&now-lastDraw<30){raf=requestAnimationFrame(frame);return}lastDraw=now;
   const dt=Math.max(0,Math.min(.05,(now-last)/1000)),t=now/1000;last=now;
   let animate=false,nextBlink=Infinity;
   views.forEach(w=>{if(!canRender(w))return;if(frozen&&!w.dirty)return;const o=w.o;w.poke*=.92;const sq=w.poke*.2*Math.sin(w.poke*18);
@@ -3247,7 +3231,7 @@ function frame(now){raf=0;if(document.hidden||motion.matches)return;const frozen
     if(w.k!=='eye')animate=true;
     w.dirty=false;
     o.visible=true;R.render(scene,cam);o.visible=false;
-    const ctx=w.ctx,W=w.c.width,H=w.c.height,s=Math.min(W,H);ctx.clearRect(0,0,W,H);ctx.drawImage(R.domElement,(W-s)/2,(H-s)/2,s,s);if(w.inline&&!w.c.parentElement.hasAttribute('data-rendered'))w.c.parentElement.dataset.rendered='';});
+    const ctx=w.ctx;if(ctx){const W=w.c.width,H=w.c.height,s=Math.min(W,H);ctx.clearRect(0,0,W,H);ctx.drawImage(R.domElement,(W-s)/2,(H-s)/2,s,s)}if(w.inline&&!w.c.parentElement.hasAttribute('data-rendered'))w.c.parentElement.dataset.rendered='';});
   if(frozen){clearTimeout(freezeT);freezeT=setTimeout(()=>{last=performance.now();kick()},freezeUntil-now+16)}
   else if(animate)raf=requestAnimationFrame(frame);
   else if(Number.isFinite(nextBlink))blinkTimer=setTimeout(kick,Math.max(0,nextBlink-now));
@@ -3319,7 +3303,8 @@ sizeAll();kick();
     }
     function schedule(){
       if(pending!==null||video.paused||document.hidden)return;
-      pending=video.requestVideoFrameCallback(function(){pending=null;paint();schedule()});
+      /* the blurred strip only needs about 20 updates a second, not every video frame (10 Dec 2026) */
+      pending=video.requestVideoFrameCallback(function(now){pending=null;if(now-(schedule.last||0)>=48){schedule.last=now;paint()}schedule()});
     }
     if(video.requestVideoFrameCallback){
       video.addEventListener('playing',schedule);
