@@ -2090,6 +2090,10 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   #places .pg-frog .pg-media{aspect-ratio:4/3!important;height:auto!important}
 }
 </style>
+<style id="jd-nav-land-nospin">/* After the lotus or flower glides home, no second spin while the pointer is still on the link (10 Dec 2026). */
+html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.nav-home-playground) img,
+html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.nav-home-playground){animation:none!important}
+</style>
 </head>
 <body>
 
@@ -2427,6 +2431,12 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
       if(current)link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     }
+    function holdLandingSpin(menu,link){
+      // The icon has just landed while the pointer still rests on the link: skip the hover spin until the pointer leaves.
+      menu.classList.add('jd-just-landed');
+      const clear=()=>{menu.classList.remove('jd-just-landed');link.removeEventListener('pointerleave',clear)};
+      if(link.matches(':hover'))link.addEventListener('pointerleave',clear);else clear();
+    }
     function moveAboutAvatar(){
       const menu=[...document.querySelectorAll('.site-nav-menu')].find(el=>el.getClientRects().length);
       if(!menu)return;
@@ -2436,6 +2446,7 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
       const avatar=menu.querySelector('.nav-home-avatar');
       const startX=original.width>2?original.left+original.width/2:label.left;
       const startY=label.top+label.height/2;
+      holdLandingSpin(menu,about);
       return ()=>{
         const end=avatar.getBoundingClientRect();
         if(!end.width)return;
@@ -2455,6 +2466,7 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
       const flower=menu.querySelector('.nav-home-playground');
       const startX=original.width>2?original.left+original.width/2:label.left;
       const startY=label.top+label.height/2;
+      holdLandingSpin(menu,pl);
       return ()=>{
         const end=flower.getBoundingClientRect();
         if(!end.width)return;
