@@ -16,13 +16,14 @@ function day(){try{var h=+new Intl.DateTimeFormat('en-CA',{timeZone:'America/Tor
 var m=(s==='light'||s==='dark')?s:(day()?'light':'dark');document.documentElement.setAttribute('data-theme',m);
 window.jdTheme={get:function(){return document.documentElement.getAttribute('data-theme')},set:function(v){document.documentElement.setAttribute('data-theme',v);try{localStorage.setItem(k,v)}catch(e){}try{sessionStorage.setItem(k,v)}catch(e){}document.dispatchEvent(new CustomEvent('jdtheme'))}};})();</script>
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2223%22%20fill%3D%22%23DC4A36%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2211.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22translate%28-3%20-3.5%29%22%3E%3Cpath%20d%3D%22M32%2064a14%2014%200%200%200%2028%200V33%22/%3E%3Cpath%20d%3D%22M45%2046L60%2031L75%2046%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon-flower.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Places</title>
 <meta name="description" content="A map of the places Justin Dao has been.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap">
 <style>
@@ -59,8 +60,34 @@ img,video{display:block;max-width:100%}
 .tbtn:active{transform:scale(.9)}
 @media (prefers-reduced-motion:reduce){.tbtn svg{transition:opacity .2s}}
 </style>
-<link rel="stylesheet" href="portfolio-cursor.css">
-<script src="portfolio-cursor.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.mp4"}}]},"eagerness":"moderate"}]}</script>
+<style id="jd-page-transition">
+/* Smooth fade between pages (8 Dec 2026): matches the Work / About / Playground view fade */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:jdPtOut .2s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:jdPtIn .42s cubic-bezier(.22,1,.36,1) .06s both}
+@keyframes jdPtOut{to{opacity:0}}
+@keyframes jdPtIn{from{opacity:0;transform:translateY(10px)}}
+html.jd-pt-in body{animation:jdPtFade .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes jdPtFade{from{opacity:0}}
+html.jd-pt-out body{opacity:0;transition:opacity .18s ease-in}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}html.jd-pt-in body{animation:none}html.jd-pt-out body{transition:none}}
+</style>
+<script id="jd-page-transition-js">(function(){/* Remember an in-site click so the home page skips its first-visit intro even when the browser hides the referrer (10 Dec 2026). */document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&a.target!=='_blank'){try{sessionStorage.setItem('jd-nav',String(Date.now()))}catch(x){}}},true);
+var vt=typeof CSSViewTransitionRule!=='undefined',root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)');
+if(!vt&&!reduce.matches){root.classList.add('jd-pt-in');addEventListener('animationend',function e(ev){if(ev.target===document.body){root.classList.remove('jd-pt-in');removeEventListener('animationend',e)}})}
+addEventListener('pageshow',function(){root.classList.remove('jd-pt-out')});
+
+document.addEventListener('click',function(e){
+ if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce.matches)return;
+ var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+ var u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname)return;
+ if(!/\.html?$|\/$/.test(u.pathname))return;
+ e.preventDefault();root.classList.add('jd-pt-out');setTimeout(function(){location.assign(u.href)},180);
+});
+})();</script>
+<!-- Vercel Web Analytics (10 Dec 2026) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <button class="tbtn fx" type="button" aria-label="Switch light or dark mode"><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
