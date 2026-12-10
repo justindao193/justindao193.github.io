@@ -2027,7 +2027,8 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   .wrap>nav[aria-label="Main"]{transition:transform .6s cubic-bezier(.32,.72,0,1),box-shadow .25s ease!important}
   html.jd-hdr-scrolled .wrap>nav[aria-label="Main"]{box-shadow:0 1px 0 rgba(26,25,24,.08)}
   .wrap>nav[aria-label="Main"]{z-index:81!important}
-  .jd-topcap{position:fixed;left:0;right:0;top:-60px;height:76px;background:#F7F7F7;z-index:80;pointer-events:none}
+  .jd-topcap{position:fixed;left:0;right:0;top:0;height:max(2px,env(safe-area-inset-top));background:#F7F7F7;z-index:80;pointer-events:none}
+  html.jd-hdr-hide .wrap>nav[aria-label="Main"]{box-shadow:none!important}
 }
 @media (min-width:601px){.jd-topcap{display:none}}
 </style>
@@ -2036,12 +2037,6 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 @media (max-width:600px){
   @keyframes jdLine{from{opacity:0;translate:0 -24px}to{opacity:1;translate:0 0}}
   .jd-confetti{will-change:transform,opacity;backface-visibility:hidden;contain:strict}
-}
-</style>
-<style id="jd-mobile-perf">
-/* Phone performance (10 Dec 2026): off-screen playground tiles skip rendering until they scroll near */
-@media (max-width:600px){
-  #places .pg-tile{content-visibility:auto;contain-intrinsic-size:auto 420px}
 }
 </style>
 <style id="jd-mobile-pill">
@@ -2056,6 +2051,15 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 }
 @media (max-width:1000px) and (hover:none){
   .fl-pill .dots:hover button:not(:first-child),.fl-pill .dots:focus-within button:not(:first-child){margin-left:-10px!important}
+}
+</style>
+<style id="jd-mobile-fixedhdr">
+/* Phone (10 Dec 2026): header is fixed, not sticky, so it never drifts during fast scrolls or the iPhone bounce; off-screen animations pause */
+@media (max-width:600px){
+  .wrap>nav[aria-label="Main"]{position:fixed!important;top:0;left:0;right:0;margin:0!important;padding:8px var(--edge,24px) 8px!important;box-sizing:border-box}
+  .wrap{padding-top:52px!important}
+  html body #places.pg,html body #places,html body #about{padding-top:40px!important}
+  .jd-off,.jd-off *{animation-play-state:paused!important}
 }
 </style>
 </head>
@@ -3524,5 +3528,12 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 <script id="jd-topcap-js">(function(){var c=document.createElement('div');c.className='jd-topcap';c.setAttribute('aria-hidden','true');document.body.appendChild(c)})();</script>
+<script id="jd-offscreen-js">(function(){
+/* Phone: pause CSS animations in sections that are far off screen; they resume before they scroll into view */
+if(!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('main>section,#places .pg-tile');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('jd-off',!e.isIntersecting)})},{rootMargin:'400px 0px'});
+els.forEach(function(el){io.observe(el)});
+})();</script>
 </body>
 </html>

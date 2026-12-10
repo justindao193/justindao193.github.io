@@ -2438,15 +2438,38 @@ document.addEventListener('click',function(e){
   header.top{transition:transform .6s cubic-bezier(.32,.72,0,1),box-shadow .25s ease!important}
   html.jd-hdr-scrolled header.top{box-shadow:0 1px 0 rgba(26,25,24,.08)}
   header.top{z-index:81!important}
-  .jd-topcap{position:fixed;left:0;right:0;top:-60px;height:76px;background:#fff;z-index:80;pointer-events:none}
+  .jd-topcap{position:fixed;left:0;right:0;top:0;height:max(2px,env(safe-area-inset-top));background:#fff;z-index:80;pointer-events:none}
+  html.jd-hdr-hide header.top{box-shadow:none!important}
 }
 @media (min-width:601px){.jd-topcap{display:none}}
 </style>
-<style id="jd-mobile-perf">
-/* Phone performance (10 Dec 2026): sections that are off screen skip rendering and their animations until they scroll near; nothing changes visually */
+<style id="jd-mobile-fixedhdr">
+/* Phone (10 Dec 2026): header is fixed, not sticky, so it never drifts during fast scrolls or the iPhone bounce; off-screen animations pause */
 @media (max-width:560px){
-  main>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 1400px}
-  html.jd-cv-off main>section{content-visibility:visible!important}
+  header.top{position:fixed!important;top:0;left:0;right:0}
+  main{padding-top:100px!important}
+  .jd-off,.jd-off *{animation-play-state:paused!important}
+}
+</style>
+<style id="jd-mobile-spacing">
+/* Phone spacing (10 Dec 2026): one rhythm - 64 between sections, 48 between sub-sections, 24 from text to its visual - and compact learning cards */
+@media (max-width:560px){
+  main>section+section{margin-top:64px!important}
+  .sub{margin-top:48px!important}
+  :is(.chap,.sub)>:is(p,h2,ol,.ov,.links,.stats,.why3,.ss-rule)+.fig,:is(.chap,.sub)>.fig+.fig{margin-top:24px!important}
+  dl.meta+.ov{margin-top:32px!important}
+  main>section:first-child>.logo{margin-bottom:28px!important}
+  .learn{display:grid!important;gap:10px!important}
+  .learn>div{display:grid!important;grid-template-columns:26px 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:18px 18px 20px!important;margin:0!important}
+  .learn>div .num{grid-row:1;grid-column:1;margin:0!important;width:26px;height:26px}
+  .learn>div b{grid-row:1;grid-column:2;margin:0!important;font-size:16.5px!important;line-height:1.3!important}
+  .learn>div p{grid-column:2;margin:0!important;font-size:14.5px!important;line-height:1.55!important}
+  .rf2s{gap:10px!important}
+  .rf2{display:grid!important;grid-template-columns:26px 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:18px 18px 20px!important}
+  .rf2>.num{grid-row:1;grid-column:1;margin:0!important;width:26px;height:26px}
+  .rf2>h3{grid-row:1;grid-column:2;margin:0!important}
+  .rf2>p{grid-column:2;margin:0!important;font-size:14.5px!important;line-height:1.55!important}
+  .rf2>.rf2-c{grid-column:1/-1;margin-top:10px!important}
 }
 </style>
 </head>
@@ -2950,6 +2973,13 @@ document.addEventListener('click',function(e){
     setTimeout(function(){root.classList.remove('jd-cv-off')},2600)});
   history.replaceState(null,'',id);
 });
+})();</script>
+<script id="jd-offscreen-js">(function(){
+/* Phone: pause CSS animations in sections that are far off screen; they resume before they scroll into view */
+if(!('IntersectionObserver' in window))return;
+var els=document.querySelectorAll('main>section,#places .pg-tile');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('jd-off',!e.isIntersecting)})},{rootMargin:'400px 0px'});
+els.forEach(function(el){io.observe(el)});
 })();</script>
 </body>
 </html>
