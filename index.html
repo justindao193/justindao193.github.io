@@ -2078,6 +2078,14 @@ html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.
   #work .grid>.proj[href="skillswap.html"] .proj-meta p{color:rgba(255,255,255,.88)!important}
 }
 </style>
+<style id="jd-deck-smooth">
+/* Card deck (10 Dec 2026), every screen size: smoother flips.
+   1. Only position and fade animate; the shadow and tint switch at once instead of being repainted every frame.
+   2. Cards behind the front one stop drawing their content (video, frosted layers) once it has faded out. */
+#work.fl .grid>.proj,#work.fl .grid>.hc{transition:transform var(--deck-duration) var(--deck-ease),opacity var(--deck-duration) var(--deck-ease)}
+#work.fl .grid>.proj.is-leaving,#work.fl .grid>.hc.is-leaving{transition:transform var(--deck-duration) var(--deck-ease),opacity .24s ease .18s}
+#work.fl .grid>.proj.is-back>*{visibility:hidden;transition:opacity .18s ease .5s,visibility 0s linear .68s}
+</style>
 </head>
 <body>
 
@@ -3204,7 +3212,7 @@ function frame(now){raf=0;if(document.hidden||motion.matches)return;const frozen
   let animate=false,nextBlink=Infinity;
   views.forEach(w=>{if(!canRender(w))return;if(frozen&&!w.dirty)return;const o=w.o;w.poke*=.92;const sq=w.poke*.2*Math.sin(w.poke*18);
     if(w.k==='eye'){
-      if(now>=w.next&&w.blinkAge===null){w.blinkAge=0;w.next=now+2600+Math.random()*2600;}
+      /* no automatic blinking (10 Dec 2026); the eyes still blink when clicked */
       const blinking=w.blinkAge!==null;
       if(w.blinkAge!==null)w.blinkAge+=dt;
       const blinkLength=.27,secondBlinkAt=.32;
@@ -3218,7 +3226,6 @@ function frame(now){raf=0;if(document.hidden||motion.matches)return;const frozen
       const tx=px===null?0:Math.tanh((px-r.left-r.width/2)/Math.max(70,r.width*.8));
       const ty=py===null?0:Math.tanh((py-r.top-r.height/2)/Math.max(64,r.height*.8));
       const tracking=Math.abs(tx-w.ry)>.001||Math.abs(ty-w.rx)>.001;
-      nextBlink=Math.min(nextBlink,w.next);
       animate=animate||tracking||w.blinkAge!==null;
       if(!w.dirty&&!blinking&&!tracking)return;
       const follow=1-Math.exp(-dt*13);
