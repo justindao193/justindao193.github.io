@@ -1417,6 +1417,102 @@ document.addEventListener('click',function(e){
   .vd-g{gap:8px!important}.vd-t{padding:10px!important;min-width:0}.vd-top{flex-direction:column;align-items:flex-start!important;gap:3px!important}.vd-st{font-size:11.5px!important}.vd-who{min-width:0}.vd-who>span:last-child{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.2}
 }
 </style>
+<style id="jd-mobile-header-clean">
+/* Phone (10 Dec 2026): plain header with a short colour fade, no backdrop blur; nothing from the closed menu can show */
+@media (max-width:600px){
+  header.top::before{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;mask-image:none!important;-webkit-mask-image:none!important;background:linear-gradient(#fff calc(100% - 16px),transparent)!important}
+}
+@media (max-width:560px){
+  .jd-menu-host:not(.jd-menu-open)>:is(.tnav,.site-nav-menu),.jd-menu-host:not(.jd-menu-open)>:is(.tnav,.site-nav-menu) *{visibility:hidden!important}
+}
+</style>
+<style id="jd-mobile-header-hide">
+/* Phone (10 Dec 2026): the header slides away while scrolling down and comes back when scrolling up */
+@media (max-width:600px){
+  main{padding-top:40px!important}
+  header.top{position:sticky!important;top:0!important;transition:transform .6s cubic-bezier(.32,.72,0,1)!important}
+  html.jd-hdr-hide header.top{transform:translateY(-110%)!important}
+}
+</style>
+<style id="jd-menu-solid">
+/* Phone menu (10 Dec 2026): solid white panel so the page never shows through, plus a hover state for mouse users */
+@media (max-width:560px){
+  .jd-menu-host>:is(.tnav,.site-nav-menu){background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .jd-menu-host>:is(.tnav,.site-nav-menu) a{border-radius:10px;transition:background-color .15s ease,color .15s ease!important}
+}
+@media (max-width:560px) and (hover:hover){
+  .jd-menu-host>:is(.tnav,.site-nav-menu) a:hover{background:#F3F2F0!important;color:#1A1918!important}
+}
+@media (max-width:560px){
+  .jd-menu-host.jd-menu-instant>:is(.tnav,.site-nav-menu),.jd-menu-host.jd-menu-instant>:is(.tnav,.site-nav-menu) *{transition:none!important}
+}
+@media (max-width:560px){
+  .jd-menu-host:not(.jd-menu-used)>:is(.tnav,.site-nav-menu),.jd-menu-host:not(.jd-menu-used)>:is(.tnav,.site-nav-menu) *{transition:none!important;animation:none!important}
+}
+</style>
+<style id="jd-sheet-css">
+/* Phone menu, rebuilt (10 Dec 2026): a full-screen sheet with large links, replacing the small dropdown */
+.jd-sheet{display:none}
+@media (max-width:560px){
+  html .jd-menu-host>.site-nav-menu,html .jd-menu-host>.tnav,.wrap>nav[aria-label="Main"] .site-nav-menu,header.top>.tnav{display:none!important}
+  .jd-sheet{display:flex;flex-direction:column;justify-content:space-between;position:fixed;inset:0;z-index:65;padding:calc(84px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));background:var(--jd-sheet-bg,#fff);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+  html.jd-sheet-open .jd-sheet{opacity:1;visibility:visible;transition:opacity .3s ease}
+  html.jd-sheet-open,html.jd-sheet-open body{overflow:hidden!important}
+  html.jd-sheet-open :is(.wrap>nav[aria-label="Main"],header.top){z-index:80!important;transform:none!important}
+  html.jd-sheet-open :is(.wrap>nav[aria-label="Main"],header.top)::before{opacity:0!important}
+  .jd-sheet nav{display:flex;flex-direction:column;align-items:stretch!important;text-align:left!important;width:100%}
+  .jd-sheet-link{justify-content:flex-start!important;width:100%;box-sizing:border-box;margin:0!important}
+  .jd-sheet-link{display:flex;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid rgba(26,25,24,.08);font-size:32px;font-weight:500;line-height:1.1;letter-spacing:-.025em;color:#A8A29D;text-decoration:none;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(14px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1),color .2s ease}
+  .jd-sheet-link:first-child{border-top:1px solid rgba(26,25,24,.08)}
+  html.jd-sheet-open .jd-sheet-link{opacity:1;transform:none;transition-delay:calc(var(--i) * 60ms + 80ms),calc(var(--i) * 60ms + 80ms),0s}
+  .jd-sheet-link[aria-current="page"]{color:#1A1918}
+  .jd-sheet-link:active{color:#1A1918}
+  .jd-sheet-ic{flex:none;width:30px;height:30px;object-fit:contain;opacity:0;transform:scale(.6);transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .jd-sheet-link[aria-current="page"] .jd-sheet-ic{opacity:1;transform:none}
+  .jd-sheet-arrow{margin-left:auto;font-size:22px;color:#C9C4BF;transition:transform .25s ease,color .2s ease}
+  .jd-sheet-foot{opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+  html.jd-sheet-open .jd-sheet-foot{opacity:1;transform:none;transition-delay:.3s}
+  .jd-sheet-foot p{margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A948F}
+  .jd-sheet-foot div{display:flex;flex-wrap:wrap;gap:10px}
+  .jd-sheet-foot a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(26,25,24,.12);font-size:15px;color:#1A1918;text-decoration:none;transition:background-color .2s ease,border-color .2s ease}
+}
+@media (max-width:560px) and (hover:hover){
+  .jd-sheet-link:hover{color:#1A1918}
+  .jd-sheet-link:hover .jd-sheet-ic{opacity:1;transform:none}
+  .jd-sheet-link:hover .jd-sheet-arrow{transform:translateX(4px);color:#1A1918}
+  .jd-sheet-foot a:hover{background:#1A1918;border-color:#1A1918;color:#fff}
+}
+@media (max-width:560px) and (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.jd-sheet,.jd-sheet *{transition:none!important}}
+</style>
+<style id="jd-mobile-type">
+/* Phone type scale (10 Dec 2026): body 15px, lead 16px, H2 20px, H1 24px, labels 11-13px */
+@media (max-width:560px){
+  main>section>h1{font-size:24px!important;line-height:1.25!important;letter-spacing:-.015em}
+  :is(.chap,.sub)>h2{font-size:20px!important;line-height:1.3!important;letter-spacing:-.01em}
+  :is(.chap,.sub)>p:not(.eb):not(.cap),.goals li{font-size:15px!important;line-height:1.6!important}
+  .ov p.lead{font-size:16px!important;line-height:1.55!important}
+  dl.meta dd,dl.meta time{font-size:15px!important;line-height:1.5!important}
+  .ss-dt h3{font-size:19px!important;line-height:1.3!important}
+  .ss-dt .ss-sd p{font-size:15px!important;line-height:1.55!important}
+  .ss-say blockquote{font-size:18px!important;line-height:1.45!important}
+  .rf2 h3{font-size:17px!important;line-height:1.35!important}
+}
+</style>
+<style id="jd-sheet-align">
+/* Phone menu alignment (10 Dec 2026): labels line up with "justin dao" and the dividers; the page icon sits on the right, where the arrow is */
+@media (max-width:560px){
+  .jd-sheet-link{position:relative;gap:0!important;padding:14px 0!important;line-height:1!important}
+  .jd-sheet-link>span:not(.jd-sheet-arrow){order:1;padding-top:2px}
+  .jd-sheet-ic{order:3;position:absolute;right:0;top:50%;width:30px!important;height:30px!important;margin-top:-15px}
+  .jd-sheet-arrow{order:2;margin-left:auto;width:22px;height:22px;display:grid;place-items:center;font-size:0!important;transition:opacity .2s ease,transform .25s ease!important}
+  .jd-sheet-arrow::before{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:-4px}
+  .jd-sheet-link[aria-current="page"] .jd-sheet-arrow{opacity:0}
+}
+@media (max-width:560px) and (hover:hover){
+  .jd-sheet-link:hover .jd-sheet-arrow{opacity:0;transform:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -1865,6 +1961,55 @@ m.addEventListener('click',function(){set(false)});
 document.addEventListener('click',function(e){if(!host.contains(e.target))set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 addEventListener('pageshow',function(){set(false)});
+})();</script>
+<script id="jd-mobile-header-hide-js">(function(){
+var mq=matchMedia('(max-width:600px)'),root=document.documentElement,last=scrollY,acc=0,tick=false;
+function upd(){tick=false;var y=Math.max(0,scrollY),d=y-last;last=y;
+  if(!mq.matches||y<80||document.querySelector('.jd-menu-open')){root.classList.remove('jd-hdr-hide');acc=0;return}
+  if((d>0)!==(acc>0))acc=0;acc+=d;
+  if(acc>24)root.classList.add('jd-hdr-hide');else if(acc<-12)root.classList.remove('jd-hdr-hide');}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+})();</script>
+<script id="jd-menu-instant-js">(function(){
+/* Close the phone menu instantly when a link in it is tapped, so the page change never shows a half-faded menu */
+document.addEventListener('click',function(e){var bt=e.target.closest&&e.target.closest('.jd-burger');if(bt&&bt.parentElement)bt.parentElement.classList.add('jd-menu-used');var a=e.target.closest&&e.target.closest('.jd-menu-host>.tnav a,.jd-menu-host>.site-nav-menu a');if(!a)return;
+var h=a.closest('.jd-menu-host');h.classList.add('jd-menu-instant');h.classList.remove('jd-menu-open');
+setTimeout(function(){h.classList.remove('jd-menu-instant')},450)},true);
+})();</script>
+<script id="jd-sheet-js">(function(){
+function init(){
+  var host=document.querySelector('.jd-menu-host');if(!host)return;
+  var nav=host.querySelector(':scope>.tnav,:scope>.site-nav-menu');if(!nav)return;
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var sheet=document.createElement('div');sheet.className='jd-sheet';sheet.setAttribute('aria-hidden','true');
+  var list=document.createElement('nav');list.setAttribute('aria-label','Menu');
+  var items=links.map(function(o,i){
+    var lab=o.querySelector('.nav-label span');lab=(lab?lab.textContent:o.textContent).trim();
+    var img=o.querySelector('img'),srcEl=o.querySelector('picture source[srcset]'),isrc=img?img.getAttribute('src'):'';if(srcEl&&!matchMedia('(prefers-reduced-motion: reduce)').matches)isrc=srcEl.getAttribute('srcset');
+    var a=document.createElement('a');a.className='jd-sheet-link';a.href=o.getAttribute('href');a.style.setProperty('--i',i);
+    a.innerHTML=(img?'<img class="jd-sheet-ic" alt="" src="'+isrc+'">':'')+'<span>'+lab+'</span><span class="jd-sheet-arrow" aria-hidden="true">&rarr;</span>';
+    a.addEventListener('click',function(e){
+      var h=o.getAttribute('href')||'';
+      close();
+      if(h.charAt(0)==='#'){e.preventDefault();setTimeout(function(){o.click()},0)}
+    });
+    list.appendChild(a);return a;
+  });
+  var foot=document.createElement('div');foot.className='jd-sheet-foot';
+  foot.innerHTML='<p>Say hi</p><div><a href="https://www.linkedin.com/in/justin-dao1903/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:justindao193@gmail.com">Email</a><a href="Justin-Dao-Resume.pdf" target="_blank" rel="noopener">Resume</a></div>';
+  sheet.appendChild(list);sheet.appendChild(foot);document.body.appendChild(sheet);
+  var root=document.documentElement;
+  function mark(){var cur=links.findIndex(function(o){return o.getAttribute('aria-current')==='page'});if(cur<0)cur=0;
+    items.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+  function open(){mark();root.classList.add('jd-sheet-open');sheet.setAttribute('aria-hidden','false')}
+  function close(){root.classList.remove('jd-sheet-open');sheet.setAttribute('aria-hidden','true');host.classList.remove('jd-menu-open');var b=host.querySelector('.jd-burger');if(b)b.setAttribute('aria-expanded','false')}
+  new MutationObserver(function(){var on=host.classList.contains('jd-menu-open');if(on&&!root.classList.contains('jd-sheet-open'))open();else if(!on&&root.classList.contains('jd-sheet-open'))close()}).observe(host,{attributes:true,attributeFilter:['class']});
+  sheet.addEventListener('click',function(e){e.stopPropagation()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  matchMedia('(max-width:560px)').addEventListener('change',function(m){if(!m.matches)close()});
+  addEventListener('pageshow',close);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 </body>
 </html>
