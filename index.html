@@ -1216,7 +1216,7 @@ body{font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeL
 #work .grid>.proj .video-bottom-softener{position:absolute;z-index:2;inset:0;pointer-events:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset) - 64px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset) + 16px))}
 </style>
 <style id="jd-deck-motion">
-:root{--deck-duration:700ms;--deck-input-gap:400ms;--deck-ease:cubic-bezier(.62,.61,.02,1)}
+:root{--deck-duration:700ms;--deck-input-gap:250ms;--deck-ease:cubic-bezier(.62,.61,.02,1)}
 @media (min-width:1001px){
  #work.fl .grid>.proj,#work.fl .grid>.hc{transform-origin:50% 50%;transition:transform var(--deck-duration) var(--deck-ease),opacity var(--deck-duration) var(--deck-ease),background-color .4s ease,box-shadow .4s ease;backface-visibility:hidden}
  #work.fl .grid>.proj,#work.fl .grid>.hc{border-radius:var(--home-card-radius);overflow:hidden;isolation:isolate}
@@ -2071,6 +2071,13 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.nav-home-playground) img,
 html body .site-nav-menu.jd-just-landed a[href="#work"] > :is(.nav-home-avatar,.nav-home-playground){animation:none!important}
 </style>
+<style id="jd-ss-no-wash">/* SkillSwap card (10 Dec 2026): no white wash over the bottom of the image. */
+#work .grid>.proj[href="skillswap.html"] .skill-fade{display:none!important}
+@media (min-width:601px){
+  #work .grid>.proj[href="skillswap.html"] .proj-meta :is(h3,p,.yr){color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.28),0 2px 14px rgba(0,0,0,.22)}
+  #work .grid>.proj[href="skillswap.html"] .proj-meta p{color:rgba(255,255,255,.88)!important}
+}
+</style>
 </head>
 <body>
 
@@ -2752,7 +2759,7 @@ pill.innerHTML='<span class="fl-count"><b class="fl-n">1</b> of '+cards.length+'
   var PIC={'instacart.html':'instacart/carrot.png','deskbooking.html':'pill-vale-face.png','housing.html':'pill-cntower.webp'};
   var inner=i?(PIC[hr]?'<img class="pic-'+hr.replace('.html','')+'" src="'+PIC[hr]+'" alt="" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[hr]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'):'<img class="pic-flower" src="nav-work.webp" alt="" decoding="async">';
   return '<button type="button" aria-label="'+nm.replace(/"/g,'&quot;')+'" style="--c:'+(i?(tint[hr]||'#DC4A36'):'#E9F5D8')+'">'+inner+'</button>'}).join('')+'</span>';document.body.appendChild(pill);
-var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0,wheelLock=0,wheelHard=0;
+var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0,wheelLock=0,wheelHard=0,wheelPrev=0;
 var leaving=new Set(),exitTimers=new Map(),entryTimers=new Map(),inputTimer=0,pendingStep=0,pendingTarget=null,nextInput=0,exitOrder=0;
 var deckDuration=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-duration'))||700;
 var inputGap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-input-gap'))||180;
@@ -2760,7 +2767,8 @@ function H(){return cards[0].offsetHeight||500}
 function wrap(i){return (i%cards.length+cards.length)%cards.length}
 function transform(card,value){card.style.transform=value;card.style.setProperty('--tf',value)}
 function active(){return on&&getComputedStyle(main).display!=='none'}
-function intro(){return main.classList.contains('jd-intro')}
+/* scrolling unlocks 2s into the intro, once the headline and cards are in (10 Dec 2026) */
+function intro(){return main.classList.contains('jd-intro')&&performance.now()<(window.jdIntroInputAt||Infinity)}
 function apply(){var h=H(),step=Math.max(26,h*.07);
   cards.forEach(function(c,j){var depth=wrap(j-cur),d=Math.min(depth,3);
     c.classList.toggle('is-back',depth>0);c.dataset.depth=d;
@@ -2835,7 +2843,9 @@ addEventListener('wheel',function(e){
   if(!active())return;var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,now=performance.now(),gap=now-lastW;lastW=now;
   e.preventDefault();if(intro()){acc=0;return}if(Math.abs(d)<2)return;
   /* one card per scroll: rest 600ms after a move, and ignore the leftover trackpad glide (a steady stream of events) for up to 1.1s */
-  if(now<wheelLock||(now<wheelHard&&gap<100)){acc=0;return}
+  /* Mac (10 Dec 2026): a fresh swipe gets stronger while leftover glide only fades, so a clear jump in strength ends the glide lock early */
+  var ad=Math.abs(d),fresh=ad>12&&ad>(wheelPrev||0)*1.6;wheelPrev=ad;
+  if(now<wheelLock||(now<wheelHard&&gap<100&&!fresh)){acc=0;return}
   if(gap>180)acc=0;acc+=d;
   if(Math.abs(acc)>44){var direction=acc>0?1:-1;acc=0;wheelLock=now+inputGap;wheelHard=now+1100;go(cur+direction,direction)}
 },{passive:false});
@@ -3395,7 +3405,7 @@ let n=0;work.querySelectorAll('.hc-line').forEach(line=>{[...line.childNodes].fo
   const wrap=document.createElement('span');wrap.className='hc-t';
   node.textContent.trim().split(/\s+/).forEach((w,k)=>{if(k)wrap.append(' ');const sp=document.createElement('span');sp.className='hw';const si=document.createElement('span');si.className='hwi';si.textContent=w;sp.append(si);sp.style.setProperty('--i',n++);wrap.append(sp)});
   node.replaceWith(wrap)})});
-const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-wig');if(RM.matches||!work.classList.contains('vis'))return;clearTimeout(t);
+const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-wig');window.jdIntroInputAt=performance.now()+2000;if(RM.matches||!work.classList.contains('vis'))return;clearTimeout(t);
   anims.forEach(a=>a.cancel());anims=[];
   work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on');void work.offsetWidth;
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
