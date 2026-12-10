@@ -2070,18 +2070,18 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 /* Phone (10 Dec 2026): on first launch the header waits for the intro and slides in with the deck pill, like the desktop rail */
 @media (max-width:600px){
   html.jd-boot:not(.jd-keep-nav) .wrap>nav[aria-label="Main"]{opacity:0!important}
-  body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.65s both}
+  body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s both}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:none}}
 </style>
-<style id="jd-mobile-intro-words">/* Phone: words wait for the jelly to start wiggling, then glide in about 40% through it (10 Dec 2026). */
+<style id="jd-mobile-intro-words">/* Phone: words rise across the jelly wiggle, first word as it starts, last word as it ends (10 Dec 2026). */
 @media (max-width:600px){
-  #work.jd-intro .hc-line .hwi{animation:jdWordM .75s cubic-bezier(.22,1,.36,1) calc(.6s + var(--i) * 45ms) both;animation-play-state:paused}
-  #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdWordM .75s cubic-bezier(.22,1,.36,1) calc(.6s + var(--i) * 45ms) both;animation-play-state:paused}
-  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .6s cubic-bezier(.22,1,.36,1) 1.2s both;animation-play-state:paused}
+  #work.jd-intro .hc-line .hwi{animation:jdWordM .6s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 96ms) both;animation-play-state:paused}
+  #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdWordM .6s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 96ms) both;animation-play-state:paused}
+  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .5s cubic-bezier(.22,1,.36,1) 1.2s both;animation-play-state:paused}
   html.jd-wig #work.jd-intro .hc-line .hwi,html.jd-wig #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]),html.jd-wig body #work.jd-intro.vis .grid>.hc .hc-career{animation-play-state:running}
 }
-@keyframes jdWordM{from{opacity:0;transform:translateY(.32em) scale(.97)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes jdWordM{from{opacity:0;transform:translateY(.5em)}45%{opacity:1}to{opacity:1;transform:none}}
 @media (max-width:600px) and (prefers-reduced-motion:reduce){#work.jd-intro .hc-line .hwi,#work.jd-intro .hc-h .ic3d,#work.jd-intro .hc-career{animation:none!important}}
 </style>
 </head>
@@ -3402,7 +3402,7 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
   // Cards underneath rise in one after another (Web Animations, so the deck keeps control of its own transforms).
   const seen={};[...work.querySelectorAll('.grid>.proj')].forEach(p=>{const d=+p.dataset.depth||0;if(d<1||d>2||seen[d])return;seen[d]=1;
-    anims.push(p.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:520,delay:(matchMedia('(max-width:600px)').matches?2420:2020)+(d-1)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))});
+    anims.push(p.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:520,delay:2020+(d-1)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))});
   const jelly=work.querySelector('.hc-h .ic3d[data-k="jelly"]');if(jelly){jelly.classList.remove('jd-landed');
 
     const ct=setTimeout(()=>{const C=['#FF7AB6','#FFC43D','#4DA3FF','#3DD68C','#B57CFF','#FF8A4C','#FF5C7A'];
@@ -3417,8 +3417,8 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
         ],{duration:sm?950:1100+Math.random()*400,easing:'cubic-bezier(.15,.75,.35,1)'});
         an.onfinish=()=>el.remove();anims.push({cancel:()=>{an.cancel();el.remove()}})}},372);anims.push({cancel:()=>clearTimeout(ct)});
     const jt=setTimeout(()=>{jelly.classList.add('jd-landed');try{jelly.click()}catch(e){}},1220);anims.push({cancel:()=>clearTimeout(jt)});
-    const wf=setTimeout(()=>root.classList.add('jd-wig'),2000);anims.push({cancel:()=>clearTimeout(wf)})}
-  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first')},matchMedia('(max-width:600px)').matches?3600:3070)};
+    const wf=setTimeout(()=>root.classList.add('jd-wig'),1500);anims.push({cancel:()=>clearTimeout(wf)})}
+  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first')},3070)};
 let was=work.classList.contains('vis');
 if(was)requestAnimationFrame(()=>requestAnimationFrame(()=>play(!window.jdFromPage)));else root.classList.remove('jd-boot');
 new MutationObserver(()=>{const now=work.classList.contains('vis');if(now&&!was){try{window.jdDeckReset&&window.jdDeckReset()}catch(e){}play()}was=now}).observe(work,{attributes:true,attributeFilter:['class']});
