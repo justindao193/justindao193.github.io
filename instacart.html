@@ -1153,6 +1153,12 @@ document.addEventListener('click',function(e){
   .tlm .no{border:1.5px dashed #E4E4E0;background:transparent}
 }
 </style>
+<style id="jd-header-solid-desktop">
+/* Project page header (10 Dec 2026): plain solid bar, no blur and no line, same as the Playground header. */
+@media (min-width:561px){
+  header.top::before{height:var(--header-height)!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;box-shadow:none!important}
+}
+</style>
 </head>
 <body>
 

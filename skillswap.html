@@ -2473,6 +2473,12 @@ document.addEventListener('click',function(e){
   .rf2>.rf2-c{grid-column:1/-1;margin-top:10px!important}
 }
 </style>
+<style id="jd-header-solid-desktop">
+/* Project page header (10 Dec 2026): plain solid bar, no blur and no line, same as the Playground header. */
+@media (min-width:561px){
+  header.top::before{height:var(--header-height)!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;box-shadow:none!important}
+}
+</style>
 </head>
 <body>
 
