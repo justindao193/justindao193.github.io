@@ -707,7 +707,7 @@ html:not(.js) .pb-t i{transform:none}
 .cmp-bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
 .cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--ink,#1F2024);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .cmp-knob svg{width:20px;height:20px}
-.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:auto}
 .cmp-range:focus-visible~.cmp-bar .cmp-knob,.cmp-box:focus-within .cmp-knob{outline:3px solid var(--accent,#00BB77);outline-offset:2px}
 .cmp-lb{position:absolute;top:14px;padding:4px 10px;border-radius:999px;background:rgba(31,32,36,.82);color:#fff;font-size:12px;font-weight:600;pointer-events:none}
 .cmp-lb.l{left:14px}.cmp-lb.r{right:14px}
@@ -745,7 +745,7 @@ r.addEventListener('input',()=>set(+r.value));set(50)});</script>
 .cmp-box.near-l .cmp-lb.l,.cmp-box.near-r .cmp-lb.r{opacity:.25}
 </style>
 
-<style id="jd-cmp3">.cmp-knob{top:var(--ky,50%)!important;transition:transform .15s ease,top .6s cubic-bezier(.22,1,.36,1)}.cmp-box.hovering .cmp-knob{transition:transform .15s ease}.cmp-box.hovering .cmp-range{cursor:none}.cmp-box.hovering .cmp-knob{transform:scale(1.25)}</style>
+<style id="jd-cmp3">.cmp-knob{top:var(--ky,50%)!important;transition:transform .15s ease,top .6s cubic-bezier(.22,1,.36,1)}.cmp-box.hovering .cmp-knob{transition:transform .15s ease}.cmp-box.hovering .cmp-knob{transform:scale(1.25)}</style>
 <style id="jd-dd3">.dd-g.dd-lg{grid-template-columns:repeat(4,80px)}.dd-g.dd-lg .dd-tag{font-size:9px}@media (max-width:900px){.dd-g.dd-lg{grid-template-columns:repeat(4,64px)}.dd-g.dd-lg .dd-tag{font-size:0;width:8px!important;height:8px;padding:0;border-radius:50%;background:#343538;right:4px;bottom:4px}}</style>
 <style id="jd-weeks">
 .weekly-orders.panel.pad{max-width:none;padding:28px}
@@ -1200,7 +1200,7 @@ document.addEventListener('click',function(e){
     <p class="lead">I used <b>3.4M real Instacart orders</b> to predict what each shopper would buy again. I designed and built the prototype, then tested it with four people. In the dataset, the personalized suggestions matched <b>about five times as many items</b> in the next order as the most popular picks.</p>
     <div class="links"><a class="btn" href="#try">Try the prototype ↓</a><a class="btn" href="https://github.com/justindao193/instacart-grocery-recommendations" target="_blank" rel="noopener">View code ↗</a></div>
   </div>
-  <div class="fig panel film rv"><video src="instacart/media/instacart-promo.mp4?v=9" poster="instacart/media/instacart-promo.jpg?v=9" muted loop playsinline preload="metadata" aria-label="Promo film: repeated searches, the same items every week, then Buy it again and You might also like in the FreshMart storefront"></video></div>
+  <div class="fig panel film rv"><video src="instacart/media/instacart-promo-1080.mp4?v=1" poster="instacart/media/instacart-promo.jpg?v=9" muted loop playsinline preload="metadata" aria-label="Promo film: repeated searches, the same items every week, then Buy it again and You might also like in the FreshMart storefront"></video></div>
 </section>
 
 <!-- ================= PROBLEM ================= -->
@@ -1711,7 +1711,7 @@ const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script src="instacart/carrot-motion.js?v=resume-in-view" defer></script>
-<script src="instacart/jade-flow.js?v=multi-edge-drift" defer></script>
+<script src="instacart/jade-flow.js?v=baked-blur" defer></script>
 <script id="jd-pfit-js">(()=>{const b=document.getElementById('pfit');if(!b)return;const f=()=>{b.style.setProperty('--s',b.clientWidth/1600)};f();new ResizeObserver(f).observe(b)})();</script>
 <script src="project-about-navigation.js" defer></script>
 

@@ -522,7 +522,7 @@ p b,p strong{color:var(--ink);font-weight:500}
 .cmp-box.near-l .cmp-lb.l,.cmp-box.near-r .cmp-lb.r{opacity:.25}
 </style>
 
-<style id="jd-cmp3">.cmp-knob{top:var(--ky,50%)!important;transition:transform .15s ease,top .6s cubic-bezier(.22,1,.36,1)}.cmp-box.hovering .cmp-knob{transition:transform .15s ease}.cmp-box.hovering .cmp-range{cursor:none}.cmp-box.hovering .cmp-knob{transform:scale(1.25)}</style>
+<style id="jd-cmp3">.cmp-knob{top:var(--ky,50%)!important;transition:transform .15s ease,top .6s cubic-bezier(.22,1,.36,1)}.cmp-box.hovering .cmp-knob{transition:transform .15s ease}.cmp-box.hovering .cmp-knob{transform:scale(1.25)}</style>
 <script id="jd-page-vt-flag">(function(){function hold(on){var t=document.querySelector('.top');if(t)t.style.viewTransitionName=on?'jd-top':''}
 addEventListener('pageswap',function(e){if(e.viewTransition)hold(true)});
 addEventListener('pagereveal',function(e){if(e.viewTransition){document.documentElement.classList.add('jd-vt');hold(true);e.viewTransition.finished.then(function(){hold(false)},function(){hold(false)})}});
@@ -621,7 +621,7 @@ addEventListener('pageshow',function(e){if(e.persisted)hold(false)});})();</scri
 .cmp-bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
 .cmp-knob{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:#fff;color:var(--ink,#1F2024);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .cmp-knob svg{width:20px;height:20px}
-.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:auto}
 .cmp-range:focus-visible~.cmp-bar .cmp-knob,.cmp-box:focus-within .cmp-knob{outline:3px solid var(--accent,#00BB77);outline-offset:2px}
 .cmp-lb{position:absolute;top:14px;padding:4px 10px;border-radius:999px;background:rgba(31,32,36,.82);color:#fff;font-size:12px;font-weight:600;pointer-events:none}
 .cmp-lb.l{left:14px}
@@ -2770,7 +2770,7 @@ const links=[...document.querySelectorAll('.side a[href^="#"]')],secs=links.map(
 const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))};addEventListener('scroll',mark,{passive:true});mark();
 })();
 </script>
-<script src="instacart/jade-flow.js?v=figure-palette" defer></script>
+<script src="instacart/jade-flow.js?v=baked-blur" defer></script>
 <script id="dk-fs-js">
 (()=>{
   document.querySelectorAll('.fs').forEach(root=>{

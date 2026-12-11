@@ -1,4 +1,6 @@
 // Soft moving backgrounds for case-study figures.
+// The blur is drawn into the small canvas itself, so the browser no longer blurs a
+// full-size layer every frame (10 Dec 2026, smoother on Mac).
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const palettes = {
@@ -13,6 +15,7 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     canvas.width = W; canvas.height = H;
+    canvas.style.setProperty('filter', 'none', 'important');
     let next = -.9, frame = 0, last = 0, t0 = 6, on = false;
     function edgePoint(edge) {
       const offset = r(-.38, .38);
@@ -37,6 +40,7 @@
     });
     function paint(time) {
       ctx.clearRect(0, 0, W, H);
+      ctx.filter = 'blur(2px)';
       const startup = Math.min(time / 1.2, 1);
       passes.forEach((p, i) => {
         if (time - p.startTime >= p.dur) {
@@ -62,7 +66,7 @@
     function tick(now) {
       frame = 0;
       if (!on || document.hidden || motion.matches) return;
-      if (!last || now - last >= 32) { if (last) t0 += Math.min(now - last, 65) * 1.35 / 1000; last = now; paint(t0); }
+      if (!last || now - last >= 50) { if (last) t0 += Math.min(now - last, 65) * 1.35 / 1000; last = now; paint(t0); }
       frame = requestAnimationFrame(tick);
     }
     function sync() {
