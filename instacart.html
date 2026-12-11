@@ -1159,6 +1159,15 @@ document.addEventListener('click',function(e){
   header.top::before{height:var(--header-height)!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;box-shadow:none!important}
 }
 </style>
+<style id="jd-flat-bg">
+/* One flat colour per project, no gradients (10 Dec 2026) */
+.next.nx-ic,.next.nx-ic .nx-bg{background:rgb(219,245,236)!important}
+.next.nx-ss,.next.nx-ss .nx-bg{background:rgb(253,238,230)!important}
+.next.nx-desk,.next.nx-desk .nx-bg{background:rgb(224,244,255)!important}
+.next .nx-bg::before,.next .nx-bg::after,.next::before,.next::after{background-image:none!important}
+.fs-bg::after,.sol-back::after,.fs-bg::before,.sol-back::before{display:none!important}
+.with,.sol-back,.player.sol-bg,.fig.bluebg,.fig.v2bg,.fs-stage,.fs-bg{background:rgb(219,245,236)!important;filter:none!important}
+</style>
 </head>
 <body>
 
@@ -1711,7 +1720,7 @@ const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script src="instacart/carrot-motion.js?v=resume-in-view" defer></script>
-<script src="instacart/jade-flow.js?v=still" defer></script>
+<script src="instacart/jade-flow.js?v=flat2" defer></script>
 <script id="jd-pfit-js">(()=>{const b=document.getElementById('pfit');if(!b)return;const f=()=>{b.style.setProperty('--s',b.clientWidth/1600)};f();new ResizeObserver(f).observe(b)})();</script>
 <script src="project-about-navigation.js" defer></script>
 

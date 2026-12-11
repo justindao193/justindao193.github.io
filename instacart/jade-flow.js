@@ -1,77 +1,12 @@
-// Soft backgrounds for case-study figures, drawn once and kept still.
-// The moving version cost too much on Mac laptops (10 Dec 2026).
+// Case-study figure backgrounds: one flat colour per project, no motion, no gradient (10 Dec 2026).
+// blue = Desk Booking, jade = Instacart, orange = SkillSwap.
 (() => {
-  const palettes = {
-    jade: ['231, 252, 242', '248, 255, 251', '205, 245, 226', '224, 250, 237', '217, 248, 233', '242, 254, 248'],
-    blue: ['224, 244, 255', '246, 253, 255', '198, 235, 252', '213, 240, 252', '202, 232, 249', '238, 249, 255'],
-    orange: ['255, 228, 210', '255, 246, 239', '252, 205, 176', '255, 221, 198', '253, 212, 186', '255, 240, 230']
-  };
-  const W = 164, H = 132;
-  const r = (a, b) => a + Math.random() * (b - a);
+  const colours = {blue: 'rgb(224, 244, 255)', jade: 'rgb(219, 245, 236)', orange: 'rgb(253, 238, 230)'};
   document.querySelectorAll('canvas.jade-flow').forEach(canvas => {
-    const colors = palettes[canvas.dataset.palette] || palettes.jade;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    canvas.width = W; canvas.height = H;
-    let next = -.9, t0 = 9;
-    function edgePoint(edge) {
-      const offset = r(-.38, .38);
-      if (edge === 0) return [offset, .88];
-      if (edge === 1) return [-.88, offset];
-      if (edge === 2) return [offset, -.88];
-      return [.88, offset];
-    }
-    const make = (startTime, color, edge) => {
-      const start = edgePoint(edge);
-      const end = edgePoint((edge + Math.floor(r(1, 4))) % 4);
-      const angle = Math.atan2(end[1] - start[1], end[0] - start[0]) + r(-.25, .25);
-      return {start, end, edge, bend: [r(-.34, .34), r(-.34, .34)],
-        angle, turn: r(-.34, .34), radius: r(.36, .49), round: r(.48, .68),
-        strength: r(.49, .69), dur: r(10, 17), startTime, color};
-    };
-    const passes = colors.map((color, i) => {
-      if (i === 0) return make(-3, color, 0);
-      const pass = make(next, color, i % 4);
-      next += r(.75, 2.2);
-      return pass;
-    });
-    function paint(time) {
-      ctx.clearRect(0, 0, W, H);
-      const startup = Math.min(time / 1.2, 1);
-      passes.forEach((p, i) => {
-        if (time - p.startTime >= p.dur) {
-          const s = Math.max(time + r(.45, 2.1), next);
-          next = s + r(.75, 2.2);
-          p = passes[i] = make(s, p.color, (p.edge + Math.floor(r(1, 4))) % 4);
-        }
-        const t = (time - p.startTime) / p.dur;
-        if (t <= 0) return;
-        const q = 1 - t, b = 2 * q * t;
-        const x = q * q * p.start[0] + b * p.bend[0] + t * t * p.end[0];
-        const y = q * q * p.start[1] + b * p.bend[1] + t * t * p.end[1];
-        const rad = p.radius * (.88 + .24 * b), sw = Math.sin(t * Math.PI);
-        ctx.save(); ctx.scale(W, H); ctx.translate(x + .5, y + .5); ctx.rotate(p.angle + t * p.turn);
-        ctx.scale(rad * (1.06 - .16 * sw), rad * p.round * (1 + .36 * sw));
-        ctx.globalAlpha = startup * p.strength * Math.min(1, 8 * t, 8 * q);
-        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        g.addColorStop(0, `rgba(${p.color},1)`); g.addColorStop(.32, `rgba(${p.color},.79)`);
-        g.addColorStop(.64, `rgba(${p.color},.28)`); g.addColorStop(1, `rgba(${p.color},0)`);
-        ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
-      });
-    }
-    paint(t0);
-    // Apply the soft blur once here, matching the old CSS blur, then turn the CSS blur off.
-    const css = parseFloat((getComputedStyle(canvas).filter.match(/blur\(([\d.]+)px/) || [])[1]) || 0;
-    const shown = canvas.getBoundingClientRect().width || 900;
-    if (css) {
-      const copy = document.createElement('canvas'); copy.width = W; copy.height = H;
-      copy.getContext('2d').drawImage(canvas, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.filter = 'blur(' + (css * W / shown).toFixed(2) + 'px)';
-      ctx.drawImage(copy, 0, 0);
-      ctx.filter = 'none';
-      const rest = getComputedStyle(canvas).filter.replace(/blur\([^)]*\)\s*/, '').trim();
-      canvas.style.setProperty('filter', rest || 'none', 'important');
-    }
+    const box = canvas.parentElement;
+    canvas.style.setProperty('display', 'none', 'important');
+    if (!box) return;
+    box.style.setProperty('background', colours[canvas.dataset.palette] || colours.jade, 'important');
+    box.style.setProperty('filter', 'none', 'important');
   });
 })();
