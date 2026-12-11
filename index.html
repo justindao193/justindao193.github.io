@@ -2103,12 +2103,13 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 }
 </style>
 <style id="jd-ss-frost-lite">
-/* SkillSwap card (10 Dec 2026): the frosted bottom is now one pre-blurred copy with one soft mask, instead of six stacked copies (two blurred live). */
+/* SkillSwap card (10 Dec 2026): same kind of caption fade as the other cards (one CSS gradient, no blurred copies),
+   in a deep tint instead of white so the three colours stay rich and the white caption reads clearly. */
 @media (min-width:601px){
-  #work .grid>.proj[href="skillswap.html"] .skill-frost:not(.f4){display:none!important}
-  #work .grid>.proj[href="skillswap.html"] .skill-frost.f4{filter:none!important;
-    -webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px - 10px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 110px))!important;
-    mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px - 10px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 150px + 110px))!important}
+  #work .grid>.proj[href="skillswap.html"] .skill-frost{display:none!important}
+  #work .grid>.proj[href="skillswap.html"] .thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none;
+    height:calc(var(--caption-height,72px) + 120px);
+    background:linear-gradient(to bottom,rgba(22,14,38,0) 0,rgba(22,14,38,.10) 26px,rgba(22,14,38,.28) 56px,rgba(22,14,38,.46) 88px,rgba(22,14,38,.58) 120px,rgba(22,14,38,.66) 100%)}
 }
 </style>
 </head>
@@ -2795,7 +2796,7 @@ pill.innerHTML='<span class="fl-count"><b class="fl-n">1</b> of '+cards.length+'
   var PIC={'instacart.html':'instacart/carrot.png','deskbooking.html':'pill-vale-face.png','housing.html':'pill-cntower.webp'};
   var inner=i?(PIC[hr]?'<img class="pic-'+hr.replace('.html','')+'" src="'+PIC[hr]+'" alt="" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[hr]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'):'<img class="pic-flower" src="nav-work.webp" alt="" decoding="async">';
   return '<button type="button" aria-label="'+nm.replace(/"/g,'&quot;')+'" style="--c:'+(i?(tint[hr]||'#DC4A36'):'#E9F5D8')+'">'+inner+'</button>'}).join('')+'</span>';document.body.appendChild(pill);
-var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0,wheelLock=0,wheelHard=0,wheelPrev=0;
+var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0,wheelLock=0,wheelHard=0,wheelPrev=0,wPhase=0,wMax=0,wMin=0,wDir=0,wNew=false;
 var leaving=new Set(),exitTimers=new Map(),entryTimers=new Map(),inputTimer=0,pendingStep=0,pendingTarget=null,nextInput=0,exitOrder=0;
 var deckDuration=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-duration'))||700;
 var inputGap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-input-gap'))||180;
@@ -2880,10 +2881,19 @@ addEventListener('wheel',function(e){
   e.preventDefault();if(intro()){acc=0;return}if(Math.abs(d)<2)return;
   /* one card per scroll: rest 600ms after a move, and ignore the leftover trackpad glide (a steady stream of events) for up to 1.1s */
   /* Mac (10 Dec 2026): a fresh swipe gets stronger while leftover glide only fades, so a clear jump in strength ends the glide lock early */
-  var ad=Math.abs(d),fresh=ad>12&&ad>(wheelPrev||0)*1.6;wheelPrev=ad;
+  /* Trackpad (10 Dec 2026): after a flip the swipe's leftover glide only fades. We follow it down and remember its lowest strength;
+     as soon as the strength climbs clearly above that, or the direction reverses, it is a new swipe and it counts straight away.
+     Before, a new swipe during the glide was thrown away for up to 1.1s, which made the deck feel slow to respond. */
+  var ad=Math.abs(d),dir=d>0?1:-1,fresh=false;
+  if(now<wheelHard&&gap<100){
+    if(dir!==wDir)fresh=true;
+    else if(wPhase===0){if(ad>wMax)wMax=ad;else if(ad<wMax*.75){wPhase=1;wMin=ad}}
+    else{if(wNew)fresh=true;else if(ad<wMin)wMin=ad;else if(ad>=8&&ad>wMin*1.7+3)fresh=true}
+    if(fresh)wNew=true;
+  }
   if(now<wheelLock||(now<wheelHard&&gap<100&&!fresh)){acc=0;return}
   if(gap>180)acc=0;acc+=d;
-  if(Math.abs(acc)>44){var direction=acc>0?1:-1;acc=0;wheelLock=now+inputGap;wheelHard=now+1100;go(cur+direction,direction)}
+  if(Math.abs(acc)>44){var direction=acc>0?1:-1;acc=0;wheelLock=now+inputGap;wheelHard=now+1800;wPhase=0;wMax=ad;wMin=ad;wDir=direction;wNew=false;go(cur+direction,direction)}
 },{passive:false});
 addEventListener('keydown',function(e){
   if(!active()||intro()||/input|textarea|select/i.test((document.activeElement||{}).tagName||''))return;
