@@ -1,8 +1,6 @@
-// Soft moving backgrounds for case-study figures.
-// The blur is drawn into the small canvas itself, so the browser no longer blurs a
-// full-size layer every frame (10 Dec 2026, smoother on Mac).
+// Soft backgrounds for case-study figures, drawn once and kept still.
+// The moving version cost too much on Mac laptops (10 Dec 2026).
 (() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const palettes = {
     jade: ['231, 252, 242', '248, 255, 251', '205, 245, 226', '224, 250, 237', '217, 248, 233', '242, 254, 248'],
     blue: ['224, 244, 255', '246, 253, 255', '198, 235, 252', '213, 240, 252', '202, 232, 249', '238, 249, 255'],
@@ -15,8 +13,7 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     canvas.width = W; canvas.height = H;
-    canvas.style.setProperty('filter', 'none', 'important');
-    let next = -.9, frame = 0, last = 0, t0 = 6, on = false;
+    let next = -.9, t0 = 9;
     function edgePoint(edge) {
       const offset = r(-.38, .38);
       if (edge === 0) return [offset, .88];
@@ -40,7 +37,6 @@
     });
     function paint(time) {
       ctx.clearRect(0, 0, W, H);
-      ctx.filter = 'blur(2px)';
       const startup = Math.min(time / 1.2, 1);
       passes.forEach((p, i) => {
         if (time - p.startTime >= p.dur) {
@@ -63,19 +59,19 @@
         ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); ctx.restore();
       });
     }
-    function tick(now) {
-      frame = 0;
-      if (!on || document.hidden || motion.matches) return;
-      if (!last || now - last >= 50) { if (last) t0 += Math.min(now - last, 65) * 1.35 / 1000; last = now; paint(t0); }
-      frame = requestAnimationFrame(tick);
-    }
-    function sync() {
-      if (!on || document.hidden || motion.matches) { cancelAnimationFrame(frame); frame = 0; last = 0; }
-      else if (!frame) frame = requestAnimationFrame(tick);
-    }
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }).observe(canvas);
-    document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', sync);
     paint(t0);
+    // Apply the soft blur once here, matching the old CSS blur, then turn the CSS blur off.
+    const css = parseFloat((getComputedStyle(canvas).filter.match(/blur\(([\d.]+)px/) || [])[1]) || 0;
+    const shown = canvas.getBoundingClientRect().width || 900;
+    if (css) {
+      const copy = document.createElement('canvas'); copy.width = W; copy.height = H;
+      copy.getContext('2d').drawImage(canvas, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.filter = 'blur(' + (css * W / shown).toFixed(2) + 'px)';
+      ctx.drawImage(copy, 0, 0);
+      ctx.filter = 'none';
+      const rest = getComputedStyle(canvas).filter.replace(/blur\([^)]*\)\s*/, '').trim();
+      canvas.style.setProperty('filter', rest || 'none', 'important');
+    }
   });
 })();
