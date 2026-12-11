@@ -2106,7 +2106,9 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 /* SkillSwap card (10 Dec 2026): same kind of caption fade as the other cards (one CSS gradient, no blurred copies),
    in a deep tint instead of white so the three colours stay rich and the white caption reads clearly. */
 @media (min-width:601px){
-  #work .grid>.proj[href="skillswap.html"] .skill-frost{display:none!important}
+  /* a bit of blur under the tint: one pre-blurred copy of the image with one soft mask (no live blur) */
+  #work .grid>.proj[href="skillswap.html"] .skill-frost:not(.f2){display:none!important}
+  #work .grid>.proj[href="skillswap.html"] .skill-frost.f2{filter:none!important;-webkit-mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 110px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 10px))!important;mask-image:linear-gradient(180deg,transparent calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 110px),black calc(100% - var(--caption-height,64px) - var(--home-card-inset,0px) - 10px))!important}
   #work .grid>.proj[href="skillswap.html"] .thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;z-index:3;pointer-events:none;
     height:calc(var(--caption-height,72px) + 120px);
     background:linear-gradient(to bottom,rgba(22,14,38,0) 0,rgba(22,14,38,.10) 26px,rgba(22,14,38,.28) 56px,rgba(22,14,38,.46) 88px,rgba(22,14,38,.58) 120px,rgba(22,14,38,.66) 100%)}
