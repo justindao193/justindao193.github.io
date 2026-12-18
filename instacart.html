@@ -637,7 +637,7 @@ html:not(.js) .pb-t i{transform:none}
 <style id="jd-pfit">
 .proto .pfit{position:relative;width:100%;aspect-ratio:1600/900;overflow:hidden;background:#fff;border:1px solid var(--accent-line);border-radius:var(--card-radius);box-shadow:var(--demo-shadow)}
 .proto .pfit iframe{position:absolute;left:0;top:0;width:1600px!important;height:900px!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform-origin:0 0;transform:scale(var(--s,.6))}
-@media (max-width:760px){.proto .pfit{aspect-ratio:auto;height:620px}.proto .pfit iframe{position:static;width:100%!important;height:100%!important;transform:none}}
+@media (max-width:760px){.proto .pfit{aspect-ratio:auto;height:560px}.proto .pfit iframe{width:390px!important;height:calc(560px / var(--sm,.85))!important;transform:scale(var(--sm,.85))}}
 </style>
 <style id="jd-dd">
 .dd{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;padding:56px 32px}
@@ -1721,7 +1721,7 @@ const mark=()=>{let k=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <script src="instacart/carrot-motion.js?v=resume-in-view" defer></script>
 <script src="instacart/jade-flow.js?v=flat2" defer></script>
-<script id="jd-pfit-js">(()=>{const b=document.getElementById('pfit');if(!b)return;const f=()=>{b.style.setProperty('--s',b.clientWidth/1600)};f();new ResizeObserver(f).observe(b)})();</script>
+<script id="jd-pfit-js">(()=>{const b=document.getElementById('pfit');if(!b)return;const f=()=>{b.style.setProperty('--s',b.clientWidth/1600);b.style.setProperty('--sm',Math.min(1,b.clientWidth/390))};f();new ResizeObserver(f).observe(b)})();</script>
 <script src="project-about-navigation.js" defer></script>
 
 <script>(function(){var c=document.querySelector('.nx-ss');if(!c)return;var f=[].slice.call(c.querySelectorAll('.nx-face')),stop=false;
