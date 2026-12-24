@@ -1449,7 +1449,7 @@ body.jd-intro-first .rail{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s bo
 @keyframes jdNav{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
 #work .grid>.hc .hc-in{position:relative;isolation:isolate}
 #work.jd-intro .grid>.hc .hc-in{background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
-#work.jd-intro .grid>.hc .hc-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 40px -24px rgba(0,0,0,.10);animation:jdCard .36s cubic-bezier(.22,1,.36,1) 1.87s both}
+#work.jd-intro .grid>.hc .hc-in::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 40px -24px rgba(0,0,0,.10);animation:jdCard .75s cubic-bezier(.4,0,.3,1) 1.8s both}
 #work .hc-line .hw,#work .hc-line .hwi{display:inline-block}
 #work .hc-line .hwi{transform-origin:50% 90%}
 #work .hc-line .hwi{transform-origin:50% 80%}
@@ -2822,6 +2822,7 @@ whenHomeViewVisible('about', () => {
   videos.forEach(function(video){observer.observe(video.parentElement)});
   document.addEventListener('visibilitychange',syncAll);
   window.addEventListener('jd-deck',syncAll);
+  document.addEventListener('touchend',syncAll,{passive:true});   /* a phone saving battery only starts films after a tap */
   reduce.addEventListener('change',syncAll);
 })();</script>
 
@@ -3424,7 +3425,7 @@ sizeAll();kick();
   document.querySelectorAll('#work .proj').forEach(function(card){
     var caption=card.querySelector('.proj-meta'),video=card.querySelector('.thumb video');
     if(!video||!caption)return;
-    var NATIVE={'echo.html':['echo/media/home-card-','?v=7','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=12','']},nat=NATIVE[card.getAttribute('href')];
+    var NATIVE={'echo.html':['echo/media/home-card-','?v=8','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=12','']},nat=NATIVE[card.getAttribute('href')];
     if(nat){
       // Background padding is baked in; the original animation starts immediately.
       card.classList.add('native-card');if(nat[2])card.style.setProperty('--project-canvas',nat[2]);
@@ -3513,7 +3514,7 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
   // Cards underneath rise in one after another once the front card is solid, so a dark one never shows through it (Web Animations, so the deck keeps control of its own transforms).
   const seen={};[...work.querySelectorAll('.grid>.proj')].forEach(p=>{const d=+p.dataset.depth||0;if(d<1||d>2||seen[d])return;seen[d]=1;
-    anims.push(p.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:520,delay:2250+(d-1)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))});
+    anims.push(p.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:520,delay:2400+(d-1)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))});
   const jelly=work.querySelector('.hc-h .ic3d[data-k="jelly"]');if(jelly){jelly.classList.remove('jd-landed');
 
     const ct=setTimeout(()=>{const C=['#FF7AB6','#FFC43D','#4DA3FF','#3DD68C','#B57CFF','#FF8A4C','#FF5C7A'];
