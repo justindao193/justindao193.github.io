@@ -2142,10 +2142,9 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 }
 #work .grid>.proj .jd-melt{display:none}
 @media (min-width:601px){
-#work .grid>.proj .jd-melt{display:block;position:absolute;z-index:2;left:-64px;bottom:-64px;width:calc(100% + 128px);height:calc(var(--caption-height,72px) + 254px);pointer-events:none}
-#work .grid>.proj .jd-melt.m1{filter:blur(2px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 122px,rgba(0,0,0,0.07) 128px,rgba(0,0,0,0.22) 132px,rgba(0,0,0,0.5) 136px,rgba(0,0,0,0.78) 140px,rgba(0,0,0,0.93) 144px,rgba(0,0,0,1) 150px);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 122px,rgba(0,0,0,0.07) 128px,rgba(0,0,0,0.22) 132px,rgba(0,0,0,0.5) 136px,rgba(0,0,0,0.78) 140px,rgba(0,0,0,0.93) 144px,rgba(0,0,0,1) 150px)}
-#work .grid>.proj .jd-melt.m2{filter:blur(5px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 134px,rgba(0,0,0,0.07) 140px,rgba(0,0,0,0.22) 144px,rgba(0,0,0,0.5) 149px,rgba(0,0,0,0.78) 154px,rgba(0,0,0,0.93) 158px,rgba(0,0,0,1) 164px);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 134px,rgba(0,0,0,0.07) 140px,rgba(0,0,0,0.22) 144px,rgba(0,0,0,0.5) 149px,rgba(0,0,0,0.78) 154px,rgba(0,0,0,0.93) 158px,rgba(0,0,0,1) 164px)}
-#work .grid>.proj .jd-melt.m3{filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 146px,rgba(0,0,0,0.07) 154px,rgba(0,0,0,0.22) 159px,rgba(0,0,0,0.5) 165px,rgba(0,0,0,0.78) 171px,rgba(0,0,0,0.93) 176px,rgba(0,0,0,1) 184px);mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 146px,rgba(0,0,0,0.07) 154px,rgba(0,0,0,0.22) 159px,rgba(0,0,0,0.5) 165px,rgba(0,0,0,0.78) 171px,rgba(0,0,0,0.93) 176px,rgba(0,0,0,1) 184px)}
+#work .grid>.proj .jd-melt{display:block;position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+/* the film under its drawn copy is hidden: showing both made Chrome skip about four times a second */
+#work .grid>.proj .thumb.drawn video{opacity:0!important;transition:none!important}
 }
 </style>
 <style id="jd-card-proportion">
@@ -3425,7 +3424,7 @@ sizeAll();kick();
   document.querySelectorAll('#work .proj').forEach(function(card){
     var caption=card.querySelector('.proj-meta'),video=card.querySelector('.thumb video');
     if(!video||!caption)return;
-    var NATIVE={'echo.html':['echo/media/home-card-','?v=7','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=11','']},nat=NATIVE[card.getAttribute('href')];
+    var NATIVE={'echo.html':['echo/media/home-card-','?v=7','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=12','']},nat=NATIVE[card.getAttribute('href')];
     if(nat){
       // Background padding is baked in; the original animation starts immediately.
       card.classList.add('native-card');if(nat[2])card.style.setProperty('--project-canvas',nat[2]);
@@ -3439,7 +3438,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* laptop-sized cards play the 30fps copy of the Desk Booking film: half the decoding, same sharpness (10 Dec 2026) */if(card.getAttribute('href')==='deskbooking.html'&&card.clientWidth<=1150&&(variant==='wide'||variant==='compact'))asset=nat[0]+variant+'-30.mp4'+nat[1];if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* the 60fps film everywhere: at 30 the zooms looked uneven beside Echo (24 Dec 2026) */if(matchMedia('(max-width:600px)').matches){var PH={'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
@@ -3676,38 +3675,57 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.cla
 els.forEach(function(el){io.observe(el)});
 })();</script>
 <script id="jd-melt">
-/* The soft foot of each film card: copies of the film's own lower edge under the title, each blurred more than the one above it, so the sharp film melts into the soft part with no edge. They are part of the card, so they move, tilt and fade with it. */
+/* The soft foot of each film card. One surface draws the whole film, and the part under the title goes softer the lower it gets. The sharp part and the soft part come from the same picture, so they can never slip apart while the film moves. If the browser cannot do this, the plain film underneath shows instead. */
 (function(){
+var SOFT=9,START=68,FULL=6;   /* strongest blur, and where it starts and is full, in pixels above the caption's height */
+var VS='attribute vec2 p;varying vec2 q;void main(){q=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
+/* q runs from the bottom left. size is the card in screen pixels; crop maps the card onto the film */
+var HEAD='precision highp float;varying vec2 q;uniform sampler2D t;uniform vec2 size;uniform vec4 crop;uniform vec3 soft;uniform float strip;'
+ +'float rad(float y){float a=clamp((soft.y-y)/(soft.y-soft.z),0.,1.);return soft.x*a*a*(3.-2.*a);}';
+var FILM=HEAD+'void main(){gl_FragColor=vec4(texture2D(t,vec2(crop.x+q.x*crop.z,crop.y+(1.-q.y)*crop.w)).rgb,1.);}';
+/* across, read from the film: the strip reaches a little below the card, where the film goes on */
+var ACROSS=HEAD+'uniform float low;void main(){float y=q.y*(strip+low)-low,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);float x=clamp(q.x+o*r/size.x,0.,1.);c+=w*texture2D(t,vec2(crop.x+x*crop.z,min(crop.y+(1.-y/size.y)*crop.w,.998))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
+/* then down, read from the strip */
+var DOWN=HEAD+'uniform float low;void main(){float y=q.y*strip,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);c+=w*texture2D(t,vec2(q.x,clamp((y+o*r+low)/(strip+low),0.,1.))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
 document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
   var card=v.closest('.proj');if(!/^(echo|deskbooking|instacart)\.html$/.test(card.getAttribute('href')))return;
-  /* R: how much smaller than the screen each copy is drawn (much smaller ones shimmer when the film moves). willReadFrequently keeps them off the graphics card, where live copies of a film made the page stall about four times a second */
-  var box=v.parentElement,base=document.createElement('canvas'),bx=base.getContext('2d',{alpha:false,willReadFrequently:true}),still=new Image(),started=false,E=64,layers=[1.5,2,3].map(function(R,i){
-    var c=document.createElement('canvas');c.className='jd-melt m'+(i+1);c.setAttribute('aria-hidden','true');c.width=c.height=1;box.append(c);return{c:c,x:c.getContext('2d',{alpha:false,willReadFrequently:true}),R:R}});
+  var box=v.parentElement,c=document.createElement('canvas'),still=new Image(),started=false,g,P,film,mid,fb,mw=0,mh=0;
+  c.className='jd-melt';c.setAttribute('aria-hidden','true');
+  function prog(fs){var p=g.createProgram();[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,fs]].forEach(function(a){var h=g.createShader(a[0]);g.shaderSource(h,a[1]);g.compileShader(h);g.attachShader(p,h)});g.bindAttribLocation(p,0,'p');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw 0;
+    var u={};['size','crop','soft','strip','low'].forEach(function(n){u[n]=g.getUniformLocation(p,n)});return{p:p,u:u}}
+  function tex(){var t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(function(a){g.texParameteri(g.TEXTURE_2D,a[0],a[1])});return t}
+  function setup(){
+    P=[FILM,ACROSS,DOWN].map(prog);film=tex();mid=tex();fb=g.createFramebuffer();mw=mh=0;
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0)}
+  function start(){
+    if(g)return true;if(g===null)return false;
+    try{g=c.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});if(!g)throw 0;setup()}catch(e){g=null;return false}
+    c.addEventListener('webglcontextlost',function(e){e.preventDefault();c.style.visibility='hidden';box.classList.remove('drawn')});
+    c.addEventListener('webglcontextrestored',function(){setup();draw()});
+    return true}
   function draw(){
     if(innerWidth<601)return;
-    var ready=v.readyState>1&&v.videoWidth;if(ready)started=true;else if(started)return;   /* between loops keep the last frame, never the first picture */
-    var src=ready?v:still,W=box.clientWidth,H=box.clientHeight,h=layers[0].c.offsetHeight,sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
-    if(!W||!H||!h||!sw)return;
+    var ready=v.readyState>1&&v.videoWidth;if(!ready&&started)return;   /* between loops keep the last picture, never the first one */
+    var src=ready?v:still,W=box.clientWidth,H=box.clientHeight,sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
+    if(!W||!H||!sw||!start()||g.isContextLost())return;
+        var k=Math.max(W/sw,H/sh),D=Math.min(devicePixelRatio||1,Math.max(1,1/k)),w=Math.round(W*D),h=Math.round(H*D);   /* never more pixels than the film has */
+    if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+    var cap=parseFloat(getComputedStyle(card).getPropertyValue('--caption-height'))||72;
     /* the same crop as object-fit: cover, object-position: top */
-    var k=Math.max(W/sw,H/sh),u=W/k,l=(sw-u)/2,t=(H-(h-E))/k,d=Math.min(h/k,sh-t);   /* the film goes on below the card: use it where there is any */
-    /* the film is read once per picture; the three copies are made from that */
-    var bw=Math.round(W/2),bh=Math.round(d*k/2);if(base.width!==bw||base.height!==bh){base.width=bw;base.height=bh}
-    bx.drawImage(src,l,t,u,d,0,0,bw,bh);
-    layers.forEach(function(q){
-      var c=q.c,x=q.x,R=q.R,cw=Math.round((W+2*E)/R),ch=Math.round(h/R);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
-      x.imageSmoothingQuality='low';
-      var L=E*cw/(W+2*E),w=cw-2*L,b=ch*d*k/h;
-      /* carry the outer pixels past the card's edge so the blur does not thin out there */
-      x.drawImage(base,0,0,1,bh,0,0,L+1,b);x.drawImage(base,bw-1,0,1,bh,cw-L-1,0,L+1,b);
-      if(ch-b>.5)x.drawImage(base,0,bh-1,bw,1,0,b-1,cw,ch-b+1);
-      x.drawImage(base,0,0,bw,bh,L,0,w,b);
-    });
+    var cr=[(1-W/k/sw)/2,0,W/k/sw,H/k/sh],top=(cap+START)*D,full=(cap+FULL)*D,strip=Math.min(Math.ceil(top),h),low=Math.ceil(SOFT*2.6*D);
+    g.bindTexture(g.TEXTURE_2D,film);
+    try{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,src)}catch(e){return}
+    if(ready)started=true;
+    if(mw!==w||mh!==strip+low){mw=w;mh=strip+low;g.bindTexture(g.TEXTURE_2D,mid);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,mw,mh,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,mid,0)}
+    function pass(i,to,t,x,y){var a=P[i],u=a.u;g.useProgram(a.p);g.bindFramebuffer(g.FRAMEBUFFER,to);g.viewport(0,0,x,y);g.bindTexture(g.TEXTURE_2D,t);g.uniform2f(u.size,w,h);g.uniform4f(u.crop,cr[0],cr[1],cr[2],cr[3]);g.uniform3f(u.soft,SOFT*D,top,full);g.uniform1f(u.strip,strip);if(u.low)g.uniform1f(u.low,low);g.drawArrays(g.TRIANGLES,0,3)}
+    pass(0,null,film,w,h);pass(1,fb,film,mw,mh);pass(2,null,mid,w,strip);
+    if(!c.parentNode)box.append(c);c.style.visibility='';box.classList.add('drawn');
   }
   function poster(){var p=v.getAttribute('poster');if(p&&still.getAttribute('src')!==p)still.src=p}
   still.onload=draw;poster();new MutationObserver(poster).observe(v,{attributes:true,attributeFilter:['poster']});
   ['loadeddata','seeked','play','pause'].forEach(function(e){v.addEventListener(e,draw)});
-  if(v.requestVideoFrameCallback){var last=0;(function f(){v.requestVideoFrameCallback(function(now){if(now-last>24){last=now;draw()}f()})})()}   /* at most 30 a second */
-  else v.addEventListener('timeupdate',draw);
+  if(v.requestVideoFrameCallback)(function f(){v.requestVideoFrameCallback(function(){draw();f()})})();
+  else (function f(){if(!v.paused)draw();requestAnimationFrame(f)})();
   new ResizeObserver(draw).observe(box);
 });
 })();
