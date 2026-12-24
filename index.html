@@ -1567,13 +1567,15 @@ html:has(#work.fl.vis),html:has(#work.fl.vis) body{overflow:hidden;overscroll-be
 @media (max-width:600px){
  .wrap>nav[aria-label="Main"] .home{font-size:15px}
  .site-nav-menu{--nav-link-gap:14px;font-size:15px}
- #work.fl .grid{--cw:calc(100vw - 32px)!important;--ch:clamp(340px,48svh,460px)!important}
+ #work.fl .grid{--cw:calc(100vw - 32px)!important;--ch:max(clamp(340px,48svh,460px),calc((100vw - 74px)*.655 + 158px))!important}
  :root{--home-card-inset:20px}
  #work.fl .hc h1{font-size:clamp(28px,8vw,40px)!important}
  #work.fl .hc-now,#work.fl .hc-prev{font-size:14px!important}
 }
+@media (max-width:385px){#work.fl .grid{--ch:max(clamp(340px,48svh,460px),calc((100vw - 74px)*.655 + 180px))!important}}
 @media (max-width:1000px) and (max-height:560px){
  #work.fl .grid{--ch:calc(100svh - 160px)!important}
+ @media (max-width:600px){#work.fl .grid{--ch:calc(100svh - 188px)!important}}
  #work.fl .grid>.proj,#work.fl .grid>.hc{top:calc(50svh - 6px)!important}
  #work.fl .hc h1{font-size:clamp(22px,7.5svh,34px)!important}
  #work.fl .hc-now,#work.fl .hc-prev{font-size:13px!important}
@@ -2197,7 +2199,7 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
       </div></div>
 
       <a class="proj" href="echo.html" style="--project-canvas:#0A0A0A">
-        <div class="thumb"><video poster="echo/media/home-hero-phone.jpg?v=3" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
+        <div class="thumb"><video poster="echo/media/home-hero-phone.jpg?v=4" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
         <div class="proj-meta"><div><h3>What If Your AI Chat Remembered Every Design?</h3><p>The design workspace I built inside the AI chat, and used to design its own case study</p></div><span class="yr">Echo · Personal project · 2026 · Case study →</span></div>
       </a>
 
@@ -3439,7 +3441,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* the 60fps film everywhere: at 30 the zooms looked uneven beside Echo (24 Dec 2026) */if(matchMedia('(max-width:600px)').matches){var PH={'echo.html':['echo/media/home-hero-phone.mp4?v=3','echo/media/home-hero-phone.jpg?v=3'],'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* the 60fps film everywhere: at 30 the zooms looked uneven beside Echo (24 Dec 2026) */if(matchMedia('(max-width:600px)').matches){var PH={'echo.html':['echo/media/home-hero-phone.mp4?v=4','echo/media/home-hero-phone.jpg?v=4'],'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
@@ -3512,9 +3514,11 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
   anims.forEach(a=>a.cancel());anims=[];
   work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on');void work.offsetWidth;
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
-  // Cards underneath rise in one after another once the front card is solid, so a dark one never shows through it (Web Animations, so the deck keeps control of its own transforms).
+  // Cards underneath slide down out from behind the front card, one after another, and settle. They wait until it is solid so a dark one never shows through (Web Animations, so the deck keeps control of its own transforms).
   const seen={};[...work.querySelectorAll('.grid>.proj')].forEach(p=>{const d=+p.dataset.depth||0;if(d<1||d>2||seen[d])return;seen[d]=1;
-    anims.push(p.animate([{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:520,delay:2400+(d-1)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))});
+    const h=p.offsetHeight||400,up=Math.max(26,h*.07)+h*.03+6,delay=2480+(d-1)*170;
+    anims.push(p.animate([{translate:'0 '+(-up)+'px',easing:'cubic-bezier(.22,.9,.3,1)'},{translate:'0 3px',offset:.62,easing:'cubic-bezier(.4,0,.4,1)'},{translate:'0 0'}],{duration:820,delay,fill:'backwards'}),
+      p.animate([{opacity:0},{opacity:1}],{duration:60,delay,fill:'backwards'}))});
   const jelly=work.querySelector('.hc-h .ic3d[data-k="jelly"]');if(jelly){jelly.classList.remove('jd-landed');
 
     const ct=setTimeout(()=>{const C=['#FF7AB6','#FFC43D','#4DA3FF','#3DD68C','#B57CFF','#FF8A4C','#FF5C7A'];
@@ -3530,7 +3534,7 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
         an.onfinish=()=>el.remove();anims.push({cancel:()=>{an.cancel();el.remove()}})}},372);anims.push({cancel:()=>clearTimeout(ct)});
     const jt=setTimeout(()=>{jelly.classList.add('jd-landed');try{jelly.click()}catch(e){}},1220);anims.push({cancel:()=>clearTimeout(jt)});
     const wf=setTimeout(()=>root.classList.add('jd-wig'),1500);anims.push({cancel:()=>clearTimeout(wf)})}
-  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first')},3070)};
+  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first')},3500)};
 let was=work.classList.contains('vis');
 if(was)requestAnimationFrame(()=>requestAnimationFrame(()=>play(!window.jdFromPage)));else root.classList.remove('jd-boot');
 new MutationObserver(()=>{const now=work.classList.contains('vis');if(now&&!was){try{window.jdDeckReset&&window.jdDeckReset()}catch(e){}play()}was=now}).observe(work,{attributes:true,attributeFilter:['class']});
