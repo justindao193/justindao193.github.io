@@ -1438,11 +1438,11 @@ body{font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeL
 .jd-boot #work .grid{opacity:.002!important}
 /* Coming back from a project: the intro still plays but the top bar stays put, like returning to Work from About (10 Dec 2026). */
 html.jd-boot.jd-keep-nav .rail{opacity:1!important}
-body.jd-intro-first .rail{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s both}
+body.jd-intro-first .rail{animation:jdNav .5s cubic-bezier(.22,1,.36,1) 1.85s both}
 @keyframes jdNav{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}
 #work .grid>.hc .hc-in{position:relative;isolation:isolate}
 #work.jd-intro .grid>.hc .hc-in{background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
-#work.jd-intro .grid>.hc .hc-in::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 40px -24px rgba(0,0,0,.10);animation:jdCard .75s cubic-bezier(.4,0,.3,1) 1.8s both}
+#work.jd-intro .grid>.hc .hc-in::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;background:#fff;border:0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 40px -24px rgba(0,0,0,.10);animation:jdCard .5s cubic-bezier(.4,0,.3,1) 1.5s both}
 #work .hc-line .hw,#work .hc-line .hwi{display:inline-block}
 #work .hc-line .hwi{transform-origin:50% 90%}
 #work .hc-line .hwi{transform-origin:50% 80%}
@@ -1454,9 +1454,9 @@ body.jd-intro-first .rail{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s bo
 /* 2. while it wiggles, everything else pops up */
 #work.jd-intro .hc-line .hwi{animation:jdPopIn .55s cubic-bezier(.2,1.25,.4,1) calc(1.22s + var(--i) * 12ms) both}
 #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdIconIn .55s cubic-bezier(.2,1.25,.4,1) calc(1.22s + var(--i) * 12ms) both}
-html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .45s cubic-bezier(.22,1,.36,1) 1.92s both}
+html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .4s cubic-bezier(.22,1,.36,1) 1.62s both}
 #work.jd-intro .grid>.proj.is-back:not([data-depth="1"]):not([data-depth="2"]){opacity:0!important;transition:none!important}
-body.jd-intro-on .fl-pill{animation:jdPill .45s cubic-bezier(.22,1,.36,1) 2.22s both}
+body.jd-intro-on .fl-pill{animation:jdPill .4s cubic-bezier(.22,1,.36,1) 1.85s both}
 @keyframes jdLine{from{opacity:0;translate:0 -30px;filter:blur(6px)}70%{filter:blur(0)}to{opacity:1;translate:0 0;filter:none}}
 @keyframes jdJellyPop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.9);animation-timing-function:cubic-bezier(.55,0,.9,.4)}22%{opacity:1}36%{transform:translate(-50%,-50%) scale(1.22,.74);animation-timing-function:cubic-bezier(.2,.8,.4,1)}54%{transform:translate(-50%,-50%) scale(.92,1.1);animation-timing-function:ease-in-out}72%{transform:translate(-50%,-50%) scale(1.04,.97);animation-timing-function:ease-in-out}86%{transform:translate(-50%,-50%) scale(.99,1.01)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .jd-confetti{position:absolute;left:50%;top:50%;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px;pointer-events:none;z-index:-1;will-change:transform,opacity}
@@ -2047,7 +2047,7 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 /* Phone (10 Dec 2026): on first launch the header waits for the intro and slides in with the deck pill, like the desktop rail */
 @media (max-width:600px){
   html.jd-boot:not(.jd-keep-nav) .wrap>nav[aria-label="Main"]{opacity:0!important}
-  body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s both}
+  body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:jdNav .5s cubic-bezier(.22,1,.36,1) 1.85s both}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){body.jd-intro-first .wrap>nav[aria-label="Main"]{animation:none}}
 </style>
@@ -2055,7 +2055,7 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
 @media (max-width:600px){
   #work.jd-intro .hc-line .hwi{animation:jdPopIn .55s cubic-bezier(.2,1.25,.4,1) calc(var(--i) * 12ms) both;animation-play-state:paused}
   #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]){animation:jdIconIn .55s cubic-bezier(.2,1.25,.4,1) calc(var(--i) * 12ms) both;animation-play-state:paused}
-  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .45s cubic-bezier(.22,1,.36,1) .7s both;animation-play-state:paused}
+  html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .4s cubic-bezier(.22,1,.36,1) .4s both;animation-play-state:paused}
   html.jd-wig #work.jd-intro .hc-line .hwi,html.jd-wig #work.jd-intro .hc-h .ic3d:not([data-k="jelly"]),html.jd-wig body #work.jd-intro.vis .grid>.hc .hc-career{animation-play-state:running}
 }
 @keyframes jdWordM{from{opacity:0;transform:translateY(.5em)}45%{opacity:1}to{opacity:1;transform:none}}
@@ -2930,14 +2930,14 @@ function vis(){pill.classList.toggle('on',on&&scrollY<innerHeight*.5)}
    (1) the stream really stops, (2) it dies down and then clearly climbs again (new swipe), (3) it turns around, or (4) it is still held at speed after 1.2s.
    Speed is measured over 40ms, and events that pile up behind a slow frame are ignored, so neither can look like a new swipe (24 Dec 2026). */
 function swipeReader(){
-  var STILL=150,REST=260,last=-1e9,acc=0,locked=false,since=0,dir=0,peak=0,low=0,climb=0,back=0,bt=0,bs=0,speed=0;
+  var STILL=150,REST=260,last=-1e9,acc=0,locked=false,since=0,dir=0,peak=0,low=0,climb=0,back=0,bt=0,bs=0,speed=0,calm=0,need=1;
   return function(d,t,stall){
-    var gap=t-last;last=t;
-    if(locked&&stall>50){bt=t;bs=0;return 0}   /* the page itself paused, so this is old glide arriving in one lump */
+    var gap=t-last-(stall||0);last=t;
+    if(locked&&stall>40){calm=t+24;need=2}            /* the page itself paused, so what comes next is old glide arriving in a lump */
+    if(locked&&t<calm){bt=t;bs=0;return 0}
     if(gap>STILL){locked=false;acc=0;bt=t;bs=0;speed=0}
-    var bucket=false;
+    bs+=d;var bucket=false;
     if(t-bt>=40){speed=Math.abs(bs)/Math.max(40,Math.min(t-bt,STILL));bt=t;bs=0;bucket=true}
-    bs+=d;
     if(locked){
       var s=d>0?1:-1;
       back=s!==dir&&Math.abs(d)>3?back+Math.abs(d):s===dir?0:back;
@@ -2945,26 +2945,28 @@ function swipeReader(){
         if(low<peak*.4&&speed>low*1.8+.12)climb++;
         else{climb=0;if(speed>peak)peak=low=speed;else if(speed<low)low=speed}
       }
-      if(gap>36&&peak){low=Math.min(low,peak*.05)}   /* fingers touching the pad again cut the glide short */
+      if(gap>30&&peak){low=Math.min(low,peak*.05)}   /* fingers touching the pad again cut the glide short */
       if(t-since<REST)return 0;
-      if(back>16||climb>1||(t-since>1200&&speed>peak*.7&&speed>.3)){locked=false;acc=0}
+      if(back>16||climb>need||(t-since>1200&&speed>peak*.7&&speed>.3)){locked=false;acc=0}
       else return 0;
     }
     acc+=d;
     if(Math.abs(acc)<=44)return 0;
-    dir=acc>0?1:-1;acc=0;locked=true;since=t;peak=low=0;climb=back=0;
+    dir=acc>0?1:-1;acc=0;locked=true;since=t;peak=low=0;climb=back=0;need=1;
     return dir;
   };
 }
-var readSwipe=swipeReader(),frameAt=0,watching=0,watchTill=0;
+var readSwipe=swipeReader(),frameAt=0,watching=0,watchTill=0,worst=0,early=0;
 /* the time of the last frame shows whether the page just paused */
-function watch(now){frameAt=performance.now();watching=frameAt<watchTill?requestAnimationFrame(watch):0}
+function watch(){var n=performance.now();worst=Math.max(worst,n-frameAt);frameAt=n;watching=frameAt<watchTill?requestAnimationFrame(watch):0}
 addEventListener('wheel',function(e){
   if(!active())return;e.preventDefault();
   var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=40;
-  var now=performance.now(),stall=watching?now-frameAt:0;watchTill=now+600;if(!watching){frameAt=now;watching=requestAnimationFrame(watch)}
-  if(intro()){readSwipe=swipeReader();return}
-  var step=readSwipe(d,now,stall);if(step)go(cur+step,step);
+  var now=performance.now(),stall=watching?Math.max(worst,now-frameAt):0;worst=0;window.jdWheelAt=now;watchTill=now+600;if(!watching){frameAt=now;watching=requestAnimationFrame(watch)}
+  var step=readSwipe(d,now,stall);if(!step)return;
+  /* a swipe just before the opening lets go counts once, as soon as it does; its glide can never count again */
+  if(intro()){var left=(window.jdIntroInputAt||0)-now;clearTimeout(early);if(left<700)early=setTimeout(function(){if(active()&&!intro())go(cur+step,step)},left+10);return}
+  clearTimeout(early);go(cur+step,step);
 },{passive:false});
 addEventListener('keydown',function(e){
   if(!active()||intro()||/input|textarea|select/i.test((document.activeElement||{}).tagName||''))return;
@@ -3529,7 +3531,9 @@ sizeAll();kick();
 (()=>{const root=document.documentElement,work=document.getElementById('work');if(!work){root.classList.remove('jd-boot');return}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let t=0,anims=[];
 // Heavy drawing (the 3D eyes, the film blur) waits for this, so nothing stalls the opening. It also ends early if the visitor moves the cards.
-let calm;window.jdCalm=new Promise(r=>calm=()=>{window.jdIsCalm=true;r()});
+let calm,waiting;window.jdCalm=new Promise(r=>calm=()=>{if(waiting)return;waiting=true;const t0=performance.now();(function f(){const n=performance.now();
+  // never in the middle of a swipe or while a card is moving
+  if(n-t0<6000&&(n-(window.jdWheelAt||-1e9)<250||(window.jdDeckMoving||0)>n))return setTimeout(f,60);window.jdIsCalm=true;r()})()});
 window.addEventListener('jd-deck',()=>{if(performance.now()>=(window.jdIntroInputAt||Infinity))calm()});setTimeout(()=>{if(!document.hidden)calm()},9000);
 let n=0;work.querySelectorAll('.hc-line').forEach(line=>{[...line.childNodes].forEach(node=>{
   if(node.nodeType===1){if(node.classList.contains('ic3d'))node.style.setProperty('--i',n++);return}
@@ -3543,8 +3547,8 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
   // Cards underneath slide down out from behind the front card, one after another, and settle. They wait until it is solid so a dark one never shows through (Web Animations, so the deck keeps control of its own transforms).
   const seen={};[...work.querySelectorAll('.grid>.proj')].forEach(p=>{const d=+p.dataset.depth||0;if(d<1||d>2||seen[d])return;seen[d]=1;
-    const h=p.offsetHeight||400,up=Math.max(26,h*.07)+h*.03+6,delay=2480+(d-1)*170;
-    anims.push(p.animate([{translate:'0 '+(-up)+'px'},{translate:'0 0'}],{duration:720,delay,easing:'cubic-bezier(.2,.88,.26,1)',fill:'backwards'}),
+    const h=p.offsetHeight||400,up=Math.max(26,h*.07)+h*.03+6,delay=1960+(d-1)*110;
+    anims.push(p.animate([{translate:'0 '+(-up)+'px'},{translate:'0 0'}],{duration:560,delay,easing:'cubic-bezier(.2,.88,.26,1)',fill:'backwards'}),
       p.animate([{opacity:0},{opacity:1}],{duration:60,delay,fill:'backwards'}))});
   const jelly=work.querySelector('.hc-h .ic3d[data-k="jelly"]');if(jelly){jelly.classList.remove('jd-landed');
 
@@ -3561,7 +3565,7 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
         an.onfinish=()=>el.remove();anims.push({cancel:()=>{an.cancel();el.remove()}})}},372);anims.push({cancel:()=>clearTimeout(ct)});
     const jt=setTimeout(()=>{jelly.classList.add('jd-landed');try{jelly.click()}catch(e){}},1220);anims.push({cancel:()=>clearTimeout(jt)});
     const wf=setTimeout(()=>root.classList.add('jd-wig'),1500);anims.push({cancel:()=>clearTimeout(wf)})}
-  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first');calm()},3500)};
+  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first');calm()},2750)};
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),quiet=async()=>{while((window.jdDeckMoving||0)>performance.now()||document.hidden)await nap(150)};
 window.jdCalm.then(async()=>{if(RM.matches)return;await nap(450);
   for(const i of work.querySelectorAll('.grid>.proj .thumb img'))if(i.offsetParent)i.decode().catch(()=>{});
