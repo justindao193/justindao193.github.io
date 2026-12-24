@@ -2123,14 +2123,14 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 }
 </style>
 <style id="jd-echo-card">
-/* Echo card (24 Dec 2026): its own film, made like Desk Booking and Instacart: the whole window on the wave, one real task up close, back out to the window. On a phone it follows the other cards: pale card, dark text, rounded picture */
-@media (min-width:601px){
+/* Echo card (24 Dec 2026): its own film, made like Desk Booking and Instacart: the whole window on the wave, one real task up close, back out to the window. On a phone it follows the other cards: one flat colour with a rounded picture, here a deep Echo violet with white text */
 #work .grid>.proj.native-card[href="echo.html"] .proj-meta h3{color:#fff!important}
 #work .grid>.proj.native-card[href="echo.html"] .proj-meta p{color:rgba(255,255,255,.8)!important}
-#work .grid>.proj.native-card[href="echo.html"] .thumb::after{height:calc(var(--caption-height,72px) + 58px);background:linear-gradient(to bottom,rgba(5,5,5,0) 0,rgba(5,5,5,.5) 34px,rgba(5,5,5,.86) 66px,rgba(5,5,5,.94) 100%)!important}
+@media (min-width:601px){
+#work .grid>.proj.native-card[href="echo.html"] .thumb::after{height:calc(var(--caption-height,72px) + 72px);background:linear-gradient(to bottom,rgba(5,5,5,0),rgba(5,5,5,.42))!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 62%);mask-image:linear-gradient(to bottom,transparent,#000 62%)}
 }
 @media (max-width:600px){
-#work .grid>.proj[href="echo.html"]{--project-canvas:#E7E7EA!important;background:#E7E7EA!important}
+#work .grid>.proj[href="echo.html"]{--project-canvas:#1B1338!important;background:#1B1338!important}
 #work.fl .grid>.proj[href="echo.html"]{justify-content:center!important}
 #work.fl .grid>.proj[href="echo.html"] .thumb{flex:0 1 auto!important;aspect-ratio:16/9;min-height:0!important}
 #work.fl .grid>.proj[href="echo.html"] .thumb video{object-fit:cover!important;object-position:50% 50%!important}
@@ -2186,8 +2186,8 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
       </div></div>
 
       <a class="proj" href="echo.html" style="--project-canvas:#0A0A0A">
-        <div class="thumb"><video poster="echo/media/home-card-phone.jpg?v=5" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
-        <div class="proj-meta"><div><h3>A Design Workspace That Lives Inside the AI Chat</h3><p>Slide through every version, try any of them as a working prototype and save checkpoints</p></div><span class="yr">Echo · Personal project · 2026 · Case study →</span></div>
+        <div class="thumb"><video poster="echo/media/home-card-phone.jpg?v=6" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
+        <div class="proj-meta"><div><h3>What If Your AI Chat Remembered Every Design?</h3><p>The design workspace I built inside the AI chat, and used to design its own case study</p></div><span class="yr">Echo · Personal project · 2026 · Case study →</span></div>
       </a>
 
       <a class="proj" href="deskbooking.html">
@@ -3413,7 +3413,7 @@ sizeAll();kick();
   document.querySelectorAll('#work .proj').forEach(function(card){
     var caption=card.querySelector('.proj-meta'),video=card.querySelector('.thumb video');
     if(!video||!caption)return;
-    var NATIVE={'echo.html':['echo/media/home-card-','?v=5','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=11','']},nat=NATIVE[card.getAttribute('href')];
+    var NATIVE={'echo.html':['echo/media/home-card-','?v=6','#0A0A0A'],'deskbooking.html':['deskbooking/media/home-card-','?v=17','#DCD8F0'],'instacart.html':['instacart/media/home-card-','?v=11','']},nat=NATIVE[card.getAttribute('href')];
     if(nat){
       // Background padding is baked in; the original animation starts immediately.
       card.classList.add('native-card');if(nat[2])card.style.setProperty('--project-canvas',nat[2]);
