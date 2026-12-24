@@ -9,15 +9,6 @@
 .nav-arrival-avatar{position:fixed;z-index:9999;pointer-events:none;object-fit:contain;max-width:none}
 </style>
 <script id="jd-intro-boot">(function(){try{var h=(location.hash||'').slice(1);var r=document.referrer&&new URL(document.referrer),fromPage=!!(r&&r.origin===location.origin&&!/(^|\/)(index\.html)?$/.test(r.pathname));try{var n=+sessionStorage.getItem('jd-nav')||0;sessionStorage.removeItem('jd-nav');if(Date.now()-n<8000)fromPage=true}catch(x){}window.jdFromPage=fromPage;if((!h||h==='work'||h==='top')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('jd-boot');if(fromPage)document.documentElement.classList.add('jd-keep-nav')}}catch(e){}})();</script>
-<!-- Microsoft Clarity: portfolio visitor analytics -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "z9i9j8i1qw");
-</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="favicon-flower.png?v=3">
@@ -1442,7 +1433,9 @@ body{font-weight:400;-webkit-font-smoothing:antialiased;text-rendering:optimizeL
 .fl-pill button.on,.fl-pill button.on:hover{transform:none!important;translate:none!important}</style>
 <style id="jd-intro">
 /* Home intro: headline first, then the card forms around it. No scale on anything that holds a 3D canvas. */
-.jd-boot #work .grid,.jd-boot .fl-pill,.jd-boot .rail{opacity:0!important}
+.jd-boot .fl-pill,.jd-boot .rail{opacity:0!important}
+/* painted once, too faint to see, so the first real frame is ready */
+.jd-boot #work .grid{opacity:.002!important}
 /* Coming back from a project: the intro still plays but the top bar stays put, like returning to Work from About (10 Dec 2026). */
 html.jd-boot.jd-keep-nav .rail{opacity:1!important}
 body.jd-intro-first .rail{animation:jdNav .6s cubic-bezier(.22,1,.36,1) 2.25s both}
@@ -1470,6 +1463,11 @@ body.jd-intro-on .fl-pill{animation:jdPill .45s cubic-bezier(.22,1,.36,1) 2.22s 
 @keyframes jdPopIn{from{opacity:0;transform:scale(.75)}50%{opacity:1}to{opacity:1;transform:none}}
 @keyframes jdIconIn{from{opacity:0;translate:0 .25em}50%{opacity:1}to{opacity:1;translate:0 0}}
 
+/* a turn and a fade far too small to see: the graphics chip gets ready for the real ones */
+#work.fl .grid>.jd-warm-front,#work.fl .grid>.proj.is-back.jd-warm{rotate:.01deg;opacity:.999!important;transition:none!important}
+#work.fl .grid>.proj.is-back.jd-warm>*{opacity:.002!important;transition:none!important}
+#work.fl .grid>.proj.is-back.jd-warm-card{opacity:.002!important;z-index:99!important;rotate:2deg;transition:none!important}
+#work.fl .grid>.proj.is-back.jd-warm-card>*{opacity:1!important;transition:none!important}
 @keyframes jdCard{from{opacity:0;scale:.985}to{opacity:1;scale:1}}
 @keyframes jdUp{from{filter:opacity(0);translate:0 10px}to{filter:opacity(1);translate:0 0}}
 @keyframes jdPill{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
@@ -2848,7 +2846,7 @@ pill.innerHTML='<span class="fl-count"><b class="fl-n">1</b> of '+cards.length+'
   var PIC={'instacart.html':'instacart/carrot.png','deskbooking.html':'pill-vale-face.png','housing.html':'pill-cntower.webp'};
   var inner=i?(PIC[hr]?'<img class="pic-'+hr.replace('.html','')+'" src="'+PIC[hr]+'" alt="" decoding="async">':'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICO[hr]||'<circle cx="12" cy="12" r="4"/>')+'</svg>'):'<img class="pic-flower" src="nav-work.webp" alt="" decoding="async">';
   return '<button type="button" aria-label="'+nm.replace(/"/g,'&quot;')+'" style="--c:'+(i?(tint[hr]||'#DC4A36'):'#E9F5D8')+'">'+inner+'</button>'}).join('')+'</span>';document.body.appendChild(pill);
-var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false,lastW=0,acc=0,wheelLock=0,wheelHard=0,wheelPrev=0,wPhase=0,wMax=0,wMin=0,wDir=0,wNew=false;
+var dots=[].slice.call(pill.querySelectorAll('button')),num=pill.querySelector('.fl-n'),cur=0,on=false;
 var leaving=new Set(),exitTimers=new Map(),entryTimers=new Map(),inputTimer=0,pendingStep=0,pendingTarget=null,nextInput=0,exitOrder=0;
 var deckDuration=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-duration'))||700;
 var inputGap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--deck-input-gap'))||180;
@@ -2891,7 +2889,7 @@ function queue(i,direction){
 function go(i,direction){
   var next=wrap(i);if(next===cur){clearPending();return false}
   if(performance.now()<nextInput){queue(i,direction);return false}
-  clearPending();nextInput=performance.now()+(reduce?80:inputGap);acc=0;
+  clearPending();nextInput=performance.now()+(reduce?80:inputGap);
   var previous=cur,forward=direction?direction>0:wrap(next-previous)<=wrap(previous-next);
   var old=cards[previous],incoming=cards[next],returning=leaving.has(incoming),pose,opacity;
   if(returning){pose=getComputedStyle(incoming).transform;opacity=getComputedStyle(incoming).opacity;cancelExit(incoming)}
@@ -2928,24 +2926,45 @@ function layout(){
   apply();vis();
 }
 function vis(){pill.classList.toggle('on',on&&scrollY<innerHeight*.5)}
+/* One card per swipe. A Mac trackpad keeps sending a fading "glide" after the fingers lift, so after a move everything is ignored until
+   (1) the stream really stops, (2) it dies down and then clearly climbs again (new swipe), (3) it turns around, or (4) it is still held at speed after 1.2s.
+   Speed is measured over 40ms, and events that pile up behind a slow frame are ignored, so neither can look like a new swipe (24 Dec 2026). */
+function swipeReader(){
+  var STILL=150,REST=260,last=-1e9,acc=0,locked=false,since=0,dir=0,peak=0,low=0,climb=0,back=0,bt=0,bs=0,speed=0;
+  return function(d,t,stall){
+    var gap=t-last;last=t;
+    if(locked&&stall>50){bt=t;bs=0;return 0}   /* the page itself paused, so this is old glide arriving in one lump */
+    if(gap>STILL){locked=false;acc=0;bt=t;bs=0;speed=0}
+    var bucket=false;
+    if(t-bt>=40){speed=Math.abs(bs)/Math.max(40,Math.min(t-bt,STILL));bt=t;bs=0;bucket=true}
+    bs+=d;
+    if(locked){
+      var s=d>0?1:-1;
+      back=s!==dir&&Math.abs(d)>3?back+Math.abs(d):s===dir?0:back;
+      if(bucket){
+        if(low<peak*.4&&speed>low*1.8+.12)climb++;
+        else{climb=0;if(speed>peak)peak=low=speed;else if(speed<low)low=speed}
+      }
+      if(gap>36&&peak){low=Math.min(low,peak*.05)}   /* fingers touching the pad again cut the glide short */
+      if(t-since<REST)return 0;
+      if(back>16||climb>1||(t-since>1200&&speed>peak*.7&&speed>.3)){locked=false;acc=0}
+      else return 0;
+    }
+    acc+=d;
+    if(Math.abs(acc)<=44)return 0;
+    dir=acc>0?1:-1;acc=0;locked=true;since=t;peak=low=0;climb=back=0;
+    return dir;
+  };
+}
+var readSwipe=swipeReader(),frameAt=0,watching=0,watchTill=0;
+/* the time of the last frame shows whether the page just paused */
+function watch(now){frameAt=performance.now();watching=frameAt<watchTill?requestAnimationFrame(watch):0}
 addEventListener('wheel',function(e){
-  if(!active())return;var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,now=performance.now(),gap=now-lastW;lastW=now;
-  e.preventDefault();if(intro()){acc=0;return}if(Math.abs(d)<2)return;
-  /* one card per scroll: rest 600ms after a move, and ignore the leftover trackpad glide (a steady stream of events) for up to 1.1s */
-  /* Mac (10 Dec 2026): a fresh swipe gets stronger while leftover glide only fades, so a clear jump in strength ends the glide lock early */
-  /* Trackpad (10 Dec 2026): after a flip the swipe's leftover glide only fades. We follow it down and remember its lowest strength;
-     as soon as the strength climbs clearly above that, or the direction reverses, it is a new swipe and it counts straight away.
-     Before, a new swipe during the glide was thrown away for up to 1.1s, which made the deck feel slow to respond. */
-  var ad=Math.abs(d),dir=d>0?1:-1,fresh=false;
-  if(now<wheelHard&&gap<100){
-    if(dir!==wDir)fresh=true;
-    else if(wPhase===0){if(ad>wMax)wMax=ad;else if(ad<wMax*.75){wPhase=1;wMin=ad}}
-    else{if(wNew)fresh=true;else if(ad<wMin)wMin=ad;else if(ad>=8&&ad>wMin*1.7+3)fresh=true}
-    if(fresh)wNew=true;
-  }
-  if(now<wheelLock||(now<wheelHard&&gap<100&&!fresh)){acc=0;return}
-  if(gap>180)acc=0;acc+=d;
-  if(Math.abs(acc)>44){var direction=acc>0?1:-1;acc=0;wheelLock=now+inputGap;wheelHard=now+1800;wPhase=0;wMax=ad;wMin=ad;wDir=direction;wNew=false;go(cur+direction,direction)}
+  if(!active())return;e.preventDefault();
+  var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(e.deltaMode===1)d*=40;
+  var now=performance.now(),stall=watching?now-frameAt:0;watchTill=now+600;if(!watching){frameAt=now;watching=requestAnimationFrame(watch)}
+  if(intro()){readSwipe=swipeReader();return}
+  var step=readSwipe(d,now,stall);if(step)go(cur+step,step);
 },{passive:false});
 addEventListener('keydown',function(e){
   if(!active()||intro()||/input|textarea|select/i.test((document.activeElement||{}).tagName||''))return;
@@ -3095,6 +3114,9 @@ const [threeModule, environmentModule] = await Promise.allSettled([
   import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js')
 ]);
 const THREE=threeModule.value, RoomEnvironment=environmentModule.value?.RoomEnvironment;
+/* the still picture of the eyes stands in until the opening is over */
+const breathe=()=>new Promise(r=>setTimeout(r,30));
+if(window.jdCalm)await window.jdCalm;await breathe();
 if(THREE){
 const V=THREE.Vector3;let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const gloss=(c,o={})=>new THREE.MeshPhysicalMaterial(Object.assign({color:c,roughness:.16,metalness:0,clearcoat:1,clearcoatRoughness:.06},o));
@@ -3253,7 +3275,7 @@ if(false){
 /* one shared renderer draws every character into its own small 2D canvas */
 const TILE=512;let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){}
 if(R){R.setPixelRatio(1);R.setSize(TILE,TILE,false);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NeutralToneMapping||THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-const scene=new THREE.Scene();if(RoomEnvironment){const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6}
+await breathe();const scene=new THREE.Scene();if(RoomEnvironment){const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.6}await breathe();
 scene.add(new THREE.HemisphereLight(0xfffaf2,0xd9c9b8,.9));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(-3,4,6);scene.add(dl);
 const cam=new THREE.PerspectiveCamera(26,1,.1,50);cam.position.set(0,0,6.4);
 const views=[];
@@ -3291,7 +3313,7 @@ let px=null,py=null;
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;px=e.clientX;py=e.clientY;kick();},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>{px=py=null;kick();});
 const canRender=w=>w.vis&&w.c.width&&activeSlot(w.c);
-let raf=0,blinkTimer=0,last=performance.now(),freezeUntil=0,freezeT=0;
+let compiling=false,raf=0,blinkTimer=0,last=performance.now(),freezeUntil=0,freezeT=0;
 /* While the card deck moves, hold the last rendered frame of each 3D icon (a still that matches the render exactly), then resume. */
 window.addEventListener('jd-deck',()=>{const n=performance.now();if(n>freezeUntil+120)freezeUntil=n+760});
 let lastDraw=0;
@@ -3341,7 +3363,7 @@ function frame(now){raf=0;if(document.hidden||motion.matches)return;const frozen
 }
 function kick(){
   clearTimeout(blinkTimer);
-  if(document.hidden||motion.matches||!views.some(canRender)){
+  if(compiling||document.hidden||motion.matches||!views.some(canRender)){
     cancelAnimationFrame(raf);raf=0;return;
   }
   if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}
@@ -3349,6 +3371,8 @@ function kick(){
 document.addEventListener('visibilitychange',kick);
 window.addEventListener('jd-deck',kick);
 motion.addEventListener('change',kick);
+/* build the shaders in the background before the first picture */
+if(R.compileAsync){compiling=true;views.forEach(w=>{w.o.visible=true});try{await R.compileAsync(scene,cam)}catch(e){}views.forEach(w=>{w.o.visible=false});compiling=false}
 sizeAll();kick();
 }
 }
@@ -3504,13 +3528,16 @@ sizeAll();kick();
 <script id="jd-intro-js">
 (()=>{const root=document.documentElement,work=document.getElementById('work');if(!work){root.classList.remove('jd-boot');return}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');let t=0,anims=[];
+// Heavy drawing (the 3D eyes, the film blur) waits for this, so nothing stalls the opening. It also ends early if the visitor moves the cards.
+let calm;window.jdCalm=new Promise(r=>calm=()=>{window.jdIsCalm=true;r()});
+window.addEventListener('jd-deck',()=>{if(performance.now()>=(window.jdIntroInputAt||Infinity))calm()});setTimeout(()=>{if(!document.hidden)calm()},9000);
 let n=0;work.querySelectorAll('.hc-line').forEach(line=>{[...line.childNodes].forEach(node=>{
   if(node.nodeType===1){if(node.classList.contains('ic3d'))node.style.setProperty('--i',n++);return}
   if(node.nodeType!==3||!node.textContent.trim())return;
   const wrap=document.createElement('span');wrap.className='hc-t';
   node.textContent.trim().split(/\s+/).forEach((w,k)=>{if(k)wrap.append(' ');const sp=document.createElement('span');sp.className='hw';const si=document.createElement('span');si.className='hwi';si.textContent=w;sp.append(si);sp.style.setProperty('--i',n++);wrap.append(sp)});
   node.replaceWith(wrap)})});
-const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-wig');window.jdIntroInputAt=performance.now()+2000;if(RM.matches||!work.classList.contains('vis'))return;clearTimeout(t);
+const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-wig');window.jdIntroInputAt=performance.now()+2000;if(RM.matches||!work.classList.contains('vis')){calm();return}clearTimeout(t);
   anims.forEach(a=>a.cancel());anims=[];
   work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on');void work.offsetWidth;
   work.classList.add('jd-intro');document.body.classList.add('jd-intro-on');if(first===true)document.body.classList.add('jd-intro-first');
@@ -3534,9 +3561,18 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
         an.onfinish=()=>el.remove();anims.push({cancel:()=>{an.cancel();el.remove()}})}},372);anims.push({cancel:()=>clearTimeout(ct)});
     const jt=setTimeout(()=>{jelly.classList.add('jd-landed');try{jelly.click()}catch(e){}},1220);anims.push({cancel:()=>clearTimeout(jt)});
     const wf=setTimeout(()=>root.classList.add('jd-wig'),1500);anims.push({cancel:()=>clearTimeout(wf)})}
-  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first')},3500)};
+  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first');calm()},3500)};
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),quiet=async()=>{while((window.jdDeckMoving||0)>performance.now()||document.hidden)await nap(150)};
+window.jdCalm.then(async()=>{if(RM.matches)return;await nap(450);
+  for(const i of work.querySelectorAll('.grid>.proj .thumb img'))if(i.offsetParent)i.decode().catch(()=>{});
+  for(const p of work.querySelectorAll('.grid>.hc,.grid>.proj')){await quiet();if(!work.classList.contains('vis'))continue;
+    const c=!p.classList.contains('is-back')?'jd-warm-front':p.dataset.depth==='3'?'jd-warm-card':'jd-warm';p.classList.add(c);await nap(90);p.classList.remove(c);await nap(60)}
+});
 let was=work.classList.contains('vis');
-if(was)requestAnimationFrame(()=>requestAnimationFrame(()=>play(!window.jdFromPage)));else root.classList.remove('jd-boot');
+const ready=Promise.race([Promise.all([document.fonts?document.fonts.ready:0,...[...work.querySelectorAll('.hc-h img')].map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,700))]);
+// start on the first steady run of frames, half a second later at most
+const steady=()=>new Promise(done=>{const t0=performance.now();let last=0,ok=0;requestAnimationFrame(function f(){const now=performance.now();ok=last&&now-last<24?ok+1:0;last=now;if(ok>3||now-t0>500)done();else requestAnimationFrame(f)})});
+if(was)ready.then(steady).then(()=>play(!window.jdFromPage));else{root.classList.remove('jd-boot');calm()}
 new MutationObserver(()=>{const now=work.classList.contains('vis');if(now&&!was){try{window.jdDeckReset&&window.jdDeckReset()}catch(e){}play()}was=now}).observe(work,{attributes:true,attributeFilter:['class']});
 setTimeout(()=>root.classList.remove('jd-boot'),2500);
 })();
@@ -3699,7 +3735,7 @@ var FILM=HEAD+'void main(){gl_FragColor=vec4(texture2D(t,vec2(crop.x+q.x*crop.z,
 var ACROSS=HEAD+'uniform float low;void main(){float y=q.y*(strip+low)-low,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);float x=clamp(q.x+o*r/size.x,0.,1.);c+=w*texture2D(t,vec2(crop.x+x*crop.z,min(crop.y+(1.-y/size.y)*crop.w,.998))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
 /* then down, read from the strip */
 var DOWN=HEAD+'uniform float low;void main(){float y=q.y*strip,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);c+=w*texture2D(t,vec2(q.x,clamp((y+o*r+low)/(strip+low),0.,1.))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
-document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
+document.querySelectorAll('#work .proj .thumb video').forEach(function(v,idx){
   var card=v.closest('.proj');if(!/^(echo|deskbooking|instacart)\.html$/.test(card.getAttribute('href')))return;
   var box=v.parentElement,c=document.createElement('canvas'),still=new Image(),started=false,g,P,film,mid,fb,mw=0,mh=0;
   c.className='jd-melt';c.setAttribute('aria-hidden','true');
@@ -3716,7 +3752,7 @@ document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
     c.addEventListener('webglcontextrestored',function(){setup();draw()});
     return true}
   function draw(){
-    if(innerWidth<601)return;
+    if(innerWidth<601||!window.jdIsCalm)return;
     var ready=v.readyState>1&&v.videoWidth;if(!ready&&started)return;   /* between loops keep the last picture, never the first one */
     var src=ready?v:still,W=box.clientWidth,H=box.clientHeight,sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
     if(!W||!H||!sw||!start()||g.isContextLost())return;
@@ -3734,6 +3770,7 @@ document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
     if(!c.parentNode)box.append(c);c.style.visibility='';box.classList.add('drawn');
   }
   function poster(){var p=v.getAttribute('poster');if(p&&still.getAttribute('src')!==p)still.src=p}
+  if(window.jdCalm)window.jdCalm.then(function(){setTimeout(draw,60*(idx+1))});
   still.onload=draw;poster();new MutationObserver(poster).observe(v,{attributes:true,attributeFilter:['poster']});
   ['loadeddata','seeked','play','pause'].forEach(function(e){v.addEventListener(e,draw)});
   if(v.requestVideoFrameCallback)(function f(){v.requestVideoFrameCallback(function(){draw();f()})})();
