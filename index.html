@@ -2127,7 +2127,7 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 #work .grid>.proj.native-card[href="echo.html"] .proj-meta h3{color:#fff!important}
 #work .grid>.proj.native-card[href="echo.html"] .proj-meta p{color:rgba(255,255,255,.8)!important}
 @media (min-width:601px){
-#work .grid>.proj.native-card[href="echo.html"] .thumb::after{height:calc(var(--caption-height,72px) + 72px);background:linear-gradient(to bottom,rgba(5,5,5,0),rgba(5,5,5,.42))!important;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 62%);mask-image:linear-gradient(to bottom,transparent,#000 62%)}
+#work .grid>.proj.native-card[href="echo.html"] .thumb::after{height:calc(var(--caption-height,72px) + 90px);background:linear-gradient(to bottom,rgba(5,5,5,0),rgba(5,5,5,.42) 70%)!important}
 }
 @media (max-width:600px){
 #work .grid>.proj[href="echo.html"]{--project-canvas:#1B1338!important;background:#1B1338!important}
@@ -2135,10 +2135,15 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 #work.fl .grid>.proj[href="echo.html"] .thumb{flex:0 1 auto!important;aspect-ratio:16/9;min-height:0!important}
 #work.fl .grid>.proj[href="echo.html"] .thumb video{object-fit:cover!important;object-position:50% 50%!important}
 }
-/* Desk Booking and Instacart use the same see-through fade: no card colour in it (24 Dec 2026) */
+/* Desk Booking and Instacart: no tint at all behind the title. The film itself softens there (canvas .jd-melt), because a live backdrop blur turns into a hard-edged box while a card fades or tilts (24 Dec 2026) */
 @media (min-width:601px){
-#work .grid>.proj.native-card:is([href="deskbooking.html"],[href="instacart.html"]) .thumb::after{height:calc(var(--caption-height,72px) + 100px);background:rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 46%);mask-image:linear-gradient(to bottom,transparent,#000 46%)}
+#work .grid>.proj.native-card:is([href="deskbooking.html"],[href="instacart.html"]) .thumb::after{content:none!important}
 #work .grid>.proj.native-card:is([href="deskbooking.html"],[href="instacart.html"]) .proj-meta p{color:#454442!important}
+}
+#work .grid>.proj .jd-melt{display:none}
+@media (min-width:601px){
+#work .grid>.proj .jd-melt{display:block;position:absolute;z-index:2;left:-64px;bottom:-64px;width:calc(100% + 128px);height:calc(var(--caption-height,72px) + 194px);pointer-events:none;filter:blur(14px);-webkit-mask-image:linear-gradient(to bottom,transparent 24px,#000 96px);mask-image:linear-gradient(to bottom,transparent 24px,#000 96px)}
+#work .grid>.proj:is([href="deskbooking.html"],[href="instacart.html"]) .jd-melt{filter:blur(30px) brightness(1.1) saturate(.85)}
 }
 </style>
 <style id="jd-card-proportion">
@@ -3668,5 +3673,31 @@ var els=document.querySelectorAll('main>section,#places .pg-tile');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('jd-off',!e.isIntersecting)})},{rootMargin:'400px 0px'});
 els.forEach(function(el){io.observe(el)});
 })();</script>
+<script id="jd-melt">
+/* The soft foot of each film card: a tiny copy of the film's own lower edge, blurred, under the title. It is part of the card, so it moves, tilts and fades with it. */
+(function(){
+document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
+  var card=v.closest('.proj');if(!/^(echo|deskbooking|instacart)\.html$/.test(card.getAttribute('href')))return;
+  var c=document.createElement('canvas'),x=c.getContext('2d'),box=v.parentElement,still=new Image(),R=6,E=64;
+  c.className='jd-melt';c.setAttribute('aria-hidden','true');c.width=c.height=1;box.append(c);
+  function draw(){
+    if(innerWidth<601)return;
+    var W=box.clientWidth,H=box.clientHeight,h=c.offsetHeight,src=v.readyState>1&&v.videoWidth?v:still,sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
+    if(!W||!H||!h||!sw)return;
+    var cw=Math.round((W+2*E)/R),ch=Math.round(h/R);if(c.width!==cw||c.height!==ch){c.width=cw;c.height=ch}
+    /* the same crop as object-fit: cover, object-position: top */
+    var k=Math.max(W/sw,H/sh),u=W/k,l=(sw-u)/2,t=(H-(h-E))/k,d=(h-E)/k;
+    x.imageSmoothingQuality='high';
+    x.drawImage(src,l,t,u,d,0,0,cw,ch);
+    x.drawImage(src,l,t,u,d,E/R,0,W/R,(h-E)/R);
+  }
+  function poster(){var p=v.getAttribute('poster');if(p&&still.getAttribute('src')!==p)still.src=p}
+  still.onload=draw;poster();new MutationObserver(poster).observe(v,{attributes:true,attributeFilter:['poster']});
+  ['loadeddata','seeked','play','pause'].forEach(function(e){v.addEventListener(e,draw)});
+  if(v.requestVideoFrameCallback)(function f(){v.requestVideoFrameCallback(function(){draw();f()})})();else v.addEventListener('timeupdate',draw);
+  new ResizeObserver(draw).observe(c);
+});
+})();
+</script>
 </body>
 </html>
