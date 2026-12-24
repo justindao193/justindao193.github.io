@@ -3572,11 +3572,12 @@ window.jdCalm.then(async()=>{if(RM.matches)return;await nap(450);
   for(const p of work.querySelectorAll('.grid>.hc,.grid>.proj')){await quiet();if(!work.classList.contains('vis'))continue;
     const c=!p.classList.contains('is-back')?'jd-warm-front':p.dataset.depth==='3'?'jd-warm-card':'jd-warm';p.classList.add(c);await nap(90);p.classList.remove(c);await nap(60)}
 });
+const blur=Promise.race([new Promise(r=>window.jdBlurDone=r),new Promise(r=>setTimeout(r,1000))]);
 let was=work.classList.contains('vis');
 const ready=Promise.race([Promise.all([document.fonts?document.fonts.ready:0,...[...work.querySelectorAll('.hc-h img')].map(i=>i.decode().catch(()=>{}))]),new Promise(r=>setTimeout(r,700))]);
 // start on the first steady run of frames, half a second later at most
 const steady=()=>new Promise(done=>{const t0=performance.now();let last=0,ok=0;requestAnimationFrame(function f(){const now=performance.now();ok=last&&now-last<24?ok+1:0;last=now;if(ok>3||now-t0>500)done();else requestAnimationFrame(f)})});
-if(was)ready.then(steady).then(()=>play(!window.jdFromPage));else{root.classList.remove('jd-boot');calm()}
+if(was)ready.then(()=>blur).then(steady).then(()=>play(!window.jdFromPage));else{root.classList.remove('jd-boot');calm()}
 new MutationObserver(()=>{const now=work.classList.contains('vis');if(now&&!was){try{window.jdDeckReset&&window.jdDeckReset()}catch(e){}play()}was=now}).observe(work,{attributes:true,attributeFilter:['class']});
 setTimeout(()=>root.classList.remove('jd-boot'),2500);
 })();
@@ -3739,7 +3740,8 @@ var FILM=HEAD+'void main(){gl_FragColor=vec4(texture2D(t,vec2(crop.x+q.x*crop.z,
 var ACROSS=HEAD+'uniform float low;void main(){float y=q.y*(strip+low)-low,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);float x=clamp(q.x+o*r/size.x,0.,1.);c+=w*texture2D(t,vec2(crop.x+x*crop.z,min(crop.y+(1.-y/size.y)*crop.w,.998))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
 /* then down, read from the strip */
 var DOWN=HEAD+'uniform float low;void main(){float y=q.y*strip,r=rad(y);vec3 c=vec3(0.);float n=0.;for(int i=-16;i<=16;i++){float o=float(i)/16.*2.6,w=exp(-.5*o*o);c+=w*texture2D(t,vec2(q.x,clamp((y+o*r+low)/(strip+low),0.,1.))).rgb;n+=w;}gl_FragColor=vec4(c/n,1.);}';
-document.querySelectorAll('#work .proj .thumb video').forEach(function(v,idx){
+var warm=[],redraw=[];
+document.querySelectorAll('#work .proj .thumb video').forEach(function(v){
   var card=v.closest('.proj');if(!/^(echo|deskbooking|instacart)\.html$/.test(card.getAttribute('href')))return;
   var box=v.parentElement,c=document.createElement('canvas'),still=new Image(),started=false,g,P,film,mid,fb,mw=0,mh=0;
   c.className='jd-melt';c.setAttribute('aria-hidden','true');
@@ -3755,8 +3757,9 @@ document.querySelectorAll('#work .proj .thumb video').forEach(function(v,idx){
     c.addEventListener('webglcontextlost',function(e){e.preventDefault();c.style.visibility='hidden';box.classList.remove('drawn')});
     c.addEventListener('webglcontextrestored',function(){setup();draw()});
     return true}
-  function draw(){
-    if(innerWidth<601||!window.jdIsCalm)return;
+  function draw(first){
+    /* not while the opening plays; the first picture is already drawn before it starts */
+    if(innerWidth<601||first!==true&&!window.jdIsCalm&&performance.now()<(window.jdIntroInputAt||Infinity))return;
     var ready=v.readyState>1&&v.videoWidth;if(!ready&&started)return;   /* between loops keep the last picture, never the first one */
     var src=ready?v:still,W=box.clientWidth,H=box.clientHeight,sw=src.videoWidth||src.naturalWidth,sh=src.videoHeight||src.naturalHeight;
     if(!W||!H||!sw||!start()||g.isContextLost())return;
@@ -3774,13 +3777,18 @@ document.querySelectorAll('#work .proj .thumb video').forEach(function(v,idx){
     if(!c.parentNode)box.append(c);c.style.visibility='';box.classList.add('drawn');
   }
   function poster(){var p=v.getAttribute('poster');if(p&&still.getAttribute('src')!==p)still.src=p}
-  if(window.jdCalm)window.jdCalm.then(function(){setTimeout(draw,60*(idx+1))});
+  warm.push(function(){return new Promise(function(done){var t=setTimeout(go,300);function go(){clearTimeout(t);if(innerWidth>600&&start())draw(true);setTimeout(done,0)}
+    if(innerWidth<601||still.complete&&still.naturalWidth)go();else still.addEventListener('load',go,{once:true})})});
+  redraw.push(draw);
   still.onload=draw;poster();new MutationObserver(poster).observe(v,{attributes:true,attributeFilter:['poster']});
   ['loadeddata','seeked','play','pause'].forEach(function(e){v.addEventListener(e,draw)});
   if(v.requestVideoFrameCallback)(function f(){v.requestVideoFrameCallback(function(){draw();f()})})();
   else (function f(){if(!v.paused)draw();requestAnimationFrame(f)})();
   new ResizeObserver(draw).observe(box);
 });
+/* one card at a time, before the opening starts (it waits for this), so the blur is there however early the first swipe comes */
+warm.reduce(function(p,f){return p.then(f)},Promise.resolve()).then(function(){if(window.jdBlurDone)window.jdBlurDone()});
+if(window.jdCalm)window.jdCalm.then(function(){redraw.forEach(function(d,i){setTimeout(d,60*(i+1))})});
 })();
 </script>
 </body>
