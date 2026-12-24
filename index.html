@@ -2132,7 +2132,7 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
 @media (max-width:600px){
 #work .grid>.proj[href="echo.html"]{--project-canvas:#26242B!important;background:#26242B!important}
 #work.fl .grid>.proj[href="echo.html"]{justify-content:center!important}
-#work.fl .grid>.proj[href="echo.html"] .thumb{flex:0 1 auto!important;aspect-ratio:16/10;min-height:0!important}
+#work.fl .grid>.proj[href="echo.html"] .thumb{flex:0 1 auto!important;aspect-ratio:1280/838;min-height:0!important}
 #work.fl .grid>.proj[href="echo.html"] .thumb video{object-fit:cover!important;object-position:50% 50%!important}
 }
 /* Desk Booking and Instacart: no tint at all behind the title. The film itself softens there (canvas .jd-melt), because a live backdrop blur turns into a hard-edged box while a card fades or tilts (24 Dec 2026) */
@@ -2197,7 +2197,7 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
       </div></div>
 
       <a class="proj" href="echo.html" style="--project-canvas:#0A0A0A">
-        <div class="thumb"><video poster="echo/media/home-hero-phone.jpg?v=1" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
+        <div class="thumb"><video poster="echo/media/home-hero-phone.jpg?v=3" muted loop playsinline preload="none" aria-label="A short film of Echo: a prompt is sent, its card opens the design, and a slider steps back through earlier versions"></video></div>
         <div class="proj-meta"><div><h3>What If Your AI Chat Remembered Every Design?</h3><p>The design workspace I built inside the AI chat, and used to design its own case study</p></div><span class="yr">Echo · Personal project · 2026 · Case study →</span></div>
       </a>
 
@@ -3439,7 +3439,7 @@ sizeAll();kick();
         if(document.hidden||card.getAttribute('aria-hidden')==='true'
           ||!video.parentElement.classList.contains('running')
           ||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* the 60fps film everywhere: at 30 the zooms looked uneven beside Echo (24 Dec 2026) */if(matchMedia('(max-width:600px)').matches){var PH={'echo.html':['echo/media/home-hero-phone.mp4?v=1','echo/media/home-hero-phone.jpg?v=1'],'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
+        var ratio=card.clientWidth/Math.max(1,card.clientHeight),variant=card.getAttribute('href')==='instacart.html'?(ratio<1?'phone':ratio<1.4?'tablet':ratio<1.75?'compact':'wide'):(ratio<1.05?'phone':ratio<1.75?'compact':'wide'),asset=nat[0]+variant+'.mp4'+nat[1];/* the 60fps film everywhere: at 30 the zooms looked uneven beside Echo (24 Dec 2026) */if(matchMedia('(max-width:600px)').matches){var PH={'echo.html':['echo/media/home-hero-phone.mp4?v=3','echo/media/home-hero-phone.jpg?v=3'],'deskbooking.html':['deskbooking/media/hero-card.mp4?v=1','deskbooking/media/hero-card.jpg?v=1'],'instacart.html':['instacart/media/instacart-promo-card.mp4?v=1','instacart/media/instacart-promo-card.jpg?v=1']}[card.getAttribute('href')];if(PH){asset=PH[0];if(video.getAttribute('poster')!==PH[1])video.setAttribute('poster',PH[1])}}
         if(currentAsset===asset)return;currentAsset=asset;
         if(video.getAttribute('src')===asset)return;
         var time=video.currentTime||0,playing=!video.paused;
