@@ -1458,7 +1458,8 @@ html body #work.jd-intro.vis .grid>.hc .hc-career{animation:jdUp .4s cubic-bezie
 #work.jd-intro .grid>.proj.is-back:not([data-depth="1"]):not([data-depth="2"]){opacity:0!important;transition:none!important}
 body.jd-intro-on .fl-pill{animation:jdPill .4s cubic-bezier(.22,1,.36,1) 1.85s both}
 @keyframes jdLine{from{opacity:0;translate:0 -30px;filter:blur(6px)}70%{filter:blur(0)}to{opacity:1;translate:0 0;filter:none}}
-@keyframes jdJellyPop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.9);animation-timing-function:cubic-bezier(.55,0,.9,.4)}22%{opacity:1}36%{transform:translate(-50%,-50%) scale(1.22,.74);animation-timing-function:cubic-bezier(.2,.8,.4,1)}54%{transform:translate(-50%,-50%) scale(.92,1.1);animation-timing-function:ease-in-out}72%{transform:translate(-50%,-50%) scale(1.04,.97);animation-timing-function:ease-in-out}86%{transform:translate(-50%,-50%) scale(.99,1.01)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* the fall runs straight into a damped spring, one pose per frame, so nothing jumps at the hit */
+@keyframes jdJellyPop{0%{opacity:0;transform:translate(-50%,-50%) scale(1.900,1.900)}2.381%{opacity:0.0525;transform:translate(-50%,-50%) scale(1.896,1.896)}4.762%{opacity:0.189;transform:translate(-50%,-50%) scale(1.883,1.883)}7.143%{opacity:0.376;transform:translate(-50%,-50%) scale(1.857,1.857)}9.524%{opacity:0.583;transform:translate(-50%,-50%) scale(1.820,1.820)}11.9%{opacity:0.777;transform:translate(-50%,-50%) scale(1.769,1.769)}14.29%{opacity:0.926;transform:translate(-50%,-50%) scale(1.704,1.704)}16.67%{opacity:0.998;transform:translate(-50%,-50%) scale(1.625,1.625)}19.05%{opacity:1;transform:translate(-50%,-50%) scale(1.531,1.531)}21.43%{transform:translate(-50%,-50%) scale(1.422,1.422)}23.81%{transform:translate(-50%,-50%) scale(1.297,1.297)}26.19%{transform:translate(-50%,-50%) scale(1.157,1.157)}28.57%{transform:translate(-50%,-50%) scale(1.000,1.000)}30.95%{transform:translate(-50%,-50%) scale(1.121,0.857)}33.33%{transform:translate(-50%,-50%) scale(1.197,0.768)}35.71%{transform:translate(-50%,-50%) scale(1.225,0.735)}38.1%{transform:translate(-50%,-50%) scale(1.210,0.753)}40.48%{transform:translate(-50%,-50%) scale(1.164,0.807)}42.86%{transform:translate(-50%,-50%) scale(1.100,0.882)}45.24%{transform:translate(-50%,-50%) scale(1.033,0.961)}47.62%{transform:translate(-50%,-50%) scale(0.975,1.030)}50%{transform:translate(-50%,-50%) scale(0.933,1.079)}52.38%{transform:translate(-50%,-50%) scale(0.910,1.105)}54.76%{transform:translate(-50%,-50%) scale(0.907,1.109)}57.14%{transform:translate(-50%,-50%) scale(0.920,1.094)}59.52%{transform:translate(-50%,-50%) scale(0.944,1.066)}61.9%{transform:translate(-50%,-50%) scale(0.971,1.034)}64.29%{transform:translate(-50%,-50%) scale(0.998,1.002)}66.67%{transform:translate(-50%,-50%) scale(1.019,0.977)}69.05%{transform:translate(-50%,-50%) scale(1.033,0.961)}71.43%{transform:translate(-50%,-50%) scale(1.039,0.955)}73.81%{transform:translate(-50%,-50%) scale(1.037,0.957)}76.19%{transform:translate(-50%,-50%) scale(1.029,0.966)}78.57%{transform:translate(-50%,-50%) scale(1.018,0.979)}80.95%{transform:translate(-50%,-50%) scale(1.007,0.992)}83.33%{transform:translate(-50%,-50%) scale(0.996,1.004)}85.71%{transform:translate(-50%,-50%) scale(0.989,1.013)}88.1%{transform:translate(-50%,-50%) scale(0.985,1.018)}90.48%{transform:translate(-50%,-50%) scale(0.984,1.019)}92.86%{transform:translate(-50%,-50%) scale(0.986,1.016)}95.24%{transform:translate(-50%,-50%) scale(0.990,1.012)}97.62%{transform:translate(-50%,-50%) scale(0.995,1.006)}100%{opacity:1;transform:translate(-50%,-50%) scale(1.000,1.000)}}
 .jd-confetti{position:absolute;left:50%;top:50%;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px;pointer-events:none;z-index:-1;will-change:transform,opacity}
 @keyframes jdPopIn{from{opacity:0;transform:scale(.75)}50%{opacity:1}to{opacity:1;transform:none}}
 @keyframes jdIconIn{from{opacity:0;translate:0 .25em}50%{opacity:1}to{opacity:1;translate:0 0}}
@@ -1469,7 +1470,7 @@ body.jd-intro-on .fl-pill{animation:jdPill .4s cubic-bezier(.22,1,.36,1) 1.85s b
 #work.fl .grid>.proj.is-back.jd-warm-card{opacity:.002!important;z-index:99!important;rotate:2deg;transition:none!important}
 #work.fl .grid>.proj.is-back.jd-warm-card>*{opacity:1!important;transition:none!important}
 @keyframes jdCard{from{opacity:0;scale:.985}to{opacity:1;scale:1}}
-@keyframes jdUp{from{filter:opacity(0);translate:0 10px}to{filter:opacity(1);translate:0 0}}
+@keyframes jdUp{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes jdPill{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){body.jd-intro-first .rail,#work.jd-intro *,#work.jd-intro .hc-in::before,body.jd-intro-on .fl-pill{animation:none!important}}
 </style>
@@ -3057,7 +3058,8 @@ var hc=grid.querySelector('.hc-in');if(false){ /* tilt removed: main card stays 
       },cycleDuration-elapsed);
       return;
     }
-    draw(position);
+    // still falling: the wiggle is hidden, so leave the frame time to the drop
+    if(button.classList.contains('jd-landed')||!button.closest('#work.jd-intro'))draw(position);
     animation=requestAnimationFrame(tick);
   }
   sheet.onload=()=>{
@@ -3551,20 +3553,19 @@ const play=(first)=>{root.classList.remove('jd-boot');root.classList.remove('jd-
       p.animate([{opacity:0},{opacity:1}],{duration:60,delay,fill:'backwards'}))});
   const jelly=work.querySelector('.hc-h .ic3d[data-k="jelly"]');if(jelly){jelly.classList.remove('jd-landed');
 
-    const ct=setTimeout(()=>{const C=['#FF7AB6','#FFC43D','#4DA3FF','#3DD68C','#B57CFF','#FF8A4C','#FF5C7A'];
-      const sm=matchMedia('(max-width:600px)').matches,K=sm?.5:1,N=sm?12:28;for(let i=0;i<N;i++){const el=document.createElement('i');el.className='jd-confetti';el.style.background=C[i%C.length];
+    // Built now, while nothing moves yet, and started by delay at the hit. Each piece bursts out against drag and drifts down on one smooth path.
+    {const C=['#FF7AB6','#FFC43D','#4DA3FF','#3DD68C','#B57CFF','#FF8A4C','#FF5C7A'],bits=document.createDocumentFragment(),made=[];
+      const sm=matchMedia('(max-width:600px)').matches,K=sm?.5:1,N=sm?12:28,S=24;for(let i=0;i<N;i++){const el=document.createElement('i');el.className='jd-confetti';el.style.background=C[i%C.length];
         const kind=i%4;if(kind===0){el.style.width=el.style.height='7px';el.style.borderRadius='50%'}else if(kind===1){el.style.width='4px';el.style.height='14px'}else if(kind===2){el.style.width='9px';el.style.height='6px'}
-        jelly.appendChild(el);
-        const a=(i/N)*Math.PI*2+(Math.random()-.5)*.35,up=Math.sin(a)<0?1.15:.75,d=(80+Math.random()*75)*up*K,dx=Math.cos(a)*d*1.25,dy=Math.sin(a)*d*.85,rot=(Math.random()-.5)*900,fl=Math.random()*360;
-        const an=el.animate([
-          {transform:sm?`translate(0,0) rotate(0) scale(.3)`:`translate(0,0) rotate(0) rotateX(0) scale(.3)`,opacity:1},
-          {transform:sm?`translate(${dx}px,${dy}px) rotate(${rot*.5}deg) scale(1)`:`translate(${dx}px,${dy}px) rotate(${rot*.5}deg) rotateX(${fl}deg) scale(1)`,opacity:1,offset:.35},
-          {transform:sm?`translate(${dx*1.12}px,${dy+70*K}px) rotate(${rot}deg) scale(.85)`:`translate(${dx*1.12}px,${dy+70*K}px) rotate(${rot}deg) rotateX(${fl*2}deg) scale(.85)`,opacity:0}
-        ],{duration:sm?950:1100+Math.random()*400,easing:'cubic-bezier(.15,.75,.35,1)'});
-        an.onfinish=()=>el.remove();anims.push({cancel:()=>{an.cancel();el.remove()}})}},372);anims.push({cancel:()=>clearTimeout(ct)});
+        const a=(i/N)*Math.PI*2+(Math.random()-.5)*.35,up=Math.sin(a)<0?1.15:.75,d=(80+Math.random()*75)*up*K,dx=Math.cos(a)*d*1.4,dy=Math.sin(a)*d*1.05,rot=(Math.random()-.5)*900,fl=Math.random()*360;
+        const T=sm?.95:.95+Math.random()*.25,drag=6.5,F=[];
+        for(let j=0;j<=S;j++){const p=j/S,s=p*T,out=1-Math.exp(-drag*s),fall=95*K*(s-out/drag),turn=(1-Math.exp(-2.2*s))/(1-Math.exp(-2.2*T)),q=Math.max(0,(p-.35)/.65);
+          F.push({offset:p,transform:`translate(${(dx*out).toFixed(2)}px,${(dy*out+fall).toFixed(2)}px) rotate(${(rot*turn).toFixed(1)}deg)${sm?'':` rotateX(${(fl*2*turn).toFixed(1)}deg)`} scale(${(.3+.7*Math.min(1,s/.12)-.15*q).toFixed(3)})`,opacity:j?+(1-q*q*(3-2*q)).toFixed(3):0})}
+        bits.append(el);made.push([el,F,T*1000])}
+      jelly.append(bits);made.forEach(([el,F,T])=>{const an=el.animate(F,{duration:T,delay:330,fill:'both'});anims.push({cancel:()=>{an.cancel();el.remove()}})})}
     const jt=setTimeout(()=>{jelly.classList.add('jd-landed');try{jelly.click()}catch(e){}},1220);anims.push({cancel:()=>clearTimeout(jt)});
     const wf=setTimeout(()=>root.classList.add('jd-wig'),1500);anims.push({cancel:()=>clearTimeout(wf)})}
-  t=setTimeout(()=>{work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first');calm()},2750)};
+  t=setTimeout(()=>{work.querySelectorAll('.jd-confetti').forEach(e=>e.remove());work.classList.remove('jd-intro');document.body.classList.remove('jd-intro-on','jd-intro-first');calm()},2750)};
 const nap=ms=>new Promise(r=>setTimeout(r,ms)),quiet=async()=>{while((window.jdDeckMoving||0)>performance.now()||document.hidden)await nap(150)};
 window.jdCalm.then(async()=>{if(RM.matches)return;await nap(450);
   for(const i of work.querySelectorAll('.grid>.proj .thumb img'))if(i.offsetParent)i.decode().catch(()=>{});
