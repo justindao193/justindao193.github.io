@@ -1691,9 +1691,10 @@ document.addEventListener('click',function(e){
 @media (max-width:1000px){.pg-left,.pg-right,.pg-rest,.pg-col{display:contents}}
 .pg-clay .pg-media{aspect-ratio:16/9}
 .pg-rotor .pg-media{aspect-ratio:9/16}.pg-rotor .pg-media video{position:absolute;inset:0}.pg-duet .pg-media{aspect-ratio:16/9}
-@media (min-width:601px) and (max-width:1000px){.pg-rotor .pg-media{aspect-ratio:4/5}}
-@media (min-width:1001px){.pg-split>.pg-rotor,.pg-split>.pg-duet{display:block;width:auto}.pg-split>.pg-rotor{align-self:stretch;display:flex;flex-direction:column}.pg-rotor .pg-media{aspect-ratio:auto;flex:1 1 0;min-height:0}.pg-split>.pg-duet{grid-column:span 2}}
-@media (min-width:1001px){.pg-clay{container-type:inline-size}.pg-clay .pg-media{aspect-ratio:auto;height:calc(92.6733cqw - 92.7px)}}
+@media (min-width:601px) and (max-width:1000px){.pg-clay .pg-media{aspect-ratio:1.15}}
+/* the tall film fills the last column down to the bottom of the wide one */
+@media (min-width:1001px){.pg-split>.pg-right{grid-column:2/4;grid-row:1/3;align-self:stretch;display:flex;flex-direction:column}.pg-right>.pg-rest{flex:1 1 auto;align-items:stretch}.pg-col:has(>.pg-rotor){display:flex;flex-direction:column}.pg-col>.pg-tile.pg-rotor{flex:1 1 0;display:flex;flex-direction:column}.pg-rotor .pg-media{aspect-ratio:auto;flex:1 1 0;min-height:0}.pg-split>.pg-duet{grid-column:1/3;grid-row:2;display:block;width:auto;position:relative}.pg-clay .pg-media{height:calc(92.6733cqw - 42px)}}
+@media (min-width:1001px){.pg-clay{container-type:inline-size}.pg-clay .pg-media{aspect-ratio:auto}}
 @media (min-width:1001px){.pg-split{column-count:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-items:start}.pg-right{grid-column:span 2}.pg-rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}.pg-col>.pg-tile{display:block;width:auto}.pg-left>.pg-tile,.pg-right>.pg-tile{display:block;width:auto}.pg-trio .pg-media{aspect-ratio:7/2;gap:9%;padding:2% 6%}.pg-trio .pg-media img{flex:0 1 auto;height:100%}}
 .pg-half .pg-media{position:relative;overflow:hidden}.pg-half .pg-media img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:8px;object-fit:cover;object-position:50% 25%}
 .pg-liquid .pg-media{padding:0;display:block}
@@ -1854,10 +1855,9 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   #places .pg-story{order:4}
   #places .pg-tile:has(.pg-vid[src*="shape-grid"]){order:5}
   #places .pg-clock{order:6}
-  #places .pg-orbs{order:7}
+  #places .pg-rotor{order:7}
   #places .pg-clay{order:9}
-  #places .pg-rotor{order:10}
-  #places .pg-duet{order:11}
+  #places .pg-duet{order:10}
   #places .pg-half{order:8}
 }
 </style>
@@ -2442,11 +2442,10 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
           <div class="pg-col">
           <div class="pg-tile pg-cover pg-clock"><span class="pg-media" style="aspect-ratio:4/3"><span class="fc" role="img" aria-label="A red flip clock showing the current time" data-fc><span class="fc-face"><span class="fc-h top"><span class="fc-t">00:00</span></span><span class="fc-h bot"><span class="fc-t">00:00</span></span><span class="fc-h top fold"><span class="fc-t">00:00</span></span><span class="fc-h bot fall"><span class="fc-t">00:00</span></span><span class="fc-hinge"></span></span><span class="fc-dots"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span></span></span><span class="pg-txt"><span class="pg-name">Check the Time!</span></span></div>
           <div class="pg-tile pg-cover pg-bleed pg-clay"><span class="pg-media"><video class="pg-vid" src="playground/clay-film.mp4" poster="playground/clay-film.jpg" muted loop playsinline preload="none" aria-label="A piece of clay that keeps changing shape: a ball, a gumdrop, a worm in a party hat, a cone, a chili pepper and a tomato"></video></span><span class="pg-txt"><span class="pg-name">Playing With Clay</span></span></div>
-          <div class="pg-tile pg-cover pg-orbs"><span class="pg-media" style="aspect-ratio:16/9"><canvas data-orbs data-fg="#2347D9" data-bg="#FFE4EA" role="img" aria-label="Two circles that grow, flip and pass through each other in a loop"></canvas></span><span class="pg-txt"><span class="pg-name">In and Out</span></span></div>
+          <div class="pg-tile pg-cover pg-bleed pg-rotor"><span class="pg-media"><video class="pg-vid" src="playground/rotor-film.mp4" poster="playground/rotor-film.jpg" muted loop playsinline preload="none" aria-label="Three glass and red discs with the Databricks logo that stack, spin and turn into the logo"></video></span><span class="pg-txt"><span class="pg-name">Databricks Rotor</span></span></div>
           </div>
         </div>
       </div>
-      <div class="pg-tile pg-cover pg-bleed pg-rotor"><span class="pg-media"><video class="pg-vid" src="playground/rotor-film.mp4" poster="playground/rotor-film.jpg" muted loop playsinline preload="none" aria-label="Three glass and red discs with the Databricks logo that stack, spin and turn into the logo"></video></span><span class="pg-txt"><span class="pg-name">Databricks Rotor</span></span></div>
       <div class="pg-tile pg-cover pg-bleed pg-duet"><span class="pg-media"><video class="pg-vid" src="playground/duet-film.mp4" poster="playground/duet-film.jpg" muted loop playsinline preload="none" aria-label="An orange ball and a hand-drawn line that bounce, split and roll until they become the Claude Duet logo"></video></span><span class="pg-txt"><span class="pg-name">Claude Duet</span></span></div>
     </div>
   </section>
