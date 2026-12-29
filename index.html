@@ -1690,6 +1690,9 @@ document.addEventListener('click',function(e){
 .pg-trio .pg-media img{flex:1 1 0;min-width:0;width:auto;height:auto;aspect-ratio:1}
 @media (max-width:1000px){.pg-left,.pg-right,.pg-rest,.pg-col{display:contents}}
 .pg-clay .pg-media{aspect-ratio:16/9}
+.pg-rotor .pg-media{aspect-ratio:9/16}.pg-rotor .pg-media video{position:absolute;inset:0}.pg-duet .pg-media{aspect-ratio:16/9}
+@media (min-width:601px) and (max-width:1000px){.pg-rotor .pg-media{aspect-ratio:4/5}}
+@media (min-width:1001px){.pg-split>.pg-rotor,.pg-split>.pg-duet{display:block;width:auto}.pg-split>.pg-rotor{align-self:stretch;display:flex;flex-direction:column}.pg-rotor .pg-media{aspect-ratio:auto;flex:1 1 0;min-height:0}.pg-split>.pg-duet{grid-column:span 2}}
 @media (min-width:1001px){.pg-clay{container-type:inline-size}.pg-clay .pg-media{aspect-ratio:auto;height:calc(92.6733cqw - 92.7px)}}
 @media (min-width:1001px){.pg-split{column-count:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-items:start}.pg-right{grid-column:span 2}.pg-rest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}.pg-col>.pg-tile{display:block;width:auto}.pg-left>.pg-tile,.pg-right>.pg-tile{display:block;width:auto}.pg-trio .pg-media{aspect-ratio:7/2;gap:9%;padding:2% 6%}.pg-trio .pg-media img{flex:0 1 auto;height:100%}}
 .pg-half .pg-media{position:relative;overflow:hidden}.pg-half .pg-media img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:8px;object-fit:cover;object-position:50% 25%}
@@ -1853,6 +1856,8 @@ html:has(#places.vis) :is(.rail,.wrap>nav[aria-label="Main"])::before{
   #places .pg-clock{order:6}
   #places .pg-orbs{order:7}
   #places .pg-clay{order:9}
+  #places .pg-rotor{order:10}
+  #places .pg-duet{order:11}
   #places .pg-half{order:8}
 }
 </style>
@@ -2441,6 +2446,8 @@ html body #work.fl .grid>.proj:not(.is-back)>*{opacity:1!important;transition:no
           </div>
         </div>
       </div>
+      <div class="pg-tile pg-cover pg-bleed pg-rotor"><span class="pg-media"><video class="pg-vid" src="playground/rotor-film.mp4" poster="playground/rotor-film.jpg" muted loop playsinline preload="none" aria-label="Three glass and red discs with the Databricks logo that stack, spin and turn into the logo"></video></span><span class="pg-txt"><span class="pg-name">Databricks Rotor</span></span></div>
+      <div class="pg-tile pg-cover pg-bleed pg-duet"><span class="pg-media"><video class="pg-vid" src="playground/duet-film.mp4" poster="playground/duet-film.jpg" muted loop playsinline preload="none" aria-label="An orange ball and a hand-drawn line that bounce, split and roll until they become the Claude Duet logo"></video></span><span class="pg-txt"><span class="pg-name">Claude Duet</span></span></div>
     </div>
   </section>
 
